@@ -158,7 +158,7 @@ export const TopRightNav: React.FC = () => {
             ref={drawer.ref}
             className="fixed inset-x-4 top-20 z-50 p-6 rounded-lg bg-paper/95 border border-ink/15 backdrop-blur-xl shadow-2xl lg:hidden flex flex-col gap-4"
           >
-            <div className="text-[12px] font-mono tracking-widest text-ink/55 uppercase mb-2">
+            <div className="text-[12px] font-mono tracking-widest text-ink/65 uppercase mb-2">
               INDEX // ANTIPOLE
             </div>
             {navItems.map((item) => (

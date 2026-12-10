@@ -106,7 +106,7 @@ export const ContactPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -118,7 +118,7 @@ export const ContactPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             CONTACT
                         </span>
                     </div>
@@ -151,14 +151,14 @@ export const ContactPage: React.FC = () => {
                                 <p className="text-xs text-ink/75 font-light leading-relaxed mb-3">
                                     Open for website and mapping commisions.
                                 </p>
-                                <div className="text-[11px] font-mono text-ink/55 space-y-1 pt-2.5 border-t border-ink/10">
+                                <div className="text-[11px] font-mono text-ink/65 space-y-1 pt-2.5 border-t border-ink/10">
                                     <div>RESPONSE: ~24 Hours</div>
                                 </div>
                             </div>
 
                             {/* Social Links Box */}
                             <div className="p-5 rounded-md border border-ink/10 bg-ink/2 space-y-2.5">
-                                <span className="text-[12px] font-mono tracking-widest text-ink/55 uppercase block mb-1">
+                                <span className="text-[12px] font-mono tracking-widest text-ink/65 uppercase block mb-1">
                                     Socials
                                 </span>
                                 <div className="space-y-2">
@@ -171,7 +171,7 @@ export const ContactPage: React.FC = () => {
                                             <Gamepad2 className="w-3.5 h-3.5 text-butter-deep" />
                                             <span>itch.io</span>
                                         </span>
-                                        <span className="text-ink/45 group-hover:translate-x-0.5 transition-transform">
+                                        <span className="text-ink/58 group-hover:translate-x-0.5 transition-transform">
                                             →
                                         </span>
                                     </a>
@@ -185,7 +185,7 @@ export const ContactPage: React.FC = () => {
                                             <Youtube className="w-3.5 h-3.5 text-red-400" />
                                             <span>YouTube</span>
                                         </span>
-                                        <span className="text-ink/45 group-hover:translate-x-0.5 transition-transform">
+                                        <span className="text-ink/58 group-hover:translate-x-0.5 transition-transform">
                                             →
                                         </span>
                                     </a>
@@ -201,7 +201,7 @@ export const ContactPage: React.FC = () => {
                                             </span>
                                             <span>osu! Profile</span>
                                         </span>
-                                        <span className="text-ink/45 group-hover:translate-x-0.5 transition-transform">
+                                        <span className="text-ink/58 group-hover:translate-x-0.5 transition-transform">
                                             →
                                         </span>
                                     </a>
@@ -215,7 +215,7 @@ export const ContactPage: React.FC = () => {
                                             <Github className="w-3.5 h-3.5" />
                                             <span>GitHub</span>
                                         </span>
-                                        <span className="text-ink/45 group-hover:translate-x-0.5 transition-transform">
+                                        <span className="text-ink/58 group-hover:translate-x-0.5 transition-transform">
                                             →
                                         </span>
                                     </a>
@@ -229,7 +229,7 @@ export const ContactPage: React.FC = () => {
                                             <Twitter className="w-3.5 h-3.5" />
                                             <span>@apolantipole</span>
                                         </span>
-                                        <span className="text-ink/45 group-hover:translate-x-0.5 transition-transform">
+                                        <span className="text-ink/58 group-hover:translate-x-0.5 transition-transform">
                                             →
                                         </span>
                                     </a>
@@ -281,7 +281,7 @@ export const ContactPage: React.FC = () => {
                                                     })
                                                 }
                                                 placeholder="Your callsign or name..."
-                                                className="w-full px-3.5 py-2 rounded bg-white/70 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/35 transition-colors"
+                                                className="w-full px-3.5 py-2 rounded bg-paper/60 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/45 transition-colors"
                                             />
                                         </div>
 
@@ -304,20 +304,20 @@ export const ContactPage: React.FC = () => {
                                                     }
                                                     placeholder="contact@yourdomain.com"
                                                     aria-readonly={isAnonymous}
-                                                    className={`w-full px-3.5 py-2 rounded bg-white/70 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/35 transition-colors ${
+                                                    className={`w-full px-3.5 py-2 rounded bg-paper/60 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/45 transition-colors ${
                                                         isAnonymous
-                                                            ? "text-ink/55 cursor-not-allowed pr-9"
+                                                            ? "text-ink/65 cursor-not-allowed pr-9"
                                                             : ""
                                                     }`}
                                                 />
                                                 {isAnonymous && (
-                                                    <Lock className="w-3.5 h-3.5 text-ink/45 absolute right-3 top-1/2 -translate-y-1/2" />
+                                                    <Lock className="w-3.5 h-3.5 text-ink/58 absolute right-3 top-1/2 -translate-y-1/2" />
                                                 )}
                                             </div>
 
                                             <label
                                                 htmlFor="anonymous-toggle"
-                                                className="mt-2 flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-ink/55 hover:text-ink/68 cursor-pointer w-fit transition-colors">
+                                                className="mt-2 flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-ink/65 hover:text-ink/68 cursor-pointer w-fit transition-colors">
                                                 <input
                                                     id="anonymous-toggle"
                                                     type="checkbox"
@@ -348,7 +348,7 @@ export const ContactPage: React.FC = () => {
                                                     })
                                                 }
                                                 placeholder="Detail your inquiry, project scope, tournament schedule, or message..."
-                                                className="w-full px-3.5 py-2 rounded bg-white/70 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/35 resize-none transition-colors"
+                                                className="w-full px-3.5 py-2 rounded bg-paper/60 border border-ink/15 focus:border-butter focus:outline-none text-xs font-mono text-ink placeholder:text-ink/45 resize-none transition-colors"
                                             />
                                         </div>
 
@@ -362,7 +362,7 @@ export const ContactPage: React.FC = () => {
                                         <button
                                             type="submit"
                                             disabled={isSubmitting}
-                                            className="w-full py-2.5 rounded-md bg-ink hover:bg-ink/90 text-paper text-xs font-mono tracking-[0.2em] font-semibold uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-lg disabled:opacity-50">
+                                            className="w-full py-2.5 rounded-md bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono tracking-[0.2em] font-semibold uppercase flex items-center justify-center gap-2 transition-all duration-300 shadow-lg disabled:opacity-50">
                                             {isSubmitting ? (
                                                 <span>
                                                     TRANSMITTING PACKETS...
@@ -384,7 +384,7 @@ export const ContactPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
                         <span>DIRECT CONTACT</span>
                     </div>

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Copy, Check, Calculator } from "lucide-react";
 
 const inputClass =
-    "w-full px-3 py-2 rounded bg-white/70 border border-ink/15 text-xs font-mono text-ink focus:outline-none focus:border-olive transition-colors";
+    "w-full px-3 py-2 rounded bg-paper/60 border border-ink/15 text-xs font-mono text-ink focus:outline-none focus:border-olive transition-colors";
 
 export const SnapCalculator: React.FC = () => {
     const [desiredSnap, setDesiredSnap] = useState("");
@@ -115,13 +115,13 @@ export const SnapCalculator: React.FC = () => {
             <div className="flex justify-center mb-6">
                 <button
                     onClick={calculate}
-                    className="px-6 py-2.5 rounded bg-ink hover:bg-ink/90 text-paper text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
+                    className="px-6 py-2.5 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
                     Calculate
                 </button>
             </div>
 
-            <div className="p-6 rounded bg-white/70 border border-ink/10 text-center">
-                <div className="text-[12px] font-mono text-ink/55 uppercase mb-1">
+            <div className="p-6 rounded bg-paper/60 border border-ink/10 text-center">
+                <div className="text-[12px] font-mono text-ink/65 uppercase mb-1">
                     Result
                 </div>
                 <div className="flex items-center justify-center gap-2">

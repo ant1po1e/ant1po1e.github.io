@@ -49,7 +49,7 @@ const TableRow: React.FC<TableRowProps> = ({ image, onSelect, onDelete }) => {
                         className="w-10 h-10 object-cover rounded border border-ink/10"
                     />
                 ) : (
-                    <div className="w-10 h-10 flex items-center justify-center rounded border border-ink/10 bg-ink/5 text-ink/55">
+                    <div className="w-10 h-10 flex items-center justify-center rounded border border-ink/10 bg-ink/5 text-ink/65">
                         <Icon className="w-4 h-4" />
                     </div>
                 )}
@@ -57,11 +57,11 @@ const TableRow: React.FC<TableRowProps> = ({ image, onSelect, onDelete }) => {
             <td className="px-3 py-2 text-ink/82 text-xs truncate max-w-[160px] sm:max-w-[260px]">
                 {image.name}
             </td>
-            <td className="px-3 py-2 text-ink/55 text-[12px] font-mono whitespace-nowrap hidden sm:table-cell">
+            <td className="px-3 py-2 text-ink/65 text-[12px] font-mono whitespace-nowrap hidden sm:table-cell">
                 {formatDate(image.uploadedAt)}
             </td>
             <td className="px-4 py-2">
-                <div className="flex items-center justify-end gap-3 text-ink/55">
+                <div className="flex items-center justify-end gap-3 text-ink/65">
                     <button
                         onClick={copyLink}
                         title="Copy link"
@@ -113,20 +113,20 @@ export const FileListModal: React.FC<FileListModalProps> = ({
                 <div className="flex items-center justify-between px-5 py-4 border-b border-ink/10 shrink-0">
                     <h2 className="font-display uppercase tracking-wider text-ink text-base">
                         All files{" "}
-                        <span className="font-mono normal-case text-ink/55 text-xs">
+                        <span className="font-mono normal-case text-ink/65 text-xs">
                             ({images.length})
                         </span>
                     </h2>
                     <button
                         onClick={onClose}
-                        className="text-ink/55 hover:text-ink transition-colors duration-300">
+                        className="text-ink/65 hover:text-ink transition-colors duration-300">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
 
                 <div className="overflow-y-auto custom-scrollbar flex-1">
                     {images.length === 0 ? (
-                        <div className="text-center py-16 text-ink/45">
+                        <div className="text-center py-16 text-ink/58">
                             <Images className="w-7 h-7 mx-auto" />
                             <p className="mt-2 text-xs font-mono">
                                 No files yet
@@ -134,7 +134,7 @@ export const FileListModal: React.FC<FileListModalProps> = ({
                         </div>
                     ) : (
                         <table className="w-full">
-                            <thead className="sticky top-0 bg-paper border-b border-ink/10 text-ink/55 font-mono text-[9px] uppercase tracking-widest">
+                            <thead className="sticky top-0 bg-paper border-b border-ink/10 text-ink/65 font-mono text-[9px] uppercase tracking-widest">
                                 <tr>
                                     <th className="px-4 py-2 w-14" />
                                     <th className="text-left font-semibold px-3 py-2">

@@ -146,7 +146,7 @@ export const ProjectsPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container */}
-            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -158,7 +158,7 @@ export const ProjectsPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             PROJECTS
                         </span>
                     </div>
@@ -233,7 +233,7 @@ export const ProjectsPage: React.FC = () => {
                                                         href={shownProject.link}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-2 px-4 py-2 rounded bg-ink hover:bg-ink/90 text-paper text-xs font-mono font-semibold tracking-wider transition-colors">
+                                                        className="inline-flex items-center gap-2 px-4 py-2 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold tracking-wider transition-colors">
                                                         <CurrentIcon className="w-3.5 h-3.5" />
                                                         <span>
                                                             {
@@ -285,7 +285,7 @@ export const ProjectsPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
                         <span>
                             VIEWING {activeIndex + 1} OF {PROJECTS_LIST.length}{" "}

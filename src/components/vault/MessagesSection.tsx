@@ -74,8 +74,8 @@ const MessageCard: React.FC<{ message: AnonMessage }> = ({ message }) => {
         onClick={downloadCard}
         disabled={downloading}
         title="Download as JPG"
-        className={`absolute top-3.5 right-3.5 w-7 h-7 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm border border-ink/10 transition-colors duration-300 hover:text-rose-deep hover:border-rose/40 disabled:opacity-50 ${
-          downloading ? 'text-rose-deep' : 'text-ink/55'
+        className={`absolute top-3.5 right-3.5 w-7 h-7 flex items-center justify-center rounded-full bg-paper/70 backdrop-blur-sm border border-ink/10 transition-colors duration-300 hover:text-rose-deep hover:border-rose/40 disabled:opacity-50 ${
+          downloading ? 'text-rose-deep' : 'text-ink/65'
         }`}
       >
         {downloading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
@@ -147,13 +147,13 @@ export const MessagesSection: React.FC = () => {
           value={query}
           onChange={e => setQuery(e.target.value)}
           placeholder="Search messages..."
-          className="flex-1 bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/35 transition-colors"
+          className="flex-1 bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors"
         />
         <button
           onClick={load}
           title="Refresh"
 
-          className="shrink-0 w-9 h-9 flex items-center justify-center rounded border border-ink/15 text-ink/55 hover:text-rose-deep hover:border-rose/40 transition-colors duration-300"
+          className="shrink-0 w-9 h-9 flex items-center justify-center rounded border border-ink/15 text-ink/65 hover:text-rose-deep hover:border-rose/40 transition-colors duration-300"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -163,7 +163,7 @@ export const MessagesSection: React.FC = () => {
             onClick={() => setViewMode('cards')}
             title="Card view"
             className={`w-7 h-7 flex items-center justify-center rounded transition-colors duration-300 ${
-              viewMode === 'cards' ? 'bg-ink text-paper' : 'text-ink/55 hover:text-ink'
+              viewMode === 'cards' ? 'bg-teal text-paper' : 'text-ink/65 hover:text-ink'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -172,7 +172,7 @@ export const MessagesSection: React.FC = () => {
             onClick={() => setViewMode('table')}
             title="Table view"
             className={`w-7 h-7 flex items-center justify-center rounded transition-colors duration-300 ${
-              viewMode === 'table' ? 'bg-ink text-paper' : 'text-ink/55 hover:text-ink'
+              viewMode === 'table' ? 'bg-teal text-paper' : 'text-ink/65 hover:text-ink'
             }`}
           >
             <List className="w-3.5 h-3.5" />
@@ -184,10 +184,10 @@ export const MessagesSection: React.FC = () => {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <RefreshCw className="w-6 h-6 text-ink/45 animate-spin" />
+          <RefreshCw className="w-6 h-6 text-ink/58 animate-spin" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-16 text-ink/45">
+        <div className="text-center py-16 text-ink/58">
           <MessageSquare className="w-7 h-7 mx-auto" />
           <p className="mt-2 text-xs font-mono">{messages.length === 0 ? 'No messages yet' : 'No messages match your search'}</p>
         </div>
@@ -195,7 +195,7 @@ export const MessagesSection: React.FC = () => {
         <div className="border-t border-ink/10 pt-3 max-h-[42vh] overflow-y-auto custom-scrollbar pr-1">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="font-mono text-[10px] uppercase tracking-widest text-ink/45">
+              <tr className="font-mono text-[10px] uppercase tracking-widest text-ink/58">
                 <th className="pb-2 font-normal">Name</th>
                 <th className="pb-2 font-normal">Message</th>
                 <th className="pb-2 font-normal whitespace-nowrap">Date</th>
@@ -210,7 +210,7 @@ export const MessagesSection: React.FC = () => {
                   <td className="py-2 pr-3 font-mono text-[12px] text-ink/60 max-w-[320px]">
                     <p className="line-clamp-2">{message.message}</p>
                   </td>
-                  <td className="py-2 font-mono text-[11px] text-ink/45 whitespace-nowrap">
+                  <td className="py-2 font-mono text-[11px] text-ink/58 whitespace-nowrap">
                     {formatDate(message.timestamp)}
                   </td>
                 </tr>

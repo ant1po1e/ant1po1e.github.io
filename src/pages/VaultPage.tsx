@@ -103,7 +103,7 @@ export const VaultPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container */}
-            <div className="relative z-10 w-full max-w-xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Header */}
                 <header className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <Link
@@ -113,7 +113,7 @@ export const VaultPage: React.FC = () => {
                         <span>HOME</span>
                     </Link>
 
-                    <div className="flex items-center gap-1.5 text-[12px] font-mono tracking-widest text-ink/45 uppercase">
+                    <div className="flex items-center gap-1.5 text-[12px] font-mono tracking-widest text-ink/58 uppercase">
                         <Shield className="w-3 h-3" />
                         <span>PRIVATE</span>
                     </div>
@@ -128,7 +128,7 @@ export const VaultPage: React.FC = () => {
                             Vault
                         </h1>
                         {authState === "in" && activeTab === "files" && (
-                            <span className="font-mono text-ink/55 text-xs">
+                            <span className="font-mono text-ink/65 text-xs">
                                 {images.length}{" "}
                                 {images.length === 1 ? "file" : "files"}
                             </span>
@@ -138,7 +138,7 @@ export const VaultPage: React.FC = () => {
                     <div className="mt-5 pt-5 border-t border-ink/10">
                         {authState === "checking" && (
                             <div className="flex justify-center py-16">
-                                <RefreshCw className="w-6 h-6 text-ink/45 animate-spin" />
+                                <RefreshCw className="w-6 h-6 text-ink/58 animate-spin" />
                             </div>
                         )}
 
@@ -161,7 +161,7 @@ export const VaultPage: React.FC = () => {
                                             }
                                             className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
                                                 activeTab === "files"
-                                                    ? "bg-ink text-paper font-semibold"
+                                                    ? "bg-teal text-paper font-semibold"
                                                     : "text-ink/60 hover:text-ink"
                                             }`}>
                                             Files
@@ -172,7 +172,7 @@ export const VaultPage: React.FC = () => {
                                             }
                                             className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
                                                 activeTab === "messages"
-                                                    ? "bg-ink text-paper font-semibold"
+                                                    ? "bg-teal text-paper font-semibold"
                                                     : "text-ink/60 hover:text-ink"
                                             }`}>
                                             Messages
@@ -183,7 +183,7 @@ export const VaultPage: React.FC = () => {
                                             }
                                             className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
                                                 activeTab === "links"
-                                                    ? "bg-ink text-paper font-semibold"
+                                                    ? "bg-teal text-paper font-semibold"
                                                     : "text-ink/60 hover:text-ink"
                                             }`}>
                                             Links
@@ -194,7 +194,7 @@ export const VaultPage: React.FC = () => {
                                             }
                                             className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
                                                 activeTab === "beatmaps"
-                                                    ? "bg-ink text-paper font-semibold"
+                                                    ? "bg-teal text-paper font-semibold"
                                                     : "text-ink/60 hover:text-ink"
                                             }`}>
                                             Beatmaps
@@ -203,7 +203,7 @@ export const VaultPage: React.FC = () => {
 
                                     <button
                                         onClick={handleLogout}
-                                        className="font-mono text-[12px] uppercase tracking-wide text-ink/55 hover:text-red-400 transition-colors duration-300 flex items-center gap-1 shrink-0">
+                                        className="font-mono text-[12px] uppercase tracking-wide text-ink/65 hover:text-red-400 transition-colors duration-300 flex items-center gap-1 shrink-0">
                                         <LogOut className="w-3 h-3" /> Log out
                                     </button>
                                 </div>

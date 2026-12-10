@@ -267,7 +267,7 @@ export const SkillRadarCard: React.FC = () => {
                     <select
                         value={theme}
                         onChange={(e) => handleThemeChange(e.target.value)}
-                        className="w-full bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors">
+                        className="w-full bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors">
                         {Object.entries(THEMES).map(([key, value]) => (
                             <option key={key} value={key}>
                                 {value.name}
@@ -281,7 +281,7 @@ export const SkillRadarCard: React.FC = () => {
                     <button
                         onClick={downloadCard}
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded bg-ink hover:bg-ink/90 text-paper text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
+                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
                         <Download className="w-3.5 h-3.5" />
                         <span>Download PNG</span>
                     </button>

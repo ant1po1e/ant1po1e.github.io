@@ -100,7 +100,7 @@ export const BeatmapsPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -112,7 +112,7 @@ export const BeatmapsPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             CONTRIBUTED BEATMAPS
                         </span>
                     </div>
@@ -126,7 +126,7 @@ export const BeatmapsPage: React.FC = () => {
                                     onClick={() => setSelectedBadge(b)}
                                     className={`px-2.5 py-0.5 rounded text-[12px] font-mono uppercase tracking-wider whitespace-nowrap transition-colors ${
                                         selectedBadge === b
-                                            ? "bg-ink text-paper font-semibold"
+                                            ? "bg-teal text-paper font-semibold"
                                             : "bg-ink/5 hover:bg-ink/10 text-ink/68 hover:text-ink border border-ink/10"
                                     }`}>
                                     {b}
@@ -148,11 +148,11 @@ export const BeatmapsPage: React.FC = () => {
                     {/* Not Configured State */}
                     {!configured ? (
                         <div className="max-w-md mx-auto p-6 rounded-lg border border-ink/10 bg-ink/2 text-center space-y-2">
-                            <Settings2 className="w-5 h-5 text-ink/45 mx-auto" />
+                            <Settings2 className="w-5 h-5 text-ink/58 mx-auto" />
                             <p className="font-mono text-xs text-ink/68">
                                 Beatmap feed isn't configured yet.
                             </p>
-                            <p className="font-mono text-[12px] text-ink/45 leading-relaxed">
+                            <p className="font-mono text-[12px] text-ink/58 leading-relaxed">
                                 Set{" "}
                                 <code className="text-ink/60">
                                     VITE_SUPABASE_URL
@@ -195,7 +195,7 @@ export const BeatmapsPage: React.FC = () => {
                                         </div>
                                     ))
                                 ) : filteredBeatmaps.length === 0 ? (
-                                    <div className="col-span-full font-mono text-xs text-ink/55 py-10 text-center">
+                                    <div className="col-span-full font-mono text-xs text-ink/65 py-10 text-center">
                                         No beatmaps found for this badge.
                                     </div>
                                 ) : (
@@ -274,7 +274,7 @@ export const BeatmapsPage: React.FC = () => {
                                         Prev
                                     </button>
 
-                                    <span className="text-ink/55 text-[12px] uppercase tracking-wide">
+                                    <span className="text-ink/65 text-[12px] uppercase tracking-wide">
                                         Page {currentPage} of {totalPages}
                                     </span>
 
@@ -296,7 +296,7 @@ export const BeatmapsPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
                         <span>
                             {configured

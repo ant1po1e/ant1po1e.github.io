@@ -110,13 +110,13 @@ export const PageNavCard: React.FC<PageNavCardProps> = ({
             const accent = hexToRgb(page.accentColor);
             const target = {
                 boxShadow: isActive
-                    ? `0 22px 50px -12px ${rgba(accent, 0.65)}, 0 10px 25px rgba(74, 53, 64, 0.16)`
-                    : `0 8px 18px rgba(74, 53, 64, 0.1), 0 0px 0px rgba(74, 53, 64, 0)`,
+                    ? `0 24px 60px -14px ${rgba(accent, 0.55)}, 0 12px 30px rgba(4, 8, 16, 0.55)`
+                    : `0 8px 18px rgba(4, 8, 16, 0.35), 0 0px 0px rgba(4, 8, 16, 0)`,
                 borderColor: isActive
                     ? isHovered
-                        ? "rgba(74, 53, 64, 0.5)"
-                        : "rgba(255, 255, 255, 0.95)"
-                    : "rgba(255, 255, 255, 0.55)",
+                        ? rgba(accent, 0.95)
+                        : "rgba(231, 238, 246, 0.85)"
+                    : "rgba(231, 238, 246, 0.25)",
             };
 
             if (isFirstArtworkStyle()) {
@@ -166,7 +166,7 @@ export const PageNavCard: React.FC<PageNavCardProps> = ({
                         <div
                             className="w-full h-full flex flex-col items-center justify-center p-6 text-center"
                             style={{
-                                background: `linear-gradient(135deg, ${page.secondaryAccent || "#FBE9EC"} 0%, #FFF9F6 100%)`,
+                                background: `linear-gradient(135deg, ${page.secondaryAccent || "#1C2738"} 0%, #131B2A 100%)`,
                             }}>
                             <div
                                 className="w-16 h-16 rounded-full border border-ink/20 flex items-center justify-center mb-3"
@@ -177,16 +177,16 @@ export const PageNavCard: React.FC<PageNavCardProps> = ({
                     )}
 
                     {/* Subtle Corner Accents */}
-                    <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-ink/40 pointer-events-none" />
-                    <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-ink/40 pointer-events-none" />
-                    <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-ink/40 pointer-events-none" />
-                    <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-ink/40 pointer-events-none" />
+                    <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-white/70 mix-blend-difference pointer-events-none" />
+                    <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-white/70 mix-blend-difference pointer-events-none" />
+                    <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-white/70 mix-blend-difference pointer-events-none" />
+                    <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-white/70 mix-blend-difference pointer-events-none" />
                 </div>
                 <a
                     href={page.source}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-ink/82 text-center font-light line-clamp-2 mt-4 hover:text-ink transition-all duration-300">
+                    className="text-[11px] font-mono uppercase tracking-[0.2em] text-ink/60 text-center line-clamp-2 mt-4 hover:text-ink transition-all duration-300 drop-shadow-[0_1px_6px_rgba(4,8,16,0.8)]">
                     Artwork Credit
                 </a>
             </div>

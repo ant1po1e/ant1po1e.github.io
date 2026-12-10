@@ -248,9 +248,9 @@ export const PageNavCarousel: React.FC<PageNavCarouselProps> = ({
             className="relative w-full h-dvh flex flex-col justify-between items-center overflow-hidden select-none pt-16 sm:pt-20 pb-4 px-4 touch-pan-y">
             {/* Top Header Index & Section Heading */}
             <div className="shrink-0 z-20 flex flex-col items-center text-center pointer-events-none mt-1 sm:mt-2">
-                <div className="flex items-center gap-2 sm:gap-2.5 text-[12px] sm:text-[11px] font-mono tracking-[0.25em] uppercase text-ink/68 mb-1">
+                <div className="flex items-center gap-2 sm:gap-2.5 text-[12px] sm:text-[11px] font-mono tracking-[0.25em] uppercase text-ink/68 mb-1 drop-shadow-[0_1px_6px_rgba(4,8,16,0.8)]">
                     <span className="w-1 h-1 rounded-full bg-ink/30" />
-                    <span className="text-ink/55">
+                    <span className="text-ink/70">
                         PAGE 0{currentIndex + 1}
                     </span>
                     <span className="w-1 h-1 rounded-full bg-ink/30" />
@@ -258,7 +258,7 @@ export const PageNavCarousel: React.FC<PageNavCarouselProps> = ({
 
                 <h1
                     ref={titleRef}
-                    className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-light uppercase pl-2 text-center text-ink drop-shadow-[0_2px_18px_rgba(255,255,255,0.9)]">
+                    className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-display font-light uppercase pl-2 text-center text-ink drop-shadow-[0_2px_22px_rgba(4,8,16,0.75)]">
                     {shownPage.title}
                 </h1>
             </div>

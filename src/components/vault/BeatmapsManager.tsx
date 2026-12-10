@@ -107,7 +107,7 @@ export const BeatmapsManager: React.FC = () => {
             onChange={e => setLink(e.target.value)}
             placeholder="https://osu.ppy.sh/beatmapsets/..."
             required
-            className="flex-1 min-w-0 bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/35 transition-colors"
+            className="flex-1 min-w-0 bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors"
           />
           <button
             type="button"
@@ -128,7 +128,7 @@ export const BeatmapsManager: React.FC = () => {
             onChange={e => setTitle(e.target.value)}
             placeholder="Title"
             required
-            className="flex-1 min-w-0 bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/35 transition-colors"
+            className="flex-1 min-w-0 bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors"
           />
           <input
             type="text"
@@ -136,7 +136,7 @@ export const BeatmapsManager: React.FC = () => {
             onChange={e => setArtist(e.target.value)}
             placeholder="Artist"
             required
-            className="flex-1 min-w-0 bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/35 transition-colors"
+            className="flex-1 min-w-0 bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors"
           />
         </div>
 
@@ -148,7 +148,7 @@ export const BeatmapsManager: React.FC = () => {
               onClick={() => toggleBadge(badge)}
               className={`px-2.5 py-1 rounded text-[11px] font-mono uppercase tracking-wider transition-colors border ${
                 selectedBadges.includes(badge)
-                  ? 'bg-ink text-paper font-semibold border-ink'
+                  ? 'bg-teal text-paper font-semibold border-teal'
                   : 'bg-ink/5 hover:bg-ink/10 text-ink/68 hover:text-ink border-ink/10'
               }`}
             >
@@ -171,10 +171,10 @@ export const BeatmapsManager: React.FC = () => {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <RefreshCw className="w-6 h-6 text-ink/45 animate-spin" />
+          <RefreshCw className="w-6 h-6 text-ink/58 animate-spin" />
         </div>
       ) : beatmaps.length === 0 ? (
-        <div className="text-center py-16 text-ink/45">
+        <div className="text-center py-16 text-ink/58">
           <Music className="w-7 h-7 mx-auto" />
           <p className="mt-2 text-xs font-mono">No beatmaps yet</p>
         </div>
@@ -182,7 +182,7 @@ export const BeatmapsManager: React.FC = () => {
         <div className="border-t border-ink/10 pt-3 max-h-[38vh] overflow-y-auto custom-scrollbar pr-1">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="font-mono text-[10px] uppercase tracking-widest text-ink/45">
+              <tr className="font-mono text-[10px] uppercase tracking-widest text-ink/58">
                 <th className="pb-2 font-normal">Title</th>
                 <th className="pb-2 font-normal">Artist</th>
                 <th className="pb-2 font-normal w-8"></th>
@@ -210,7 +210,7 @@ export const BeatmapsManager: React.FC = () => {
                       onClick={() => handleDelete(b.id)}
                       disabled={deletingId === b.id}
                       title="Delete"
-                      className="w-6 h-6 inline-flex items-center justify-center rounded border border-ink/10 text-ink/45 hover:text-red-400 hover:border-red-400/40 transition-colors duration-300 disabled:opacity-40"
+                      className="w-6 h-6 inline-flex items-center justify-center rounded border border-ink/10 text-ink/58 hover:text-red-400 hover:border-red-400/40 transition-colors duration-300 disabled:opacity-40"
                     >
                       {deletingId === b.id ? (
                         <RefreshCw className="w-3 h-3 animate-spin" />

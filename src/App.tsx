@@ -56,9 +56,11 @@ export default function App() {
   return (
     <BrowserRouter>
           <div className="relative min-h-dvh w-full text-ink selection:bg-ink selection:text-paper">
-              {/* Fixed dim overlay over the background image — stays constant through
-            loading and page transitions so the image never flashes at full brightness */}
-              <div className="fixed inset-0 z-0 bg-paper/96 pointer-events-none" />
+              {/* Fixed dusk tint over the seaside background — darker at the top (bright
+            sky, behind the nav) and bottom, lighter through the middle so the sea
+            stays visible. Constant through loading and page transitions. */}
+              <div className="fixed inset-0 z-0 pointer-events-none bg-linear-to-b from-paper/85 via-paper/50 to-paper/80" />
+              <div className="fixed inset-0 z-0 pointer-events-none bg-radial from-transparent via-transparent to-paper/60" />
 
               {/* Cinematic Intro Loader */}
               {isLoading ? (
@@ -75,10 +77,10 @@ export default function App() {
                       <AnimatedRoutes isMobile={isMobile} />
                   </>
               )}
-              <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-ink/30" />
-              <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-ink/30" />
-              <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-ink/30" />
-              <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-ink/30" />
+              <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-ink/40 z-50 pointer-events-none" />
+              <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-ink/40 z-50 pointer-events-none" />
+              <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-ink/40 z-50 pointer-events-none" />
+              <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-ink/40 z-50 pointer-events-none" />
           </div>
     </BrowserRouter>
   );

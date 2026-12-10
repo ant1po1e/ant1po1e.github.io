@@ -101,7 +101,7 @@ export const TopLeftSocials: React.FC = () => {
                         rel="noopener noreferrer"
                         aria-label={link.ariaLabel}
                         title={link.name}
-                        className="p-1.5 rounded-full text-ink/55 hover:text-ink hover:bg-ink/10 transition-colors duration-300">
+                        className="p-1.5 rounded-full text-ink/65 hover:text-ink hover:bg-ink/10 transition-colors duration-300">
                         {link.icon}
                     </a>
                 ))}

@@ -31,10 +31,10 @@ const CopyRow: React.FC<{ label: string; value: string }> = ({
 
     return (
         <div className="flex items-center gap-2">
-            <span className="w-16 shrink-0 font-mono text-[9px] tracking-widest text-ink/55 uppercase">
+            <span className="w-16 shrink-0 font-mono text-[9px] tracking-widest text-ink/65 uppercase">
                 {label}
             </span>
-            <code className="flex-1 truncate bg-white/70 border border-ink/10 rounded px-2 py-1.5 text-[12px] text-ink/75 font-mono">
+            <code className="flex-1 truncate bg-paper/60 border border-ink/10 rounded px-2 py-1.5 text-[12px] text-ink/75 font-mono">
                 {value}
             </code>
             <button
@@ -42,7 +42,7 @@ const CopyRow: React.FC<{ label: string; value: string }> = ({
                 className={`shrink-0 font-mono text-[9px] font-semibold uppercase tracking-widest px-2.5 py-1.5 rounded border transition-colors duration-300 ${
                     copied
                         ? "border-rose text-rose-deep"
-                        : "border-ink/10 text-ink/55 hover:text-ink hover:border-ink/30"
+                        : "border-ink/10 text-ink/65 hover:text-ink hover:border-ink/30"
                 }`}>
                 {copied ? "Copied" : "Copy"}
             </button>
@@ -102,20 +102,20 @@ export const FileLightbox: React.FC<FileLightboxProps> = ({
                 )}
                 {kind === "audio" && (
                     <div className="w-full flex flex-col items-center gap-3 py-6">
-                        <FileAudio className="w-12 h-12 text-ink/45" />
+                        <FileAudio className="w-12 h-12 text-ink/58" />
                         <audio src={image.url} controls className="w-full" />
                     </div>
                 )}
                 {kind === "other" && (
                     <div className="w-full flex flex-col items-center gap-2 py-10">
-                        <Icon className="w-12 h-12 text-ink/45" />
-                        <p className="font-mono text-xs text-ink/55">
+                        <Icon className="w-12 h-12 text-ink/58" />
+                        <p className="font-mono text-xs text-ink/65">
                             No preview available for this file type
                         </p>
                     </div>
                 )}
 
-                <div className="w-full flex items-center justify-between mt-4 text-xs font-mono text-ink/55">
+                <div className="w-full flex items-center justify-between mt-4 text-xs font-mono text-ink/65">
                     <span className="truncate">{image.name}</span>
                     <div className="flex items-center gap-4 shrink-0 ml-4">
                         <a
@@ -138,7 +138,7 @@ export const FileLightbox: React.FC<FileLightboxProps> = ({
                 </div>
 
                 <div className="w-full mt-5 bg-ink/[0.02] border border-ink/10 rounded p-4 space-y-2.5">
-                    <p className="font-mono text-[9px] tracking-widest text-ink/55 uppercase mb-1">
+                    <p className="font-mono text-[9px] tracking-widest text-ink/65 uppercase mb-1">
                         Link &amp; embed
                     </p>
                     {Object.entries(snippets).map(([label, value]) => (

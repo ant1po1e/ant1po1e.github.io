@@ -8,7 +8,7 @@ import type { UnicodeFontKey } from "../../lib/unicodeFonts";
 import { Copy, Check, Palette } from "lucide-react";
 
 const fieldClass =
-    "w-full bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors";
+    "w-full bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors";
 
 export const BBCodeColorizer: React.FC = () => {
     const [text, setText] = useState("Hello World!");
@@ -116,7 +116,7 @@ export const BBCodeColorizer: React.FC = () => {
                                 type="color"
                                 value={startColor}
                                 onChange={(e) => setStartColor(e.target.value)}
-                                className="w-full bg-white/70 h-10 px-2 cursor-pointer"
+                                className="w-full bg-paper/60 h-10 px-2 cursor-pointer"
                             />
                             {effect === "three-color" && (
                                 <input
@@ -125,7 +125,7 @@ export const BBCodeColorizer: React.FC = () => {
                                     onChange={(e) =>
                                         setMiddleColor(e.target.value)
                                     }
-                                    className="w-full bg-white/70 h-10 px-2 cursor-pointer"
+                                    className="w-full bg-paper/60 h-10 px-2 cursor-pointer"
                                 />
                             )}
                             {effect !== "solid" && (
@@ -135,7 +135,7 @@ export const BBCodeColorizer: React.FC = () => {
                                     onChange={(e) =>
                                         setEndColor(e.target.value)
                                     }
-                                    className="w-full bg-white/70 h-10 px-2 cursor-pointer"
+                                    className="w-full bg-paper/60 h-10 px-2 cursor-pointer"
                                 />
                             )}
                         </div>
@@ -213,7 +213,7 @@ export const BBCodeColorizer: React.FC = () => {
                         <label className="block text-[12px] font-mono text-ink/60 uppercase mb-1">
                             Preview
                         </label>
-                        <div className="min-h-[44px] flex items-center px-3 py-2 rounded bg-white/70 border border-ink/15">
+                        <div className="min-h-[44px] flex items-center px-3 py-2 rounded bg-paper/60 border border-ink/15">
                             <span
                                 className="text-base break-all"
                                 dangerouslySetInnerHTML={{
@@ -244,7 +244,7 @@ export const BBCodeColorizer: React.FC = () => {
                             rows={8}
                             value={bbcode}
                             readOnly
-                            className="w-full bg-white/80 font-mono text-ink/82 text-[12px] px-3 py-2.5 rounded border border-ink/10 resize-none"
+                            className="w-full bg-paper/70 font-mono text-ink/82 text-[12px] px-3 py-2.5 rounded border border-ink/10 resize-none"
                         />
                     </div>
                 </div>

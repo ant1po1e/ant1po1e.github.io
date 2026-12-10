@@ -17,17 +17,17 @@ interface PageNavBackgroundProps {
     currentPage: PageItem;
 }
 
-// Same stops as the original framer-motion gradient: accent at 25/255 alpha,
-// secondary at 15/255 alpha (the old `${hex}25` / `${hex}15` suffixes).
-const ACCENT_ALPHA = 0.65;
-const SECONDARY_ALPHA = 0.3;
+// Soft per-page glow that fades to transparent, so the seaside background
+// image (set on <body>) stays visible around the carousel.
+const ACCENT_ALPHA = 0.3;
+const SECONDARY_ALPHA = 0.12;
 
 const buildGradient = (accent: RGB, secondary: RGB) =>
-    `radial-gradient(circle at 50% 45%, ${rgba(accent, ACCENT_ALPHA)} 0%, ${rgba(secondary, SECONDARY_ALPHA)} 45%, #FFF9F6 85%)`;
+    `radial-gradient(circle at 50% 48%, ${rgba(accent, ACCENT_ALPHA)} 0%, ${rgba(secondary, SECONDARY_ALPHA)} 38%, transparent 72%)`;
 
 const colorsFor = (page: PageItem): { accent: RGB; secondary: RGB } => ({
     accent: hexToRgb(page.accentColor),
-    secondary: hexToRgb(page.secondaryAccent || "#FBE9EC"),
+    secondary: hexToRgb(page.secondaryAccent || "#6FC6D6"),
 });
 
 export const PageNavBackground: React.FC<PageNavBackgroundProps> = ({
@@ -76,7 +76,7 @@ export const PageNavBackground: React.FC<PageNavBackgroundProps> = ({
     const shownPage = useSwap(currentPage, currentPage.id, imageRef, {
         exit: withMotion(isMobile, { opacity: 0, scale: 0.98, duration: 1.0, ease: EASE.soft }),
         enterFrom: { opacity: 0, scale: 1.05 },
-        enterTo: withMotion(isMobile, { opacity: 0.32, scale: 1, duration: 1.0, ease: EASE.soft }),
+        enterTo: withMotion(isMobile, { opacity: 0.16, scale: 1, duration: 1.0, ease: EASE.soft }),
     });
 
     return (
@@ -113,10 +113,10 @@ export const PageNavBackground: React.FC<PageNavBackgroundProps> = ({
             </div>
 
             {/* Noise Texture Overlay */}
-            <div className="absolute inset-0 noise-overlay opacity-35" />
+            <div className="absolute inset-0 noise-overlay opacity-40" />
 
             {/* Vignette Overlay */}
-            <div className="absolute inset-0 bg-radial from-transparent via-paper/40 to-paper/85 pointer-events-none" />
+            <div className="absolute inset-0 bg-radial from-transparent via-paper/15 to-paper/65 pointer-events-none" />
         </div>
     );
 };

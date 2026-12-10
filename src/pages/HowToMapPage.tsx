@@ -59,7 +59,7 @@ export const HowToMapPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -71,7 +71,7 @@ export const HowToMapPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             HOW TO MAP
                         </span>
                     </div>
@@ -84,7 +84,7 @@ export const HowToMapPage: React.FC = () => {
                                 onClick={() => setActiveTab(c)}
                                 className={`px-3 py-1 rounded-full text-[12px] font-mono tracking-wider uppercase transition-all duration-200 ${
                                     activeTab === c
-                                        ? "bg-ink text-paper font-semibold shadow-sm"
+                                        ? "bg-teal text-paper font-semibold shadow-sm"
                                         : "bg-ink/5 hover:bg-ink/10 text-ink/68 hover:text-ink border border-ink/5"
                                 }`}>
                                 {c}
@@ -133,7 +133,7 @@ export const HowToMapPage: React.FC = () => {
                                             <div className="flex items-center gap-2.5 text-[12px] font-mono tracking-widest text-sage-deep uppercase mb-1">
                                                 <span>{section.category}</span>
                                                 <span>•</span>
-                                                <span className="flex items-center gap-1 text-ink/55">
+                                                <span className="flex items-center gap-1 text-ink/65">
                                                     <Clock className="w-3 h-3" />
                                                     {section.readTime}
                                                 </span>
@@ -170,7 +170,7 @@ export const HowToMapPage: React.FC = () => {
                                                 </div>
 
                                                 {/* Key Takeaways Box */}
-                                                <div className="p-4 rounded-md bg-white/70 border border-ink/10">
+                                                <div className="p-4 rounded-md bg-paper/60 border border-ink/10">
                                                     <span className="text-[12px] font-mono uppercase tracking-widest text-sage-deep flex items-center gap-1.5 mb-2">
                                                         <Sparkles className="w-3.5 h-3.5" />
                                                         <span>
@@ -203,7 +203,7 @@ export const HowToMapPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
                         <span>
                             SHOWING {filteredSections.length} OF{" "}

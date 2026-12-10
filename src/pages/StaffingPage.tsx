@@ -45,7 +45,7 @@ export const StaffingPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -57,7 +57,7 @@ export const StaffingPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             STAFFING HISTORY
                         </span>
                     </div>
@@ -70,7 +70,7 @@ export const StaffingPage: React.FC = () => {
                                 onClick={() => setSelectedRole(r)}
                                 className={`px-3 py-1 rounded-full text-[12px] font-mono tracking-wider uppercase transition-all duration-200 whitespace-nowrap ${
                                     selectedRole === r
-                                        ? "bg-ink text-paper font-semibold shadow-sm"
+                                        ? "bg-teal text-paper font-semibold shadow-sm"
                                         : "bg-ink/5 hover:bg-ink/10 text-ink/68 hover:text-ink border border-ink/5"
                                 }`}>
                                 {r}
@@ -113,7 +113,7 @@ export const StaffingPage: React.FC = () => {
                                             href={record.link}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded bg-white/70 border border-ink/15 text-[13px] font-mono text-ink/75 hover:text-ink hover:border-ink/30 transition-colors">
+                                            className="flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded bg-paper/60 border border-ink/15 text-[13px] font-mono text-ink/75 hover:text-ink hover:border-ink/30 transition-colors">
                                             <span>DETAILS</span>
                                             <ExternalLink className="w-3 h-3" />
                                         </a>
@@ -136,7 +136,7 @@ export const StaffingPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
                         <span>
                             SHOWING {filteredRecords.length} OF{" "}

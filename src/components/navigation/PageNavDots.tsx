@@ -19,7 +19,7 @@ const NavDotShape: React.FC<PageNavDotProps> = ({ isActive, isMobile }) => {
     () => {
       const target = {
         width: isActive ? 22 : 5,
-        backgroundColor: isActive ? '#4A3540' : 'rgba(74, 53, 64, 0.25)',
+        backgroundColor: isActive ? '#E7EEF6' : 'rgba(231, 238, 246, 0.3)',
       };
       if (isFirstRun()) {
         gsap.set(ref.current, target);
@@ -81,7 +81,7 @@ export const PageNavDots: React.FC<PageNavDotsProps> = ({
       </div>
 
       {/* Subtle Bottom Controls Hint */}
-      <span className="text-[9px] font-mono tracking-[0.25em] text-ink/45 uppercase hidden md:inline-block">
+      <span className="text-[9px] font-mono tracking-[0.25em] text-ink/65 uppercase hidden md:inline-block drop-shadow-[0_1px_6px_rgba(4,8,16,0.8)]">
         [ ARROWS / SWIPE / SCROLL TO BROWSE ]
       </span>
     </div>

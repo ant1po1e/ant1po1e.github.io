@@ -41,7 +41,7 @@ const CopyButton: React.FC<{ text: string }> = ({ text }) => {
       onClick={copy}
       title="Copy short link"
       className={`shrink-0 w-7 h-7 flex items-center justify-center rounded border border-ink/10 transition-colors duration-300 ${
-        copied ? 'text-sage-deep border-sage/40' : 'text-ink/55 hover:text-rose-deep hover:border-rose/40'
+        copied ? 'text-sage-deep border-sage/40' : 'text-ink/65 hover:text-rose-deep hover:border-rose/40'
       }`}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -111,7 +111,7 @@ export const LinkShortener: React.FC = () => {
           onChange={e => setLongUrl(e.target.value)}
           placeholder="https://example.com/a-very-long-link..."
           required
-          className="flex-1 min-w-0 bg-white/70 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/35 transition-colors"
+          className="flex-1 min-w-0 bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3.5 py-2 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors"
         />
         <button
           type="submit"
@@ -126,7 +126,7 @@ export const LinkShortener: React.FC = () => {
           type="button"
           onClick={load}
           title="Refresh"
-          className="shrink-0 w-9 h-9 flex items-center justify-center rounded border border-ink/15 text-ink/55 hover:text-rose-deep hover:border-rose/40 transition-colors duration-300"
+          className="shrink-0 w-9 h-9 flex items-center justify-center rounded border border-ink/15 text-ink/65 hover:text-rose-deep hover:border-rose/40 transition-colors duration-300"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
         </button>
@@ -136,10 +136,10 @@ export const LinkShortener: React.FC = () => {
 
       {loading ? (
         <div className="flex justify-center py-16">
-          <RefreshCw className="w-6 h-6 text-ink/45 animate-spin" />
+          <RefreshCw className="w-6 h-6 text-ink/58 animate-spin" />
         </div>
       ) : links.length === 0 ? (
-        <div className="text-center py-16 text-ink/45">
+        <div className="text-center py-16 text-ink/58">
           <Link2 className="w-7 h-7 mx-auto" />
           <p className="mt-2 text-xs font-mono">No short links yet</p>
         </div>
@@ -168,7 +168,7 @@ export const LinkShortener: React.FC = () => {
                       onClick={() => handleDelete(link.slug)}
                       disabled={deletingSlug === link.slug}
                       title="Delete"
-                      className="w-7 h-7 flex items-center justify-center rounded border border-ink/10 text-ink/55 hover:text-red-400 hover:border-red-400/40 transition-colors duration-300 disabled:opacity-40"
+                      className="w-7 h-7 flex items-center justify-center rounded border border-ink/10 text-ink/65 hover:text-red-400 hover:border-red-400/40 transition-colors duration-300 disabled:opacity-40"
                     >
                       {deletingSlug === link.slug ? (
                         <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -179,9 +179,9 @@ export const LinkShortener: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="font-mono text-[11px] text-ink/55 truncate">{link.url}</p>
+                <p className="font-mono text-[11px] text-ink/65 truncate">{link.url}</p>
 
-                <div className="flex items-center gap-3 font-mono text-[10px] text-ink/45 pt-1">
+                <div className="flex items-center gap-3 font-mono text-[10px] text-ink/58 pt-1">
                   <span>{formatDate(link.createdAt)}</span>
                   <span>&middot;</span>
                   <span>{link.clicks} {link.clicks === 1 ? 'click' : 'clicks'}</span>

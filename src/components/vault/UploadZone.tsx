@@ -83,11 +83,11 @@ export const UploadZone: React.FC<{
                         ? "border-rose bg-rose/5"
                         : "border-ink/15 hover:border-ink/30"
                 }`}>
-                <UploadCloud className="w-6 h-6 text-ink/55 mx-auto" />
+                <UploadCloud className="w-6 h-6 text-ink/65 mx-auto" />
                 <p className="font-medium text-ink text-sm mt-2">
                     Drop files here
                 </p>
-                <p className="font-mono text-[12px] text-ink/55 mt-1">
+                <p className="font-mono text-[12px] text-ink/65 mt-1">
                     or click to choose files · images are auto-converted to WebP
                 </p>
                 <input

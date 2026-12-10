@@ -43,7 +43,7 @@ export const AboutPage: React.FC = () => {
             </div>
 
             {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 bg-paper/85 border border-ink/10 rounded-lg backdrop-blur-xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="relative z-10 w-full max-w-5xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
                 {/* Container Top Header Bar */}
                 <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
                     <div className="flex items-center gap-3">
@@ -55,7 +55,7 @@ export const AboutPage: React.FC = () => {
                         <span className="text-ink/35 hidden sm:inline">
                             |
                         </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/55 uppercase hidden sm:inline">
+                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
                             About
                         </span>
                     </div>
@@ -83,7 +83,7 @@ export const AboutPage: React.FC = () => {
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-4 border-t border-ink/10">
                             <Link
                                 to="/projects"
-                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-rose transition duration-300">
+                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-rose/15 hover:border-rose/40 transition duration-300">
                                 <Gamepad2 className="w-6 h-6 text-rose-deep mb-1.5 group-hover:text-ink transition duration-300" />
                                 <h4 className="text-md font-mono font-bold text-ink uppercase mb-1">
                                     Projects
@@ -92,7 +92,7 @@ export const AboutPage: React.FC = () => {
 
                             <Link
                                 to="/staffing"
-                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-teal transition duration-300">
+                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-teal/15 hover:border-teal/40 transition duration-300">
                                 <Users className="w-6 h-6 text-teal-deep mb-1.5 group-hover:text-ink transition duration-300" />
                                 <h4 className="text-md font-mono font-bold text-ink uppercase mb-1">
                                     Staffing History
@@ -101,7 +101,7 @@ export const AboutPage: React.FC = () => {
 
                             <Link
                                 to="/tools"
-                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-sage transition duration-300">
+                                className="p-3.5 rounded bg-wash/60 border border-ink/5 justify-center items-center flex gap-2 group hover:bg-sage/15 hover:border-sage/40 transition duration-300">
                                 <Code2 className="w-6 h-6 text-sage-deep mb-1.5 group-hover:text-ink transition duration-300" />
                                 <h4 className="text-md font-mono font-bold text-ink uppercase mb-1">
                                     Tools
@@ -112,7 +112,7 @@ export const AboutPage: React.FC = () => {
 
                     {/* Current Snapshot: Occupation, Beatmaps, Projects */}
                     <div className="w-full text-left">
-                        <h3 className="text-xs font-mono uppercase tracking-widest text-ink/55 mb-4">
+                        <h3 className="text-xs font-mono uppercase tracking-widest text-ink/65 mb-4">
                             CURRENT SNAPSHOT
                         </h3>
 
@@ -127,7 +127,7 @@ export const AboutPage: React.FC = () => {
                                 </div>
                                 <div className="flex flex-col gap-2">
                                     {currentOccupations.length === 0 ? (
-                                        <span className="text-[12px] font-mono text-ink/45">
+                                        <span className="text-[12px] font-mono text-ink/58">
                                             No active roles right now.
                                         </span>
                                     ) : (
@@ -141,7 +141,7 @@ export const AboutPage: React.FC = () => {
                                                 <span className="text-[11px] font-medium text-ink/90 group-hover:text-peach-deep transition-colors">
                                                     {record.title}
                                                 </span>
-                                                <span className="text-[12px] font-mono text-ink/55">
+                                                <span className="text-[12px] font-mono text-ink/65">
                                                     {record.roles.join(" · ")}
                                                 </span>
                                             </a>
@@ -160,15 +160,15 @@ export const AboutPage: React.FC = () => {
                                 </div>
                                 <div className="flex flex-col gap-2">
                                     {!beatmapsConfigured ? (
-                                        <span className="text-[12px] font-mono text-ink/45">
+                                        <span className="text-[12px] font-mono text-ink/58">
                                             Beatmap feed not configured.
                                         </span>
                                     ) : beatmapsLoading ? (
-                                        <span className="text-[12px] font-mono text-ink/45">
+                                        <span className="text-[12px] font-mono text-ink/58">
                                             Loading…
                                         </span>
                                     ) : recentBeatmaps.length === 0 ? (
-                                        <span className="text-[12px] font-mono text-ink/45">
+                                        <span className="text-[12px] font-mono text-ink/58">
                                             No beatmaps found.
                                         </span>
                                     ) : (
@@ -182,7 +182,7 @@ export const AboutPage: React.FC = () => {
                                                 <span className="text-[11px] font-medium text-ink/90 group-hover:text-teal-deep transition-colors truncate">
                                                     {set.title}
                                                 </span>
-                                                <span className="text-[12px] font-mono text-ink/55 truncate">
+                                                <span className="text-[12px] font-mono text-ink/65 truncate">
                                                     {set.artist}
                                                 </span>
                                             </a>
@@ -208,7 +208,7 @@ export const AboutPage: React.FC = () => {
                                             <span className="text-[11px] font-medium text-ink/90 group-hover:text-rose-deep transition-colors">
                                                 {project.title}
                                             </span>
-                                            <span className="text-[12px] font-mono text-ink/55 uppercase">
+                                            <span className="text-[12px] font-mono text-ink/65 uppercase">
                                                 {project.stack.join(" · ")}
                                             </span>
                                         </Link>
@@ -220,9 +220,9 @@ export const AboutPage: React.FC = () => {
                 </div>
 
                 {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/55">
+                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
                     <div className="flex items-center gap-3">
-                        <span>ABOUT // ANTIPOIE ARCHIVE</span>
+                        <span>ABOUT // ANTIPOLE ARCHIVE</span>
                     </div>
 
                     <div className="flex items-center gap-4">
