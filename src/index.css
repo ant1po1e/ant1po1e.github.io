@@ -1,42 +1,135 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * "Seaside Dusk" theme — palette sampled from the background artwork
- * (/bg.webp): navy-slate wet sand for surfaces, sea-foam white for text,
- * plus the pink hair, mint sweater, teal sea, peach skin and warm sunlight
- * as accents. Use these tokens instead of raw white/black so the whole
- * site can be re-tinted from one place.
- *
- * NOTE: on this dark theme the `*-deep` variants are the *readable-on-dark*
- * (lighter, higher-contrast) version of each accent — use them for text and
- * icons; use the base accent for fills, borders and glows.
+ * ORBIT HUD Theme — Light (cool alabaster / ice-slate) & Dark (deep slate-navy)
+ * Crisp hairline borders, semantic CSS tokens, cyan-teal & periwinkle accents,
+ * and zero heavy backdrop-blur for smooth 60fps rendering.
  */
-@theme {
-    --color-paper: #131b2a; /* deep navy slate — page + panels */
-    --color-wash: #1c2738; /* lifted slate — headers, pills, inset areas */
-    --color-ink: #e7eef6; /* sea-foam white — text, lines, solid buttons */
+@theme inline {
+    --color-paper: var(--orbit-surface);
+    --color-wash: var(--orbit-bg);
+    --color-ink: var(--orbit-ink);
 
-    --color-rose: #ee9fb2;
-    --color-rose-deep: #f7bccb;
-    --color-sage: #9dd3b3;
-    --color-sage-deep: #bde6cc;
-    --color-teal: #6fc6d6;
-    --color-teal-deep: #9adbe6;
-    --color-peach: #f1b393;
-    --color-peach-deep: #f7cbb2;
-    --color-olive: #c4d283;
-    --color-olive-deep: #d8e3a5;
-    --color-butter: #f2d48a;
-    --color-butter-deep: #f8e2ad;
+    --color-orbit-bg: var(--orbit-bg);
+    --color-orbit-surface: var(--orbit-surface);
+    --color-orbit-surface-alt: var(--orbit-surface-alt);
+    --color-orbit-card: var(--orbit-card);
+    --color-orbit-border: var(--orbit-border);
+    --color-orbit-border-soft: var(--orbit-border-soft);
+    --color-orbit-border-strong: var(--orbit-border-strong);
+    --color-orbit-ink: var(--orbit-ink);
+    --color-orbit-ink-soft: var(--orbit-ink-soft);
+    --color-orbit-muted: var(--orbit-muted);
+    --color-orbit-teal: var(--orbit-teal);
+    --color-orbit-teal-deep: var(--orbit-teal-deep);
+    --color-orbit-teal-soft: var(--orbit-teal-soft);
+    --color-orbit-teal-tint: var(--orbit-teal-tint);
+    --color-orbit-teal-tint-strong: var(--orbit-teal-tint-strong);
+    --color-orbit-blue: var(--orbit-blue);
+    --color-orbit-blue-soft: var(--orbit-blue-soft);
+    --color-orbit-active-bg: var(--orbit-active-bg);
+    --color-orbit-active-fg: var(--orbit-active-fg);
+
+    --color-rose: var(--orbit-rose);
+    --color-rose-deep: var(--orbit-rose-deep);
+    --color-sage: var(--orbit-sage);
+    --color-sage-deep: var(--orbit-sage-deep);
+    --color-teal: var(--orbit-teal);
+    --color-teal-deep: var(--orbit-teal-deep);
+    --color-peach: var(--orbit-peach);
+    --color-peach-deep: var(--orbit-peach-deep);
+    --color-olive: var(--orbit-olive);
+    --color-olive-deep: var(--orbit-olive-deep);
+    --color-butter: var(--orbit-butter);
+    --color-butter-deep: var(--orbit-butter-deep);
 }
 
 @layer base {
     :root {
-        --bg-primary: #131b2a;
-        --bg-secondary: #1c2738;
-        --text-primary: #e7eef6;
-        --text-secondary: #9aa8ba;
-        --border-subtle: rgba(231, 238, 246, 0.12);
+        --orbit-bg: #e8edf3;
+        --orbit-surface: #f4f7fb;
+        --orbit-surface-alt: #edf2f8;
+        --orbit-card: #ffffff;
+        --orbit-border: #c5d0df;
+        --orbit-border-soft: #d5dfec;
+        --orbit-border-strong: #94a6be;
+        --orbit-ink: #1b2433;
+        --orbit-ink-soft: #2c3a4f;
+        --orbit-muted: #5a6a82;
+        --orbit-teal: #1d8f9e;
+        --orbit-teal-deep: #125d67;
+        --orbit-teal-soft: #4eb9c5;
+        --orbit-teal-tint: #e6f5f7;
+        --orbit-teal-tint-strong: #d6eef2;
+        --orbit-blue: #4a76b0;
+        --orbit-blue-soft: #9bb8de;
+        --orbit-active-bg: #1b2433;
+        --orbit-active-fg: #ffffff;
+        --orbit-grid-line: rgba(74, 118, 176, 0.07);
+        --orbit-scanline: rgba(27, 36, 51, 0.04);
+        --orbit-noise-dot: rgba(27, 36, 51, 0.06);
+        --orbit-scroll-track: rgba(27, 36, 51, 0.04);
+        --orbit-scroll-thumb: rgba(29, 143, 158, 0.45);
+        --orbit-scroll-thumb-hover: rgba(29, 143, 158, 0.8);
+
+        --orbit-rose: #d96b85;
+        --orbit-rose-deep: #a63d58;
+        --orbit-sage: #4a9677;
+        --orbit-sage-deep: #2b6b50;
+        --orbit-peach: #d67e56;
+        --orbit-peach-deep: #9e4e2c;
+        --orbit-olive: #6c8a3d;
+        --orbit-olive-deep: #486122;
+        --orbit-butter: #c89428;
+        --orbit-butter-deep: #8c6210;
+
+        --bg-primary: var(--orbit-bg);
+        --bg-secondary: var(--orbit-surface);
+        --text-primary: var(--orbit-ink);
+        --text-secondary: var(--orbit-muted);
+        --border-subtle: var(--orbit-border);
+        color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+        --orbit-bg: #0c121e;
+        --orbit-surface: #131c2c;
+        --orbit-surface-alt: #192438;
+        --orbit-card: #1d2a40;
+        --orbit-border: #2a3a54;
+        --orbit-border-soft: #223047;
+        --orbit-border-strong: #3d5275;
+        --orbit-ink: #e6eef8;
+        --orbit-ink-soft: #c5d3e6;
+        --orbit-muted: #93a7c4;
+        --orbit-teal: #38c2d2;
+        --orbit-teal-deep: #7de2ed;
+        --orbit-teal-soft: #2693a3;
+        --orbit-teal-tint: #13323d;
+        --orbit-teal-tint-strong: #173f4d;
+        --orbit-blue: #6aa0e6;
+        --orbit-blue-soft: #3a5c8a;
+        --orbit-active-bg: #38c2d2;
+        --orbit-active-fg: #0b131e;
+        --orbit-grid-line: rgba(106, 160, 230, 0.08);
+        --orbit-scanline: rgba(230, 238, 248, 0.035);
+        --orbit-noise-dot: rgba(230, 238, 248, 0.06);
+        --orbit-scroll-track: rgba(230, 238, 248, 0.05);
+        --orbit-scroll-thumb: rgba(56, 194, 210, 0.45);
+        --orbit-scroll-thumb-hover: rgba(56, 194, 210, 0.8);
+
+        --orbit-rose: #f0829c;
+        --orbit-rose-deep: #f7a6b9;
+        --orbit-sage: #5db892;
+        --orbit-sage-deep: #8ad6b6;
+        --orbit-peach: #eb9670;
+        --orbit-peach-deep: #f5b598;
+        --orbit-olive: #8eb354;
+        --orbit-olive-deep: #b2d47c;
+        --orbit-butter: #e5b246;
+        --orbit-butter-deep: #f4cd78;
+
         color-scheme: dark;
     }
 
@@ -48,8 +141,8 @@
         overflow: hidden;
         margin: 0;
         padding: 0;
-        color: #e7eef6;
-        font-family: "Plus Jakarta Sans", sans-serif;
+        color: var(--orbit-ink);
+        font-family: "Inter", "Plus Jakarta Sans", sans-serif;
         user-select: none;
         -webkit-user-select: none;
         -webkit-font-smoothing: antialiased;
@@ -58,41 +151,20 @@
 
     html,
     body {
-        background-color: #131b2a;
-        background-image: url(/bg.webp);
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        background-position: center 35%;
-        font-family: "Inter", sans-serif;
+        background-color: var(--orbit-bg);
     }
 
-    @media (max-width: 768px) {
-        body {
-            background-size: 400%;
-            background-position: 35% center;
-        }
-    }
-
-    /* Native form controls (date pickers, selects, color inputs) follow the dark theme */
     input,
     textarea,
     select {
-        color-scheme: dark;
+        color-scheme: inherit;
     }
 }
 
 @layer components {
-    /* Frosted-glass container used by every inner page: translucent enough
-       to let the seaside backdrop through, blurred enough to keep text legible. */
     .glass-panel {
-        background-color: color-mix(in oklab, var(--color-paper) 70%, transparent);
-        border: 1px solid color-mix(in oklab, var(--color-ink) 12%, transparent);
-        -webkit-backdrop-filter: blur(22px) saturate(1.25);
-        backdrop-filter: blur(22px) saturate(1.25);
-        box-shadow:
-            inset 0 1px 0 rgba(255, 255, 255, 0.07),
-            0 30px 70px -20px rgba(4, 8, 16, 0.75);
+        background-color: var(--orbit-surface);
+        border: 1px solid var(--orbit-border);
     }
 }
 
@@ -108,16 +180,15 @@
     font-family: "Zen Kaku Gothic New", sans-serif;
 }
 
-/* Custom Film Grain */
+/* Subtle dot/grid textures */
 .noise-overlay {
     background-image: radial-gradient(
-        rgba(231, 238, 246, 0.07) 1px,
+        var(--orbit-noise-dot) 1px,
         transparent 0
     );
-    background-size: 24px 24px;
+    background-size: 20px 20px;
 }
 
-/* Hide scrollbars */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -126,28 +197,30 @@
     scrollbar-width: none;
 }
 
-/* Sea-tinted Scrollbar for Inner Containers */
-.custom-scrollbar::-webkit-scrollbar {
+.custom-scrollbar::-webkit-scrollbar,
+.orbit-scrollbar::-webkit-scrollbar {
     width: 5px;
     height: 5px;
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: rgba(231, 238, 246, 0.04);
-    border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-track,
+.orbit-scrollbar::-webkit-scrollbar-track {
+    background: var(--orbit-scroll-track);
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(111, 198, 214, 0.45);
-    border-radius: 4px;
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.orbit-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--orbit-scroll-thumb);
+    border-radius: 2px;
 }
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(111, 198, 214, 0.8);
+.custom-scrollbar::-webkit-scrollbar-thumb:hover,
+.orbit-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--orbit-scroll-thumb-hover);
 }
-.custom-scrollbar {
+.custom-scrollbar,
+.orbit-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(111, 198, 214, 0.45) rgba(231, 238, 246, 0.04);
+    scrollbar-color: var(--orbit-scroll-thumb) var(--orbit-scroll-track);
 }
 
-/* Custom animations */
 @keyframes subtle-float {
     0%,
     100% {
@@ -159,11 +232,66 @@
 }
 
 .animate-subtle-float {
-    animation: subtle-float 8s ease-in-out infinite;
+    @media (prefers-reduced-motion: no-preference) {
+        animation: subtle-float 8s ease-in-out infinite;
+    }
 }
 
 @keyframes shimmer {
     100% {
         transform: translateX(100%);
     }
+}
+
+/* ============================================================================
+ * ORBIT HUD Primitives
+ * ============================================================================ */
+.orbit-theme {
+    background-color: var(--orbit-bg);
+    color: var(--orbit-ink);
+    font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+}
+
+.orbit-panel {
+    background-color: var(--orbit-surface);
+    border: 1px solid var(--orbit-border);
+    position: relative;
+}
+
+.orbit-grid-bg {
+    background-image:
+        linear-gradient(to right, var(--orbit-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--orbit-grid-line) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.orbit-scanlines {
+    background-image: repeating-linear-gradient(
+        to bottom,
+        var(--orbit-scanline) 0px,
+        var(--orbit-scanline) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+@keyframes orbit-pulse-slow {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.orbit-pulse {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: orbit-pulse-slow 2.6s ease-in-out infinite;
+    }
+}
+
+.orbit-paused,
+.orbit-paused * {
+    animation-play-state: paused !important;
 }

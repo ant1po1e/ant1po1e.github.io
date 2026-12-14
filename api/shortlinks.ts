@@ -1,10 +1,13 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
+import crypto from 'node:crypto';
 import { verifyAuth } from './_lib/auth';
 import { cookieReader } from './_lib/cookies';
 import { getSupabaseAdmin } from './_lib/supabaseAdmin';
+import { isValidHttpUrl, parseJsonBody, verifySameOrigin, setNoStore } from './_lib/security';
 
 // No 0/O/1/I/l — avoids ambiguous-looking short links.
 const SLUG_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+const SLUG_RE = /^[A-Za-z0-9]{1,32}$/;
 const UNIQUE_VIOLATION = '23505';
 
 interface ShortLinkRow {
@@ -17,31 +20,9 @@ interface ShortLinkRow {
 function randomSlug(length = 6): string {
   let out = '';
   for (let i = 0; i < length; i++) {
-    out += SLUG_CHARS[Math.floor(Math.random() * SLUG_CHARS.length)];
+    out += SLUG_CHARS[crypto.randomInt(0, SLUG_CHARS.length)];
   }
   return out;
-}
-
-function isValidUrl(value: unknown): value is string {
-  if (typeof value !== 'string' || value.length === 0 || value.length > 2048) return false;
-  try {
-    const parsed = new URL(value);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-  } catch {
-    return false;
-  }
-}
-
-function parseBody(req: VercelRequest): Record<string, unknown> {
-  let body: unknown = req.body;
-  if (typeof body === 'string') {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      body = {};
-    }
-  }
-  return (body && typeof body === 'object' ? body : {}) as Record<string, unknown>;
 }
 
 function toShortLink(row: ShortLinkRow) {
@@ -54,20 +35,28 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     supabase = getSupabaseAdmin();
   } catch (err) {
     console.error('shortlinks handler: Supabase client init failed:', err);
-    return res.status(500).json({ error: err instanceof Error ? err.message : 'Supabase is not configured.' });
+    return res.status(500).json({ error: 'Database service is not configured.' });
   }
 
   // Public redirect: /s/:slug is rewritten (see vercel.json) to
   // /api/shortlinks?redirect=:slug — no auth required for this branch.
   const redirectSlug = typeof req.query.redirect === 'string' ? req.query.redirect : '';
   if (redirectSlug) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.setHeader('Allow', 'GET, HEAD');
+      return res.status(405).json({ error: 'Method not allowed.' });
+    }
+    if (!SLUG_RE.test(redirectSlug)) {
+      return res.status(400).json({ error: 'Invalid short link.' });
+    }
+
     const { data: match } = await supabase
       .from('shortlinks')
       .select('slug, url, clicks')
       .eq('slug', redirectSlug)
       .maybeSingle();
 
-    if (!match) {
+    if (!match || !isValidHttpUrl(match.url)) {
       return res.status(404).json({ error: 'Short link not found.' });
     }
 
@@ -78,11 +67,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .eq('slug', redirectSlug)
       .then(() => {}, () => {});
 
-    res.setHeader('Cache-Control', 'no-store');
+    setNoStore(res);
     return res.redirect(302, match.url);
   }
 
   // Everything else (list / create / delete) is vault-only.
+  setNoStore(res);
   if (!verifyAuth(cookieReader(req))) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -92,13 +82,20 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .from('shortlinks')
       .select('slug, url, created_at, clicks')
       .order('created_at', { ascending: false });
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) {
+      console.error('shortlinks GET error:', error);
+      return res.status(500).json({ error: 'Failed to load short links.' });
+    }
     return res.status(200).json({ links: (data || []).map(toShortLink) });
   }
 
   if (req.method === 'POST') {
-    const body = parseBody(req);
-    if (!isValidUrl(body.url)) {
+    if (!verifySameOrigin(req)) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+
+    const body = parseJsonBody(req);
+    if (!isValidHttpUrl(body.url)) {
       return res.status(400).json({ error: 'Please provide a valid http(s) URL.' });
     }
 
@@ -117,7 +114,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         return res.status(200).json({ link: toShortLink(data) });
       }
       if (error && error.code !== UNIQUE_VIOLATION) {
-        return res.status(500).json({ error: error.message });
+        console.error('shortlinks POST error:', error);
+        return res.status(500).json({ error: 'Failed to create short link.' });
       }
       attempts += 1;
     }
@@ -126,12 +124,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   if (req.method === 'DELETE') {
-    const body = parseBody(req);
-    if (typeof body.slug !== 'string' || !body.slug) {
-      return res.status(400).json({ error: 'Missing slug.' });
+    if (!verifySameOrigin(req)) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+
+    const body = parseJsonBody(req);
+    if (typeof body.slug !== 'string' || !SLUG_RE.test(body.slug)) {
+      return res.status(400).json({ error: 'Invalid slug.' });
     }
     const { error } = await supabase.from('shortlinks').delete().eq('slug', body.slug);
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) {
+      console.error('shortlinks DELETE error:', error);
+      return res.status(500).json({ error: 'Failed to delete short link.' });
+    }
     return res.status(200).json({ ok: true });
   }
 

@@ -65,7 +65,7 @@ export const UploadZone: React.FC<{
     );
 
     return (
-        <div className="mb-5">
+        <div>
             <div
                 onDragOver={(e) => {
                     e.preventDefault();
@@ -78,16 +78,16 @@ export const UploadZone: React.FC<{
                     handleFiles(e.dataTransfer.files);
                 }}
                 onClick={() => inputRef.current?.click()}
-                className={`cursor-pointer rounded-lg border-2 border-dashed px-6 py-8 text-center transition-colors duration-300 ${
+                className={`cursor-pointer border-2 border-dashed px-6 py-10 text-center transition-colors ${
                     dragging
-                        ? "border-rose bg-rose/5"
-                        : "border-ink/15 hover:border-ink/30"
+                        ? "border-orbit-teal bg-orbit-teal-tint"
+                        : "border-orbit-border bg-orbit-surface hover:border-orbit-teal"
                 }`}>
-                <UploadCloud className="w-6 h-6 text-ink/65 mx-auto" />
-                <p className="font-medium text-ink text-sm mt-2">
+                <UploadCloud className="w-7 h-7 text-orbit-teal mx-auto" />
+                <p className="font-semibold text-orbit-ink text-sm sm:text-base mt-2.5">
                     Drop files here
                 </p>
-                <p className="font-mono text-[12px] text-ink/65 mt-1">
+                <p className="font-mono text-xs text-orbit-muted mt-1">
                     or click to choose files · images are auto-converted to WebP
                 </p>
                 <input
@@ -107,18 +107,18 @@ export const UploadZone: React.FC<{
                     {queue.map((item) => (
                         <div
                             key={item.name}
-                            className="flex items-center gap-3 bg-wash/60 border border-ink/10 rounded px-3 py-2 text-xs font-mono">
-                            <span className="truncate flex-1 text-ink/60">
+                            className="flex items-center gap-3 bg-orbit-surface-alt border border-orbit-border px-3 py-2 text-xs font-mono">
+                            <span className="truncate flex-1 text-orbit-ink">
                                 {item.name}
                             </span>
                             {item.error ? (
-                                <span className="text-red-400">
+                                <span className="text-red-600 dark:text-red-400">
                                     {item.error}
                                 </span>
                             ) : (
-                                <div className="w-24 h-1.5 bg-ink/10 rounded-full overflow-hidden">
+                                <div className="w-28 h-2 bg-orbit-border overflow-hidden">
                                     <div
-                                        className="h-full bg-rose transition-all"
+                                        className="h-full bg-orbit-teal transition-all"
                                         style={{ width: `${item.progress}%` }}
                                     />
                                 </div>

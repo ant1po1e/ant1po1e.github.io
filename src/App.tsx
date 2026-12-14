@@ -12,6 +12,7 @@ import { HowToMapPage } from './pages/HowToMapPage';
 import { ToolsPage } from './pages/ToolsPage';
 import { ContactPage } from './pages/ContactPage';
 import { VaultPage } from './pages/VaultPage';
+import { OrbitExperimentPage } from './pages/OrbitExperimentPage';
 import { useIsMobile } from './hooks/useIsMobile';
 import { useSwap } from './hooks/useSwap';
 import { EASE, withMotion } from './lib/motionUtils';
@@ -33,8 +34,9 @@ const AnimatedRoutes: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   return (
     <div ref={containerRef} className="w-full min-h-dvh">
       <Routes location={shownLocation}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/navigate" element={<HomePage />} />
+        <Route path="/" element={<OrbitExperimentPage />} />
+        <Route path="/navigate" element={<OrbitExperimentPage />} />
+        <Route path="/classic" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/beatmaps" element={<BeatmapsPage />} />
@@ -43,8 +45,61 @@ const AnimatedRoutes: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
         <Route path="/tools" element={<ToolsPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/str" element={<VaultPage />} />
+        <Route path="/orbit" element={<Navigate to="/" replace />} />
+        <Route path="/experiment" element={<Navigate to="/" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+    </div>
+  );
+};
+
+const AppShell: React.FC<{
+  isLoading: boolean;
+  onLoadingComplete: () => void;
+  isMobile: boolean;
+}> = ({ isLoading, onLoadingComplete, isMobile }) => {
+  const location = useLocation();
+  const usesLegacyChrome = location.pathname === '/classic';
+
+  if (!usesLegacyChrome) {
+    return (
+      <div className="relative min-h-dvh w-full">
+        {isLoading ? (
+          <LoadingScreen onComplete={onLoadingComplete} />
+        ) : (
+          <AnimatedRoutes isMobile={isMobile} />
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative min-h-dvh w-full text-ink selection:bg-ink selection:text-paper">
+      {/* Fixed dusk tint over the seaside background — darker at the top (bright
+    sky, behind the nav) and bottom, lighter through the middle so the sea
+    stays visible. Constant through loading and page transitions. */}
+      <div className="fixed inset-0 z-0 pointer-events-none bg-linear-to-b from-paper/85 via-paper/50 to-paper/80" />
+      <div className="fixed inset-0 z-0 pointer-events-none bg-radial from-transparent via-transparent to-paper/60" />
+
+      {/* Cinematic Intro Loader */}
+      {isLoading ? (
+        <LoadingScreen onComplete={onLoadingComplete} />
+      ) : (
+        <>
+          {/* Top-Left Brand Logo + Social Channels (GitHub @ant1po1e, etc.) */}
+          <TopLeftSocials />
+
+          {/* Top-Right Page Navigation */}
+          <TopRightNav />
+
+          {/* Main View Router with Fluid Transitions */}
+          <AnimatedRoutes isMobile={isMobile} />
+        </>
+      )}
+      <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-ink/40 z-50 pointer-events-none" />
+      <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-ink/40 z-50 pointer-events-none" />
+      <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-ink/40 z-50 pointer-events-none" />
+      <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-ink/40 z-50 pointer-events-none" />
     </div>
   );
 };
@@ -55,33 +110,11 @@ export default function App() {
 
   return (
     <BrowserRouter>
-          <div className="relative min-h-dvh w-full text-ink selection:bg-ink selection:text-paper">
-              {/* Fixed dusk tint over the seaside background — darker at the top (bright
-            sky, behind the nav) and bottom, lighter through the middle so the sea
-            stays visible. Constant through loading and page transitions. */}
-              <div className="fixed inset-0 z-0 pointer-events-none bg-linear-to-b from-paper/85 via-paper/50 to-paper/80" />
-              <div className="fixed inset-0 z-0 pointer-events-none bg-radial from-transparent via-transparent to-paper/60" />
-
-              {/* Cinematic Intro Loader */}
-              {isLoading ? (
-                  <LoadingScreen onComplete={() => setIsLoading(false)} />
-              ) : (
-                  <>
-                      {/* Top-Left Brand Logo + Social Channels (GitHub @ant1po1e, etc.) */}
-                      <TopLeftSocials />
-
-                      {/* Top-Right Page Navigation */}
-                      <TopRightNav />
-
-                      {/* Main View Router with Fluid Transitions */}
-                      <AnimatedRoutes isMobile={isMobile} />
-                  </>
-              )}
-              <div className="absolute top-2 left-2 w-4 h-4 border-t border-l border-ink/40 z-50 pointer-events-none" />
-              <div className="absolute top-2 right-2 w-4 h-4 border-t border-r border-ink/40 z-50 pointer-events-none" />
-              <div className="absolute bottom-2 left-2 w-4 h-4 border-b border-l border-ink/40 z-50 pointer-events-none" />
-              <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-ink/40 z-50 pointer-events-none" />
-          </div>
+      <AppShell
+        isLoading={isLoading}
+        onLoadingComplete={() => setIsLoading(false)}
+        isMobile={isMobile}
+      />
     </BrowserRouter>
   );
 }

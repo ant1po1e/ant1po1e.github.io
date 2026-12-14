@@ -70,8 +70,10 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({ skills, setSki
   const updateSkillValue = (clientX: number, clientY: number, skillKey: keyof SkillValues, index: number) => {
     if (!svgRef.current) return;
     const rect = svgRef.current.getBoundingClientRect();
-    const mouseX = clientX - rect.left;
-    const mouseY = clientY - rect.top;
+    const scaleX = rect.width > 0 ? SIZE / rect.width : 1;
+    const scaleY = rect.height > 0 ? SIZE / rect.height : 1;
+    const mouseX = (clientX - rect.left) * scaleX;
+    const mouseY = (clientY - rect.top) * scaleY;
     const dx = mouseX - CENTER;
     const dy = mouseY - CENTER;
     const angle = (Math.PI * 2 * index) / SKILLS.length - Math.PI / 2;
@@ -82,24 +84,30 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({ skills, setSki
   };
 
   useEffect(() => {
-    const handleMove = (e: MouseEvent) => {
+    const handleMove = (e: PointerEvent) => {
       if (!activeSkill) return;
       updateSkillValue(e.clientX, e.clientY, activeSkill.key, activeSkill.index);
     };
     const handleUp = () => setActiveSkill(null);
 
-    window.addEventListener('mousemove', handleMove);
-    window.addEventListener('mouseup', handleUp);
+    window.addEventListener('pointermove', handleMove);
+    window.addEventListener('pointerup', handleUp);
+    window.addEventListener('pointercancel', handleUp);
     return () => {
-      window.removeEventListener('mousemove', handleMove);
-      window.removeEventListener('mouseup', handleUp);
+      window.removeEventListener('pointermove', handleMove);
+      window.removeEventListener('pointerup', handleUp);
+      window.removeEventListener('pointercancel', handleUp);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSkill]);
 
   return (
     <div className="flex justify-center">
-      <svg ref={svgRef} width={SIZE} height={SIZE} className="overflow-visible">
+      <svg
+        ref={svgRef}
+        viewBox={`0 0 ${SIZE} ${SIZE}`}
+        className="w-full max-w-[260px] h-auto overflow-visible touch-none"
+      >
         {/* Grid */}
         {[20, 40, 60, 80, 100].map(level => {
           const radius = (level / 100) * MAX_RADIUS;
@@ -151,12 +159,15 @@ export const SkillRadarChart: React.FC<SkillRadarChartProps> = ({ skills, setSki
               <circle
                 cx={point.x}
                 cy={point.y}
-                r="5"
+                r="7"
                 fill={themeColors.primary}
                 stroke="#fff"
                 strokeWidth="2"
                 className="cursor-grab active:cursor-grabbing"
-                onMouseDown={() => setActiveSkill({ key: skill.key, index })}
+                onPointerDown={(e) => {
+                  e.preventDefault();
+                  setActiveSkill({ key: skill.key, index });
+                }}
               />
             </g>
           );

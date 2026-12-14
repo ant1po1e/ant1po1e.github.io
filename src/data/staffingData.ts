@@ -2,11 +2,11 @@ import { StaffingRecord } from "../types";
 
 export const STAFFING_RECORDS: StaffingRecord[] = [
     {
-        id: "datenshi-pw-2026",
-        link: "https://www.datenshi.pw/",
+        id: "osu-mania-secret-santa-contest-2026",
+        link: "https://osu.ppy.sh/community/forums/topics/2259566?n=1",
         date: "2026-Present",
-        title: "Datenshi.pw",
-        roles: ["Beatmap Nominator"],
+        title: "osu!mania Secret Santa Contest 2026",
+        roles: ["Judge"],
     },
     {
         id: "osu-mania-4k-world-cup-2026",
@@ -14,6 +14,13 @@ export const STAFFING_RECORDS: StaffingRecord[] = [
         date: "2026-Present",
         title: "osu!mania 4K World Cup 2026",
         roles: ["Mapper"],
+    },
+    {
+        id: "datenshi-pw-2026",
+        link: "https://www.datenshi.pw/",
+        date: "2026",
+        title: "Datenshi.pw",
+        roles: ["Beatmap Nominator"],
     },
     {
         id: "fins-all-mode-event",

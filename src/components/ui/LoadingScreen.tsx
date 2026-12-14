@@ -27,10 +27,10 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             );
             gsap.fromTo(
                 titleRef.current,
-                { opacity: 0, letterSpacing: "0.2em", scale: 0.95 },
+                { opacity: 0, letterSpacing: "0.18em", scale: 0.95 },
                 {
                     opacity: 1,
-                    letterSpacing: "0.4em",
+                    letterSpacing: isMobile ? "0.28em" : "0.42em",
                     scale: 1,
                     ...withMotion(isMobile, { duration: 1.2, ease: EASE.expo }),
                 },
@@ -109,27 +109,29 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         <div
             ref={rootRef}
             id="loading-screen"
-            className="fixed inset-0 z-10000 bg-paper flex flex-col items-center justify-center cursor-wait">
-            {/* Subtle background ambient pulse */}
-            <div className="absolute inset-0 bg-radial from-rose/3 to-transparent pointer-events-none" />
+            className="fixed inset-0 z-10000 bg-orbit-bg orbit-grid-bg flex flex-col items-center justify-center cursor-wait">
+            {/* Subtle technical crosshair accent */}
+            <div className="absolute inset-4 border border-orbit-border/70 pointer-events-none" />
 
             <div className="relative flex flex-col items-center">
                 <span
                     ref={eyebrowRef}
-                    className="text-[12px] font-japanese tracking-[0.6em] text-ink/60 mb-3"></span>
+                    className="text-xs font-mono uppercase tracking-[0.42em] text-orbit-teal mb-3">
+                    ORBIT // SYSTEM INIT
+                </span>
 
                 {/* Central Brand */}
                 <h1
                     ref={titleRef}
-                    className="text-2xl md:text-4xl font-display font-light text-ink uppercase text-center pl-2">
-                    a n t i p o l e
+                    className="text-2xl sm:text-4xl md:text-5xl font-display font-bold text-orbit-ink uppercase text-center whitespace-nowrap pl-1">
+                    ANTIPOLE
                 </h1>
 
                 {/* Minimalist Progress Line */}
-                <div className="w-28 md:w-36 h-px bg-ink/10 mt-6 relative overflow-hidden">
+                <div className="w-36 md:w-48 h-[2px] bg-orbit-border mt-6 relative overflow-hidden">
                     <div
                         ref={barRef}
-                        className="absolute inset-y-0 left-0 bg-ink/80"
+                        className="absolute inset-y-0 left-0 bg-orbit-teal"
                         style={{ width: "0%" }}
                     />
                 </div>
@@ -137,7 +139,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
                 {/* Small status indicator */}
                 <span
                     ref={statusRef}
-                    className="text-[9px] uppercase tracking-[0.3em] text-ink/60 mt-3 font-mono">
+                    className="text-xs uppercase tracking-[0.26em] text-orbit-muted mt-3 font-mono">
                     CALIBRATING SYSTEM // {progress}%
                 </span>
             </div>

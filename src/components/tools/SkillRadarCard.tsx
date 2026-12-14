@@ -103,18 +103,14 @@ export const SkillRadarCard: React.FC = () => {
     };
 
     const overallScore = useMemo(() => {
-        const values = Object.values(skills);
+        const values = Object.values(skills) as number[];
         return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
     }, [skills]);
 
-    const topSkill = useMemo(
-        () =>
-            Object.entries(skills).sort((a, b) => b[1] - a[1])[0] as [
-                string,
-                number,
-            ],
-        [skills],
-    );
+    const topSkill = useMemo(() => {
+        const entries = Object.entries(skills) as [keyof SkillValues, number][];
+        return entries.sort((a, b) => b[1] - a[1])[0];
+    }, [skills]);
 
     const rank = useMemo<Rank>(() => {
         const avg = Number(overallScore);
@@ -201,6 +197,7 @@ export const SkillRadarCard: React.FC = () => {
 
                     <div className="mt-4">
                         <input
+                            aria-label="Player username"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             className="bg-transparent text-center outline-none text-white text-3xl font-black w-full"
@@ -255,8 +252,8 @@ export const SkillRadarCard: React.FC = () => {
     );
 
     return (
-        <div className="p-6 sm:p-8 rounded-lg border border-ink/15 bg-ink/[0.02] backdrop-blur-md">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-olive-deep mb-6 pb-4 border-b border-ink/10">
+        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orbit-teal-deep mb-5 pb-3.5 border-b border-orbit-border-soft">
                 <UserSquare2 className="w-3.5 h-3.5" />
                 <span>OSU!MANIA SKILL CARD GENERATOR</span>
             </div>
@@ -265,9 +262,10 @@ export const SkillRadarCard: React.FC = () => {
                 {/* Theme picker */}
                 <div className="flex justify-center">
                     <select
+                        aria-label="Card color theme"
                         value={theme}
                         onChange={(e) => handleThemeChange(e.target.value)}
-                        className="w-full bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors">
+                        className="w-full bg-orbit-card border border-orbit-border text-orbit-ink text-xs font-mono px-3 py-2 focus:outline-none focus:border-orbit-teal transition-colors">
                         {Object.entries(THEMES).map(([key, value]) => (
                             <option key={key} value={key}>
                                 {value.name}
@@ -281,7 +279,7 @@ export const SkillRadarCard: React.FC = () => {
                     <button
                         onClick={downloadCard}
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
+                        className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
                         <Download className="w-3.5 h-3.5" />
                         <span>Download PNG</span>
                     </button>
@@ -290,7 +288,7 @@ export const SkillRadarCard: React.FC = () => {
                 {/* The card itself — intentionally its own dark gradient regardless of site theme */}
                 <div
                     ref={exportRef}
-                    className="relative rounded-[32px] overflow-hidden px-6 py-8 border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
+                    className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden px-4 sm:px-6 py-6 sm:py-8 border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
                     {CardContent}
                 </div>
             </div>

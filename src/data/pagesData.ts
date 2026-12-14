@@ -12,14 +12,14 @@ export const NAV_PAGES: PageItem[] = [
         accentColor: "#9DD3B3",
         secondaryAccent: "#EE9FB2",
         metaLabels: [
-            { label: "ROLE", value: "Web & Game Developer, osu!mania Mapper" },
+            { label: "ROLE", value: "Web & Game Developer, VSRG Charter" },
             { label: "LOCATION", value: "Indonesia / Global Remote" },
             { label: "FOCUS", value: "Games, Web Tools, Rhythm Mapping" },
             { label: "HANDLE", value: "ant1po1e" },
         ],
         highlights: [
             "Game & Web Development",
-            "osu!mania 4K/7K Mapping",
+            "osu!mania 4K Mapping",
             "Tournament Staffing",
             "Core Skills & Toolkit",
         ],
@@ -35,7 +35,7 @@ export const NAV_PAGES: PageItem[] = [
         accentColor: "#EE9FB2",
         secondaryAccent: "#F1B393",
         metaLabels: [
-            { label: "GAMES", value: "Wave Walker 1-3, Dodge the Thing" },
+            { label: "GAMES", value: "Wave Walker, Dodge the Thing" },
             {
                 label: "TECH STACK",
                 value: "Unity, C#, Godot, React, TypeScript",
@@ -61,7 +61,7 @@ export const NAV_PAGES: PageItem[] = [
         accentColor: "#6FC6D6",
         secondaryAccent: "#EE9FB2",
         metaLabels: [
-            { label: "KEYMODES", value: "4K / 7K osu!mania" },
+            { label: "KEYMODES", value: "4K osu!mania" },
             { label: "FOCUS", value: "Chordjack, Streams, Tech, LN, SV" },
             { label: "PROFILE", value: "osu.ppy.sh/users/ant1po1e" },
             { label: "STATUS", value: "Ranked, Loved, Tournament Custom" },
@@ -84,7 +84,7 @@ export const NAV_PAGES: PageItem[] = [
         accentColor: "#F1B393",
         secondaryAccent: "#F2D48A",
         metaLabels: [
-            { label: "ROLES", value: "Head Referee, Pooler, Mapper, Streamer" },
+            { label: "ROLES", value: "Organizer, Mappooler, Mapper" },
             { label: "EVENTS", value: "15+ Competitive Tournaments" },
             { label: "COMMUNITY", value: "osu!mania Indonesia & Global" },
             { label: "EXPERIENCE", value: "Match Moderation & Pooling" },
@@ -142,7 +142,7 @@ export const NAV_PAGES: PageItem[] = [
             "Snap-to-BPM Calculator",
             "osu! Forum BBCode Colorizer",
             "osu!mania Skill Card Generator",
-            "Barline Scope (external)",
+            "Barline Scope (External)",
         ],
     },
     {

@@ -52,7 +52,7 @@ In osu!mania, your visual density must mirror the acoustic weight of the audio. 
 
 #### 2. Jumpstream (JS) vs. Handstream (HS)
 - **Jumpstream**: Alternates single notes and jumps on 1/4 beats. Ideal for BPM 180–230 melodic speed segments. Keep jump placements evenly distributed between Left (Col 1-2) and Right (Col 3-4) hands.
-- **Handstream**: Intersperse triples and doubles. Suitable for intense guitar solos, heavy drum-and-bass, or high-energy chorus drops.
+- **Handstream**: Intersperses triples and doubles. Suitable for intense guitar solos, heavy drum-and-bass, or high-energy chorus drops.
 
 #### 3. Anchor Prevention & Jack Theory
 An **anchor** occurs when the same column is hit repeatedly (e.g., Column 2 pressed three consecutive times).
@@ -137,7 +137,7 @@ If a map is intended for general ranked play, keep SV within readable boundaries
 A beatmap without hitsounds feels sterile. Hitsounds provide instantaneous neurological confirmation that a key was pressed accurately.
 
 #### 1. Standard Samplesets
-- **Normal**: Punchy acoustic drum set (Kick = Normal-hitnormal, Snare = Normal-hitclap).
+- **Normal**: Punchy acoustic drum set (Kick = Normal-Hitnormal, Snare = Normal-Hitclap).
 - **Soft**: Gentle electronic or acoustic guitar (Whistle for melody leads, Finish for cymbals).
 - **Drum**: Heavy synthetic kick and electronic snare.
 

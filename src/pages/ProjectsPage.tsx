@@ -1,18 +1,14 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect, useCallback } from "react";
 import { PROJECTS_LIST } from "../data/projectsData";
-import { useIsMobile } from "../hooks/useIsMobile";
-import { useSwap } from "../hooks/useSwap";
-import { Draggable, EASE, gsap, useGSAP, withMotion } from "../lib/motionUtils";
+import { OrbitPageShell } from "../components/orbit/OrbitPageShell";
 import {
-    ArrowLeft,
-    ArrowRight,
     ChevronLeft,
     ChevronRight,
     Link as LinkIcon,
     Lock,
     Store,
     Code,
+    ArrowUpRight,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -23,9 +19,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
 };
 
 export const ProjectsPage: React.FC = () => {
-    const isMobile = useIsMobile();
     const [activeIndex, setActiveIndex] = useState<number>(0);
-    const [direction, setDirection] = useState<number>(1);
 
     useEffect(() => {
         document.title = "Projects & Games — Antipole (ant1po1e)";
@@ -33,276 +27,192 @@ export const ProjectsPage: React.FC = () => {
 
     const currentProject = PROJECTS_LIST[activeIndex] || PROJECTS_LIST[0];
 
-    const goToIndex = useCallback(
-        (index: number) => {
-            if (PROJECTS_LIST.length === 0) return;
-            const wrapped =
-                (index + PROJECTS_LIST.length) % PROJECTS_LIST.length;
-            setDirection(wrapped > activeIndex ? 1 : -1);
-            setActiveIndex(wrapped);
-        },
-        [activeIndex],
+    const goToIndex = useCallback((index: number) => {
+        if (PROJECTS_LIST.length === 0) return;
+        setActiveIndex((index + PROJECTS_LIST.length) % PROJECTS_LIST.length);
+    }, []);
+
+    const handleNext = useCallback(
+        () => goToIndex(activeIndex + 1),
+        [activeIndex, goToIndex],
     );
-
-    const handleNext = useCallback(() => {
-        setDirection(1);
-        goToIndex(activeIndex + 1);
-    }, [activeIndex, goToIndex]);
-
-    const handlePrev = useCallback(() => {
-        setDirection(-1);
-        goToIndex(activeIndex - 1);
-    }, [activeIndex, goToIndex]);
-
-    // Slide animation: the old card leaves in the direction of travel, then
-    // the new one enters from the opposite side (the GSAP version of
-    // AnimatePresence mode="wait" with `custom={direction}`). Options are read
-    // when each animation starts, so they always use the latest direction.
-    const slideRef = useRef<HTMLDivElement>(null);
-    const shownProject = useSwap(currentProject, currentProject.id, slideRef, {
-        exit: withMotion(isMobile, {
-            x: direction > 0 ? -60 : 60,
-            opacity: 0,
-            duration: 0.35,
-            ease: EASE.soft,
-        }),
-        enterFrom: { x: direction > 0 ? 60 : -60, opacity: 0 },
-        enterTo: withMotion(isMobile, {
-            x: 0,
-            opacity: 1,
-            duration: 0.35,
-            ease: EASE.soft,
-        }),
-    });
-
-    // Swipe: GSAP Draggable on a wrapper around the card (a separate element
-    // from the one the slide animation moves, so the two never fight over the
-    // same transform). Pulling past the threshold changes project; the card
-    // always springs back to rest.
-    const dragRef = useRef<HTMLDivElement>(null);
-    const swipeHandlersRef = useRef({ next: handleNext, prev: handlePrev });
-    swipeHandlersRef.current = { next: handleNext, prev: handlePrev };
-    const isMobileRef = useRef(isMobile);
-    isMobileRef.current = isMobile;
-
-    useGSAP(
-        () => {
-            const el = dragRef.current;
-            if (!el) return;
-
-            const threshold = 60;
-            let pressX = 0;
-
-            const [draggable] = Draggable.create(el, {
-                type: "x",
-                bounds: { minX: 0, maxX: 0 },
-                edgeResistance: 0.85,
-                zIndexBoost: false,
-                onPress(this: Draggable) {
-                    pressX = this.pointerX;
-                },
-                onDragEnd(this: Draggable) {
-                    const offset = this.pointerX - pressX;
-                    if (offset < -threshold) {
-                        swipeHandlersRef.current.next();
-                    } else if (offset > threshold) {
-                        swipeHandlersRef.current.prev();
-                    }
-                    gsap.to(el, {
-                        x: 0,
-                        overwrite: true,
-                        ...withMotion(isMobileRef.current, {
-                            duration: 0.45,
-                            ease: EASE.soft,
-                        }),
-                    });
-                },
-            });
-
-            return () => draggable.kill();
-        },
-        { scope: dragRef },
+    const handlePrev = useCallback(
+        () => goToIndex(activeIndex - 1),
+        [activeIndex, goToIndex],
     );
 
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === "ArrowRight") handleNext();
-            if (e.key === "ArrowLeft") handlePrev();
+            if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                e.preventDefault();
+                handleNext();
+            } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                e.preventDefault();
+                handlePrev();
+            }
         };
         window.addEventListener("keydown", onKeyDown);
         return () => window.removeEventListener("keydown", onKeyDown);
     }, [handleNext, handlePrev]);
 
-    const CurrentIcon = ICON_MAP[shownProject.icon] || LinkIcon;
+    const CurrentIcon = ICON_MAP[currentProject.icon] || LinkIcon;
+
+    const toolbar = (
+        <div className="flex items-center gap-1.5 font-mono text-xs">
+            <span className="text-orbit-muted mr-1">
+                {String(activeIndex + 1).padStart(2, "0")} /{" "}
+                {String(PROJECTS_LIST.length).padStart(2, "0")}
+            </span>
+            <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous project"
+                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
+                <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next project"
+                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
+                <ChevronRight className="w-4 h-4" />
+            </button>
+        </div>
+    );
 
     return (
-        <main
-            id="projects-page-view"
-            className="relative h-dvh w-full bg-transparent text-ink overflow-hidden pt-16 sm:pt-20 pb-3 sm:pb-4 px-3 sm:px-6 md:px-8 flex flex-col items-center selection:bg-ink selection:text-paper">
-            {/* Background Ambient Glow */}
-            <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 rounded-full bg-radial from-rose/10 via-rose/15 to-transparent blur-3xl" />
-                <div className="absolute inset-0 noise-overlay opacity-30" />
-            </div>
+        <OrbitPageShell
+            sectorCode="02"
+            title="PROJECTS"
+            backSlug="projects"
+            toolbar={toolbar}
+            footerLeft={`VIEWING ${activeIndex + 1} OF ${PROJECTS_LIST.length} ENTRIES // USE ARROWS OR SELECT`}
+            nextLink={{ label: "BEATMAPS", to: "/beatmaps" }}
+            noBodyScroll>
+            <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-3.5 sm:gap-4">
+                {/* Left: Main Visual Showcase Stage */}
+                <section className="border border-orbit-border bg-orbit-card flex flex-col min-w-0 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[250px] lg:min-h-0 overflow-hidden">
+                    <div className="relative flex-1 min-h-0 bg-orbit-bg overflow-clip">
+                        <img
+                            key={currentProject.id}
+                            src={currentProject.image}
+                            alt={currentProject.alt}
+                            referrerPolicy="no-referrer"
+                            className="block w-full h-full object-cover"
+                        />
 
-            {/* Main Framed Container */}
-            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
-                {/* Container Top Header Bar */}
-                <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
-                    <div className="flex items-center gap-3">
-                        <Link
-                            to="/?p=projects"
-                            className="group flex items-center gap-1.5 text-xs font-mono tracking-[0.2em] text-ink/60 hover:text-ink transition-colors">
-                            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                        </Link>
-                        <span className="text-ink/35 hidden sm:inline">
-                            |
-                        </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
-                            PROJECTS
-                        </span>
+                        {/* Subtle technical scanline + dark bottom scrim for legibility */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#131d2e]/95 via-[#131d2e]/35 to-transparent pointer-events-none" />
+                        <div className="absolute inset-0 orbit-scanlines opacity-40 pointer-events-none" />
+
+                        {/* Viewfinder corner brackets */}
+                        <div className="absolute inset-2.5 sm:inset-3 border border-white/30 pointer-events-none">
+                            <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-white" />
+                            <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-white" />
+                            <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-white" />
+                            <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-white" />
+                        </div>
+
+                        {/* Bottom Metadata & Action Bar */}
+                        <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3">
+                            <div className="min-w-0">
+                                <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#9adbe6]">
+                                    ENTRY #
+                                    {String(activeIndex + 1).padStart(2, "0")}
+                                </span>
+                                <h2 className="text-xl sm:text-3xl font-display font-bold uppercase tracking-wider text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.6)] truncate">
+                                    {currentProject.title}
+                                </h2>
+                                <div className="flex flex-wrap gap-1.5 mt-1.5 sm:mt-2">
+                                    {currentProject.stack.map((s) => (
+                                        <span
+                                            key={s}
+                                            className="px-2 sm:px-2.5 py-0.5 bg-orbit-surface/95 text-orbit-ink border border-orbit-border/60 text-[11px] sm:text-xs font-mono uppercase font-semibold">
+                                            {s}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {currentProject.link ? (
+                                <a
+                                    href={currentProject.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-widest transition-colors">
+                                    <CurrentIcon className="w-3.5 h-3.5" />
+                                    <span>{currentProject.linkText}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                </a>
+                            ) : (
+                                <span className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#131c2c]/90 text-white/85 border border-white/25 text-xs font-mono uppercase tracking-widest">
+                                    <CurrentIcon className="w-3.5 h-3.5" />
+                                    <span>{currentProject.linkText}</span>
+                                </span>
+                            )}
+                        </div>
                     </div>
-                </header>
+                </section>
 
-                {/* Inner Fixed Body — No Scroll, Carousel Instead */}
-                <div className="flex-1 min-h-0 flex flex-col p-4 sm:p-6 md:p-8 gap-4 overflow-hidden">
-                    {/* Section Hero Banner */}
-                    <div className="text-center max-w-2xl mx-auto shrink-0">
-                        <h1 className="text-xl sm:text-3xl font-display font-light uppercase tracking-[0.25em] text-ink mb-1">
-                            PROJECTS
-                        </h1>
+                {/* Right: Scrollable Project Directory Index */}
+                <aside className="border border-orbit-border bg-orbit-card flex flex-col min-w-0 max-h-[380px] lg:max-h-none lg:min-h-0 overflow-hidden">
+                    <div className="shrink-0 flex items-center justify-between px-4 py-2.5 border-b border-orbit-border bg-orbit-surface-alt text-xs font-mono uppercase tracking-[0.14em] text-orbit-muted">
+                        <span className="font-bold text-orbit-ink">
+                            PROJECT INDEX
+                        </span>
+                        <span>{PROJECTS_LIST.length} TRACKS</span>
                     </div>
 
-                    {/* Carousel Stage */}
-                    <div className="relative flex-1 min-h-0 flex items-center justify-center gap-2 sm:gap-4">
-                        {/* Prev Arrow */}
-                        <button
-                            onClick={handlePrev}
-                            aria-label="Previous project"
-                            className="shrink-0 z-10 p-2 sm:p-2.5 rounded-full border border-ink/10 bg-ink/10 hover:bg-ink/20 text-ink/68 hover:text-ink backdrop-blur-md transition-colors cursor-pointer">
-                            <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </button>
-
-                        {/* Card Viewport */}
-                        <div className="relative flex-1 h-full max-w-2xl overflow-hidden">
-                            <div
-                                ref={dragRef}
-                                className="h-full w-full cursor-grab active:cursor-grabbing">
-                                <div
-                                    ref={slideRef}
-                                    className="group relative h-full w-full rounded-lg border border-ink/10 bg-ink/2 hover:bg-ink/4 backdrop-blur-md overflow-hidden transition-colors duration-300 hover:border-ink/25 flex flex-col">
-                                    {/* Project Image */}
-                                    <div className="relative w-full flex-1 min-h-0 overflow-hidden bg-wash/60">
-                                        <img
-                                            src={shownProject.image}
-                                            alt={shownProject.alt}
-                                            referrerPolicy="no-referrer"
-                                            draggable={false}
-                                            className="w-full h-full object-cover pointer-events-none select-none"
-                                        />
-
-                                        <div className="absolute inset-0 bg-linear-to-t from-paper via-paper/75 to-transparent opacity-100 hover:from-paper hover:via-paper/85 hover:to-paper/30 transition-colors duration-300">
-                                            <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
-                                                <div className="flex items-center gap-2 text-[12px] font-mono text-ink/82 mb-2">
-                                                    <span>
-                                                        {PROJECTS_LIST.indexOf(
-                                                            shownProject,
-                                                        ) + 1}{" "}
-                                                        / {PROJECTS_LIST.length}
-                                                    </span>
-                                                </div>
-
-                                                <h3 className="text-lg sm:text-2xl font-display uppercase tracking-wider text-ink group-hover:text-rose-deep transition-colors mb-2">
-                                                    {shownProject.title}
-                                                </h3>
-
-                                                <div className="flex flex-wrap gap-1.5 mb-4">
-                                                    {shownProject.stack.map(
-                                                        (s) => (
-                                                            <span
-                                                                key={s}
-                                                                className="px-2 py-0.5 rounded bg-ink/10 text-[12px] font-mono uppercase text-ink/75 border border-ink/10">
-                                                                {s}
-                                                            </span>
-                                                        ),
-                                                    )}
-                                                </div>
-
-                                                {shownProject.link ? (
-                                                    <a
-                                                        href={shownProject.link}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-2 px-4 py-2 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold tracking-wider transition-colors">
-                                                        <CurrentIcon className="w-3.5 h-3.5" />
-                                                        <span>
-                                                            {
-                                                                shownProject.linkText
-                                                            }
-                                                        </span>
-                                                    </a>
-                                                ) : (
-                                                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded bg-ink/10 text-ink/60 text-xs font-mono font-semibold tracking-wider border border-ink/10">
-                                                        <CurrentIcon className="w-3.5 h-3.5" />
-                                                        <span>
-                                                            {
-                                                                shownProject.linkText
-                                                            }
-                                                        </span>
-                                                    </span>
-                                                )}
+                    <div className="flex-1 min-h-0 overflow-y-auto orbit-scrollbar overscroll-contain divide-y divide-orbit-border-soft">
+                        {PROJECTS_LIST.map((project, idx) => {
+                            const isActive = idx === activeIndex;
+                            return (
+                                <button
+                                    key={project.id}
+                                    type="button"
+                                    onClick={() => setActiveIndex(idx)}
+                                    className={`w-full text-left px-4 py-3 flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                                        isActive
+                                            ? "bg-orbit-active-bg text-orbit-active-fg"
+                                            : "bg-orbit-card hover:bg-orbit-surface-alt text-orbit-ink"
+                                    }`}>
+                                    <div className="flex items-center gap-3 min-w-0">
+                                        <span
+                                            className={`text-xs font-mono shrink-0 ${
+                                                isActive
+                                                    ? "text-[#4eb9c5] dark:text-[#0b131e] font-bold"
+                                                    : "text-orbit-muted"
+                                            }`}>
+                                            {String(idx + 1).padStart(2, "0")}
+                                        </span>
+                                        <div className="min-w-0">
+                                            <div className="text-sm font-semibold truncate">
+                                                {project.title}
+                                            </div>
+                                            <div
+                                                className={`text-xs font-mono uppercase truncate ${
+                                                    isActive
+                                                        ? "text-white/75 dark:text-[#0b131e]/80"
+                                                        : "text-orbit-muted"
+                                                }`}>
+                                                {project.stack.join(" · ")}
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Next Arrow */}
-                        <button
-                            onClick={handleNext}
-                            aria-label="Next project"
-                            className="shrink-0 z-10 p-2 sm:p-2.5 rounded-full border border-ink/10 bg-ink/10 hover:bg-ink/20 text-ink/68 hover:text-ink backdrop-blur-md transition-colors cursor-pointer">
-                            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
-                        </button>
+                                    <span
+                                        className={`text-[11px] font-mono uppercase px-2 py-0.5 border shrink-0 ${
+                                            isActive
+                                                ? "border-[#4eb9c5]/60 text-[#4eb9c5] dark:border-[#0b131e]/40 dark:text-[#0b131e] font-semibold"
+                                                : "border-orbit-border text-orbit-muted"
+                                        }`}>
+                                        {project.linkText}
+                                    </span>
+                                </button>
+                            );
+                        })}
                     </div>
-
-                    {/* Dot Indicators */}
-                    <div className="flex items-center justify-center gap-1.5 shrink-0 flex-wrap max-w-full">
-                        {PROJECTS_LIST.map((p, idx) => (
-                            <button
-                                key={p.id}
-                                onClick={() => goToIndex(idx)}
-                                aria-label={`Go to ${p.title}`}
-                                className={`h-1.5 rounded-full transition-all duration-300 ${
-                                    idx === activeIndex
-                                        ? "w-6 bg-ink"
-                                        : "w-1.5 bg-ink/25 hover:bg-ink/50"
-                                }`}
-                            />
-                        ))}
-                    </div>
-                </div>
-
-                {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
-                    <div className="flex items-center gap-3">
-                        <span>
-                            VIEWING {activeIndex + 1} OF {PROJECTS_LIST.length}{" "}
-                            ENTRIES
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        <Link
-                            to="/beatmaps"
-                            className="flex items-center gap-1.5 text-ink hover:text-rose-deep font-medium transition-colors">
-                            <span>BEATMAPS</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                    </div>
-                </footer>
+                </aside>
             </div>
-        </main>
+        </OrbitPageShell>
     );
 };

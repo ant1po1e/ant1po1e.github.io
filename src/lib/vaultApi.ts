@@ -112,6 +112,20 @@ function convertToWebP(file: File, quality = 0.85): Promise<File> {
 // keep animation, SVGs are already tiny vector text, and everything that
 // isn't an image (video, audio, documents, archives, etc.) is uploaded as-is.
 const WEBP_CONVERTIBLE_TYPES = new Set(['image/jpeg', 'image/png', 'image/bmp', 'image/tiff']);
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024; // 50 MB
+const BLOCKED_UPLOAD_EXTENSIONS = new Set([
+  'html',
+  'htm',
+  'xhtml',
+  'shtml',
+  'js',
+  'mjs',
+  'cjs',
+  'php',
+  'asp',
+  'aspx',
+  'jsp',
+]);
 
 function extFromFilename(name: string) {
   const match = /\.([a-zA-Z0-9]+)$/.exec(name);
@@ -132,10 +146,16 @@ export async function uploadFile(file: File, onProgress?: (percentage: number) =
   if (!supabase) {
     throw new Error('Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.');
   }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error('File exceeds the 50 MB upload limit.');
+  }
 
   const shouldConvert = WEBP_CONVERTIBLE_TYPES.has(file.type);
   const outFile = shouldConvert ? await convertToWebP(file) : file;
   const ext = shouldConvert ? 'webp' : extFromFilename(file.name);
+  if (BLOCKED_UPLOAD_EXTENSIONS.has(ext)) {
+    throw new Error(`Uploading .${ext} files is not allowed.`);
+  }
 
   const { pathname } = await reserveSlug(ext);
   onProgress?.(10);

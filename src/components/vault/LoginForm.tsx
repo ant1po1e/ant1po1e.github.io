@@ -22,9 +22,14 @@ export const LoginForm: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) =>
   };
 
   return (
-    <div className="max-w-sm mx-auto py-14 text-center">
-      <Lock className="w-8 h-8 text-ink/58 mx-auto mb-3" />
-      <p className="text-ink/60 text-xs font-mono mb-6 leading-relaxed">
+    <div className="max-w-sm mx-auto py-10 text-center">
+      <div className="w-12 h-12 mx-auto mb-4 border border-orbit-border bg-orbit-surface-alt flex items-center justify-center text-orbit-teal">
+        <Lock className="w-5 h-5" />
+      </div>
+      <h2 className="font-display font-bold uppercase tracking-[0.2em] text-orbit-ink text-base mb-1.5">
+        RESTRICTED ACCESS
+      </h2>
+      <p className="text-orbit-muted text-sm font-mono mb-6 leading-relaxed">
         This vault is private. Enter the password to continue.
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -33,17 +38,20 @@ export const LoginForm: React.FC<{ onSuccess: () => void }> = ({ onSuccess }) =>
           autoFocus
           value={password}
           onChange={e => setPassword(e.target.value)}
-          placeholder="Password"
-          className="w-full text-center bg-paper/60 border border-ink/15 text-ink text-sm px-4 py-2.5 rounded focus:outline-none focus:border-rose placeholder:text-ink/45 transition-colors font-mono"
+          placeholder="Enter vault passphrase..."
+          className="w-full text-center bg-orbit-surface border border-orbit-border focus:bg-orbit-card focus:border-orbit-teal text-orbit-ink text-sm px-4 py-2.5 focus:outline-none placeholder:text-orbit-muted/70 transition-colors font-mono"
         />
-        {error && <p className="font-mono text-xs text-red-400">{error}</p>}
+        {error && (
+          <p className="font-mono text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/40 px-3 py-2">
+            {error}
+          </p>
+        )}
         <button
           type="submit"
           disabled={loading}
-
-          className="px-6 py-2.5 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold uppercase tracking-wider transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full py-2.5 bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs sm:text-sm font-mono font-semibold uppercase tracking-[0.18em] transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
         >
-          {loading ? 'Checking…' : 'Unlock'}
+          {loading ? 'VERIFYING…' : 'UNLOCK VAULT'}
         </button>
       </form>
     </div>

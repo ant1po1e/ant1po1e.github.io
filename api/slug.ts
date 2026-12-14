@@ -3,6 +3,7 @@ import crypto from 'node:crypto';
 import { verifyAuth } from './_lib/auth';
 import { cookieReader } from './_lib/cookies';
 import { getSupabaseAdmin, VAULT_BUCKET } from './_lib/supabaseAdmin';
+import { isAllowedUploadExtension, setNoStore } from './_lib/security';
 
 const SLUG_CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
 const MAX_ATTEMPTS = 6;
@@ -16,13 +17,18 @@ function randomSlug(length = 5): string {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  setNoStore(res);
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   if (!verifyAuth(cookieReader(req))) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
 
-  const ext = typeof req.query.ext === 'string' ? req.query.ext : '';
-  if (!ext || !/^[a-z0-9]{1,10}$/i.test(ext)) {
-    return res.status(400).json({ error: 'Invalid extension.' });
+  const rawExt = typeof req.query.ext === 'string' ? req.query.ext.trim().toLowerCase() : '';
+  if (!rawExt || !isAllowedUploadExtension(rawExt)) {
+    return res.status(400).json({ error: 'Invalid or disallowed file extension.' });
   }
 
   let supabase;
@@ -30,11 +36,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     supabase = getSupabaseAdmin();
   } catch (err) {
     console.error('slug handler: Supabase client init failed:', err);
-    return res.status(500).json({ error: err instanceof Error ? err.message : 'Supabase is not configured.' });
+    return res.status(500).json({ error: 'Storage service is not configured.' });
   }
 
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
-    const name = `${randomSlug()}.${ext}`;
+    const name = `${randomSlug()}.${rawExt}`;
     // list()'s "search" option filters to exact-prefix matches within the
     // folder — this is Supabase Storage's equivalent of @vercel/blob's
     // head()-throws-if-missing check used here before.

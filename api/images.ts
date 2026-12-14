@@ -2,8 +2,14 @@ import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { verifyAuth } from './_lib/auth';
 import { cookieReader } from './_lib/cookies';
 import { getSupabaseAdmin, VAULT_BUCKET } from './_lib/supabaseAdmin';
+import { setNoStore } from './_lib/security';
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  setNoStore(res);
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   if (!verifyAuth(cookieReader(req))) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -35,6 +41,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ images });
   } catch (err) {
     console.error('images handler error:', err);
-    return res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    return res.status(500).json({ error: 'Failed to load images.' });
   }
 }

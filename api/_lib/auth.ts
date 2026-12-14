@@ -31,7 +31,7 @@ export interface CookieAttributes {
 }
 
 export function sessionCookieAttributes(): CookieAttributes {
-  const isProd = process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production';
+  const isProd = Boolean(process.env.VERCEL) || process.env.NODE_ENV === 'production';
 
   return {
     httpOnly: true,
@@ -68,9 +68,12 @@ export function verifyAuth(cookieStore: CookieReader): boolean {
   const b = Buffer.from(expected);
   if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
 
-  const [, expiresStr] = payload.split('.');
-  const expires = Number(expiresStr);
-  if (!expires || Date.now() > expires) return false;
+  const parts = payload.split('.');
+  if (parts.length !== 2 || parts[0] !== 'ok' || !/^\d+$/.test(parts[1])) {
+    return false;
+  }
+  const expires = Number(parts[1]);
+  if (!Number.isFinite(expires) || Date.now() > expires) return false;
 
   return true;
 }
@@ -82,13 +85,9 @@ export function checkPassword(candidate: unknown): boolean {
   }
   if (typeof candidate !== 'string' || candidate.length === 0) return false;
 
-  const a = Buffer.from(candidate);
-  const b = Buffer.from(real);
-  if (a.length !== b.length) {
-    // still run a timing-safe compare against a same-length buffer to avoid
-    // leaking length via timing, then return false
-    crypto.timingSafeEqual(Buffer.alloc(b.length), Buffer.alloc(b.length));
-    return false;
-  }
+  // Hash both values to fixed-length 32-byte digests so timingSafeEqual
+  // never leaks password length via comparison timing.
+  const a = crypto.createHash('sha256').update(candidate, 'utf8').digest();
+  const b = crypto.createHash('sha256').update(real, 'utf8').digest();
   return crypto.timingSafeEqual(a, b);
 }

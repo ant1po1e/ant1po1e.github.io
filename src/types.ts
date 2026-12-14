@@ -10,6 +10,7 @@ export interface PageItem {
   title: string;
   catalogueNumber: string;
   cover: string;
+  heroImage?: string;
   source: string;
   accentColor: string;
   secondaryAccent?: string;

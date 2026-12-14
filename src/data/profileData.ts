@@ -9,53 +9,47 @@ export const PROFILE_DATA: PortfolioProfile = {
     statement:
         "Passionate about coding, game design, and rhythm games. Crafting games from the ground up, writing tools for developers & mappers, and organizing community tournaments.",
     bioParagraphs: [
-        "Hello! I'm Antipole, a desktop developer and game developer (sometimes I do web also). I create desktop apps and games that are not only functional but also visually appealing. My passion for coding and design drives me to constantly learn and improve my skills, delivering creative and efficient solutions for every project I undertake.",
+        "Hello! I'm Antipole, a desktop and game developer (and occasionally web). I create desktop apps and games that are not only functional but also visually appealing. My passion for coding and design drives me to constantly learn and improve my skills, delivering creative and efficient solutions for every project I undertake.",
     ],
     skills: [
         {
             category: "Game Development",
             items: [
                 "C#",
+                "LUA",
                 "Unity Engine",
-                "Godot Engine",
-                "2D Puzzle Design",
-                "Game Physics",
-                "Audio Implementation",
-                "Itch.io Deployment",
+                "Roblox"
             ],
         },
         {
-            category: "Web & Frontend",
+            category: "Website Development",
             items: [
                 "TypeScript",
-                "JavaScript",
+                "NextJS",
                 "React",
+                "JavaScript",
                 "Tailwind CSS",
-                "HTML5 / Canvas",
-                "Vite",
-                "Responsive Design",
-                "REST APIs",
+                "Laravel",
+                "PHP",
             ],
         },
         {
-            category: "Rhythm Games & Mapping",
+            category: "Desktop Development",
             items: [
-                "osu!mania 4K & 7K Mapping",
-                "Scroll Velocity (SV) Scripting",
-                "Pattern Engineering (Chordjack, Streams, LN)",
-                "Tournament Map Pooling",
-                "Hitsounding & Timing",
-                "Community Staffing",
+                "C#",
+                ".NET",
+                "WPF",
+                "Rust",
             ],
         },
         {
-            category: "Tools & Scripting",
+            category: "Tools",
             items: [
-                "Python",
                 "Git & GitHub",
-                "Discord Bot Development",
-                "SV Calculation Algorithms",
-                "Pomodoro & Workflow Optimization",
+                "Figma",
+                "Blender",
+                "Visual Studio Code",
+                "Visual Studio 2026",
             ],
         },
     ],
@@ -72,7 +66,7 @@ export const PROFILE_DATA: PortfolioProfile = {
             role: "osu!mania Beatmap Creator & Custom Mapper",
             company: "osu! Community & Tournaments",
             description:
-                "Created acclaimed 4K/7K beatmaps (HANIPAGANDA, FLAMEWALL, Digital Kecak No.5), custom tournament charts, and educational mapping guides.",
+                "Created acclaimed 4K beatmaps (HANIPAGANDA, FLAMEWALL, Digital Kecak No.5), custom tournament charts, and educational mapping guides.",
         },
         {
             period: "2022 — PRESENT",

@@ -1,14 +1,18 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, Pause, Play, X } from 'lucide-react';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { usePresence } from '../../hooks/usePresence';
 import { gsap, useGSAP, withMotion } from '../../lib/motionUtils';
+import { bgmPlayer, BgmSnapshot } from '../../lib/bgmPlayer';
 
 export const TopRightNav: React.FC = () => {
   const location = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [audioState, setAudioState] = useState<BgmSnapshot>(() => bgmPlayer.getSnapshot());
   const isMobile = useIsMobile();
+
+  useEffect(() => bgmPlayer.subscribe(setAudioState), []);
 
   const navItems = [
       { label: "HOME", path: "/"},
@@ -141,6 +145,17 @@ export const TopRightNav: React.FC = () => {
           style={{ opacity: 0, visibility: 'hidden' }}
         />
       </nav>
+
+      {/* Subtle BGM toggle on inner pages */}
+      <button
+        type="button"
+        onClick={() => void bgmPlayer.toggle()}
+        aria-label={audioState.isPlaying ? 'Pause background music' : 'Play background music'}
+        title={audioState.isPlaying ? 'Pause BGM' : 'Play BGM'}
+        className="p-2 rounded-full border border-ink/15 bg-wash/60 backdrop-blur-md text-ink/75 hover:text-ink hover:border-teal/60 transition-colors cursor-pointer"
+      >
+        {audioState.isPlaying ? <Pause className="w-3.5 h-3.5 text-teal-deep" /> : <Play className="w-3.5 h-3.5" />}
+      </button>
 
       {/* Mobile Menu Trigger */}
       <button

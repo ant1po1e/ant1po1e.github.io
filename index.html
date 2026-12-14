@@ -9,7 +9,20 @@
     <meta property="og:description" content="Explore interactive pages, creative engineering, audiovisual works, and lab experiments." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#131b2a" />
+    <meta name="theme-color" content="#e8edf3" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('orbit-theme');
+          var isDark = stored === 'dark' || (!stored && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0c121e');
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Google Fonts for Editorial & Anime-inspired Japanese Aesthetics -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

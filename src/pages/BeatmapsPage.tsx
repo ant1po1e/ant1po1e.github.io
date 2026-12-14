@@ -5,27 +5,22 @@ import React, {
     useState,
     type ReactNode,
 } from "react";
-import { Link } from "react-router-dom";
 import {
     useContributedBeatmaps,
     extractBeatmapsetId,
 } from "../hooks/useContributedBeatmaps";
-import {
-    ArrowLeft,
-    ArrowRight,
-    RefreshCw,
-    Settings2,
-} from "lucide-react";
+import { OrbitPageShell } from "../components/orbit/OrbitPageShell";
+import { RefreshCw, Settings2 } from "lucide-react";
 
 const ITEMS_PER_PAGE = 6;
 
 const BADGE_STYLE: Record<string, string> = {
-    ranked: "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30",
-    tournaments: "bg-amber-500/15 text-amber-400 border border-amber-500/30",
-    contest: "bg-pink-500/15 text-pink-400 border border-pink-500/30",
-    hs: "bg-orange-500/15 text-orange-400 border border-orange-500/30",
-    collab: "bg-violet-500/15 text-violet-400 border border-violet-500/30",
-    gd: "bg-red-500/15 text-red-400 border border-red-500/30",
+    ranked: "bg-emerald-500/25 text-emerald-200 border border-emerald-400/50",
+    tournaments: "bg-amber-500/25 text-amber-200 border border-amber-400/50",
+    contest: "bg-pink-500/25 text-pink-200 border border-pink-400/50",
+    hs: "bg-orange-500/25 text-orange-200 border border-orange-400/50",
+    collab: "bg-violet-500/25 text-violet-200 border border-violet-400/50",
+    gd: "bg-red-500/25 text-red-200 border border-red-400/50",
 };
 
 function TruncTooltip({
@@ -62,7 +57,6 @@ export const BeatmapsPage: React.FC = () => {
 
     useEffect(() => {
         document.title = "Beatmaps & osu!mania — Antipole (ant1po1e)";
-        window.scrollTo(0, 0);
     }, []);
 
     const availableBadges = useMemo(() => {
@@ -89,232 +83,160 @@ export const BeatmapsPage: React.FC = () => {
         start + ITEMS_PER_PAGE,
     );
 
+    const toolbar =
+        configured && availableBadges.length > 1 && !error ? (
+            <>
+                {availableBadges.map((b) => (
+                    <button
+                        key={b}
+                        type="button"
+                        onClick={() => setSelectedBadge(b)}
+                        className={`px-3 py-1 text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
+                            selectedBadge === b
+                                ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
+                                : "bg-orbit-card hover:border-orbit-teal text-orbit-muted hover:text-orbit-ink border-orbit-border"
+                        }`}>
+                        {b}
+                    </button>
+                ))}
+            </>
+        ) : undefined;
+
     return (
-        <main
-            id="beatmaps-page-view"
-            className="relative h-dvh w-full bg-transparent text-ink overflow-hidden pt-16 sm:pt-20 pb-3 sm:pb-4 px-3 sm:px-6 md:px-8 flex flex-col items-center selection:bg-ink selection:text-paper">
-            {/* Ambient background glow */}
-            <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 h-175 rounded-full bg-radial from-teal/10 via-teal/15 to-transparent blur-3xl" />
-                <div className="absolute inset-0 noise-overlay opacity-30" />
-            </div>
+        <OrbitPageShell
+            sectorCode="03"
+            title="CONTRIBUTED BEATMAPS"
+            backSlug="beatmaps"
+            toolbar={toolbar}
+            footerLeft={
+                configured
+                    ? `SHOWING ${filteredBeatmaps.length} OF ${beatmaps.length} CHARTS`
+                    : "FEED NOT CONFIGURED"
+            }
+            nextLink={{ label: "STAFFING", to: "/staffing" }}>
+            {!configured ? (
+                <div className="max-w-md mx-auto p-6 border border-orbit-border bg-orbit-card text-center space-y-2">
+                    <Settings2 className="w-5 h-5 text-orbit-muted mx-auto" />
+                    <p className="font-mono text-sm font-semibold text-orbit-ink">
+                        Beatmap feed isn't configured yet.
+                    </p>
+                    <p className="font-mono text-xs text-orbit-muted leading-relaxed">
+                        Set <code>VITE_SUPABASE_URL</code> and{" "}
+                        <code>VITE_SUPABASE_ANON_KEY</code> in{" "}
+                        <code>.env</code> and restart the dev server.
+                    </p>
+                </div>
+            ) : error ? (
+                <div className="max-w-md mx-auto p-6 border border-orbit-border bg-orbit-card text-center space-y-3">
+                    <p className="font-mono text-sm text-red-600 dark:text-red-400">
+                        {error}
+                    </p>
+                    <button
+                        type="button"
+                        onClick={refetch}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 py-2 bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] transition-colors cursor-pointer">
+                        <RefreshCw className="w-3 h-3" />
+                        <span>Retry</span>
+                    </button>
+                </div>
+            ) : (
+                <div className="space-y-5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        {loading ? (
+                            [...Array(6)].map((_, i) => (
+                                <div
+                                    key={i}
+                                    className="relative w-full h-40 overflow-hidden border border-orbit-border bg-orbit-surface-alt">
+                                    <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/70 dark:via-white/10 to-transparent" />
+                                </div>
+                            ))
+                        ) : filteredBeatmaps.length === 0 ? (
+                            <div className="col-span-full font-mono text-xs text-orbit-muted py-10 text-center">
+                                No beatmaps found for this badge.
+                            </div>
+                        ) : (
+                            currentBeatmaps.map((set, index) => {
+                                const beatmapId = extractBeatmapsetId(set.link);
+                                return (
+                                    <a
+                                        key={`${set.link}-${index}`}
+                                        href={set.link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="group relative h-40 border border-orbit-border hover:border-orbit-teal overflow-hidden transition-colors bg-[#131c2c]"
+                                        style={{
+                                            backgroundImage: `url(https://assets.ppy.sh/beatmaps/${beatmapId}/covers/card.jpg)`,
+                                            backgroundSize: "cover",
+                                            backgroundPosition: "center",
+                                        }}
+                                        aria-label={`Beatmap ${set.title} by ${set.artist}`}>
+                                        <div className="absolute inset-0 bg-gradient-to-t from-[#131d2e]/95 via-[#131d2e]/65 to-[#131d2e]/15 p-4 flex flex-col justify-end transition-colors group-hover:from-[#131d2e]/90">
+                                            <TruncTooltip className="font-display font-semibold text-base sm:text-lg text-white mb-0.5">
+                                                {set.title}
+                                            </TruncTooltip>
+                                            <TruncTooltip className="font-mono text-xs text-white/80 mb-2">
+                                                {set.artist}
+                                            </TruncTooltip>
 
-            {/* Main Framed Container with Inner Scroll */}
-            <div className="relative z-10 w-full max-w-6xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
-                {/* Container Top Header Bar */}
-                <header className="shrink-0 flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
-                    <div className="flex items-center gap-3">
-                        <Link
-                            to="/?p=beatmaps"
-                            className="group flex items-center gap-1.5 text-xs font-mono tracking-[0.2em] text-ink/60 hover:text-ink transition-colors">
-                            <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                        </Link>
-                        <span className="text-ink/35 hidden sm:inline">
-                            |
-                        </span>
-                        <span className="text-[12px] font-japanese tracking-[0.3em] text-ink/65 uppercase hidden sm:inline">
-                            CONTRIBUTED BEATMAPS
-                        </span>
+                                            {set.badges &&
+                                                set.badges.length > 0 && (
+                                                    <div className="flex flex-wrap gap-1.5">
+                                                        {set.badges.map(
+                                                            (badge, i) => (
+                                                                <span
+                                                                    key={i}
+                                                                    className={`px-2 py-0.5 font-mono text-[11px] uppercase font-semibold ${
+                                                                        BADGE_STYLE[
+                                                                            badge.toLowerCase()
+                                                                        ] ||
+                                                                        "bg-white/15 text-white border border-white/30"
+                                                                    }`}>
+                                                                    {badge}
+                                                                </span>
+                                                            ),
+                                                        )}
+                                                    </div>
+                                                )}
+                                        </div>
+                                    </a>
+                                );
+                            })
+                        )}
                     </div>
 
-                    {/* Badge Filter Tabs (dynamic — derived from the fetched feed) */}
-                    {configured && availableBadges.length > 1 && !error && (
-                        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                            {availableBadges.map((b) => (
-                                <button
-                                    key={b}
-                                    onClick={() => setSelectedBadge(b)}
-                                    className={`px-2.5 py-0.5 rounded text-[12px] font-mono uppercase tracking-wider whitespace-nowrap transition-colors ${
-                                        selectedBadge === b
-                                            ? "bg-teal text-paper font-semibold"
-                                            : "bg-ink/5 hover:bg-ink/10 text-ink/68 hover:text-ink border border-ink/10"
-                                    }`}>
-                                    {b}
-                                </button>
-                            ))}
-                        </div>
-                    )}
-                </header>
-
-                {/* Inner Scrollable Body */}
-                <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 md:p-8">
-                    {/* Section Hero Banner */}
-                    <div className="text-center max-w-2xl mx-auto pt-2 pb-6">
-                        <h1 className="text-2xl sm:text-4xl font-display font-light uppercase tracking-[0.25em] text-ink mb-2">
-                            Contributed Beatmaps
-                        </h1>
-                    </div>
-
-                    {/* Not Configured State */}
-                    {!configured ? (
-                        <div className="max-w-md mx-auto p-6 rounded-lg border border-ink/10 bg-ink/2 text-center space-y-2">
-                            <Settings2 className="w-5 h-5 text-ink/58 mx-auto" />
-                            <p className="font-mono text-xs text-ink/68">
-                                Beatmap feed isn't configured yet.
-                            </p>
-                            <p className="font-mono text-[12px] text-ink/58 leading-relaxed">
-                                Set{" "}
-                                <code className="text-ink/60">
-                                    VITE_SUPABASE_URL
-                                </code>{" "}
-                                and{" "}
-                                <code className="text-ink/60">
-                                    VITE_SUPABASE_ANON_KEY
-                                </code>{" "}
-                                in <code className="text-ink/60">.env</code>{" "}
-                                (see{" "}
-                                <code className="text-ink/60">
-                                    .env.example
-                                </code>
-                                ) and restart the dev server.
-                            </p>
-                        </div>
-                    ) : error ? (
-                        /* Error State */
-                        <div className="max-w-md mx-auto p-6 rounded-lg border border-ink/10 bg-ink/2 text-center space-y-3">
-                            <p className="font-mono text-xs text-red-400">
-                                {error}
-                            </p>
+                    {totalPages > 1 && !loading && (
+                        <div className="flex justify-center items-center gap-3 font-mono">
                             <button
-                                onClick={refetch}
-                                className="inline-flex items-center gap-1.5 font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded bg-ink/10 hover:bg-ink/20 text-ink transition-colors">
-                                <RefreshCw className="w-3 h-3" />
-                                <span>Retry</span>
+                                type="button"
+                                disabled={currentPage === 1}
+                                onClick={() =>
+                                    setCurrentPage((prev) =>
+                                        Math.max(1, prev - 1),
+                                    )
+                                }
+                                className="px-3.5 py-1.5 text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+                                Prev
+                            </button>
+
+                            <span className="text-orbit-muted text-xs uppercase tracking-wider">
+                                Page {currentPage} / {totalPages}
+                            </span>
+
+                            <button
+                                type="button"
+                                disabled={currentPage === totalPages}
+                                onClick={() =>
+                                    setCurrentPage((prev) =>
+                                        Math.min(totalPages, prev + 1),
+                                    )
+                                }
+                                className="px-3.5 py-1.5 text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+                                Next
                             </button>
                         </div>
-                    ) : (
-                        <>
-                            {/* Beatmaps Grid */}
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                                {loading ? (
-                                    [...Array(6)].map((_, i) => (
-                                        <div
-                                            key={i}
-                                            className="relative w-full h-37.5 overflow-hidden rounded-lg border border-ink/10 bg-ink/3">
-                                            <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-rose/10 to-transparent" />
-                                        </div>
-                                    ))
-                                ) : filteredBeatmaps.length === 0 ? (
-                                    <div className="col-span-full font-mono text-xs text-ink/65 py-10 text-center">
-                                        No beatmaps found for this badge.
-                                    </div>
-                                ) : (
-                                    currentBeatmaps.map((set, index) => {
-                                        const beatmapId = extractBeatmapsetId(
-                                            set.link,
-                                        );
-                                        return (
-                                            <a
-                                                key={`${set.link}-${index}`}
-                                                href={set.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="group relative h-37.5 rounded-lg border border-ink overflow-hidden transition-all duration-300 hover:border-teal"
-                                                style={{
-                                                    backgroundImage: `url(https://assets.ppy.sh/beatmaps/${beatmapId}/covers/card.jpg)`,
-                                                    backgroundSize: "cover",
-                                                    backgroundPosition:
-                                                        "center",
-                                                }}
-                                                aria-label={`Beatmap ${set.title} by ${set.artist}`}>
-                                                <div className="absolute inset-0 bg-linear-to-t from-paper via-paper/75 to-paper/15 p-4 flex flex-col justify-end transition-colors duration-300 group-hover:from-paper/85">
-                                                    <TruncTooltip className="font-display italic text-base text-ink mb-0.5">
-                                                        {set.title}
-                                                    </TruncTooltip>
-                                                    <TruncTooltip className="font-mono text-[12px] text-ink/75 mb-1.5">
-                                                        {set.artist}
-                                                    </TruncTooltip>
-
-                                                    {set.badges &&
-                                                        set.badges.length >
-                                                            0 && (
-                                                            <div className="flex flex-wrap gap-1">
-                                                                {set.badges.map(
-                                                                    (
-                                                                        badge,
-                                                                        i,
-                                                                    ) => (
-                                                                        <span
-                                                                            key={
-                                                                                i
-                                                                            }
-                                                                            className={`px-1.5 py-px font-mono text-[9px] uppercase font-medium rounded-sm ${
-                                                                                BADGE_STYLE[
-                                                                                    badge.toLowerCase()
-                                                                                ] ||
-                                                                                "bg-ink/10 text-ink/75 border border-ink/15"
-                                                                            }`}>
-                                                                            {
-                                                                                badge
-                                                                            }
-                                                                        </span>
-                                                                    ),
-                                                                )}
-                                                            </div>
-                                                        )}
-                                                </div>
-                                            </a>
-                                        );
-                                    })
-                                )}
-                            </div>
-
-                            {/* Pagination */}
-                            {totalPages > 1 && !loading && (
-                                <div className="flex justify-center items-center gap-4 font-mono mt-6">
-                                    <button
-                                        disabled={currentPage === 1}
-                                        onClick={() =>
-                                            setCurrentPage((prev) =>
-                                                Math.max(1, prev - 1),
-                                            )
-                                        }
-                                        aria-label="Previous page"
-                                        className="px-3 py-1.5 text-[12px] uppercase tracking-wide rounded bg-ink/5 hover:bg-ink/10 text-ink/75 hover:text-ink border border-ink/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
-                                        Prev
-                                    </button>
-
-                                    <span className="text-ink/65 text-[12px] uppercase tracking-wide">
-                                        Page {currentPage} of {totalPages}
-                                    </span>
-
-                                    <button
-                                        disabled={currentPage === totalPages}
-                                        onClick={() =>
-                                            setCurrentPage((prev) =>
-                                                Math.min(totalPages, prev + 1),
-                                            )
-                                        }
-                                        aria-label="Next page"
-                                        className="px-3 py-1.5 text-[12px] uppercase tracking-wide rounded bg-ink/5 hover:bg-ink/10 text-ink/75 hover:text-ink border border-ink/10 disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
-                                        Next
-                                    </button>
-                                </div>
-                            )}
-                        </>
                     )}
                 </div>
-
-                {/* Container Bottom Status Footer */}
-                <footer className="shrink-0 flex items-center justify-between px-4 sm:px-6 py-2.5 border-t border-ink/10 bg-wash/60 text-[12px] sm:text-[11px] font-mono text-ink/65">
-                    <div className="flex items-center gap-3">
-                        <span>
-                            {configured
-                                ? `SHOWING ${filteredBeatmaps.length} OF ${beatmaps.length} CHARTS`
-                                : "FEED NOT CONFIGURED"}
-                        </span>
-                    </div>
-
-                    <div className="flex items-center gap-4">
-                        <Link
-                            to="/staffing"
-                            className="flex items-center gap-1.5 text-ink hover:text-teal-deep font-medium transition-colors">
-                            <span>STAFFING</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
-                    </div>
-                </footer>
-            </div>
-        </main>
+            )}
+        </OrbitPageShell>
     );
 };

@@ -95,7 +95,7 @@ export const PROJECTS_LIST: ProjectItem[] = [
     id: 'gothicvania',
     title: 'Gothicvania',
     image: '/projects/gothicvania.webp',
-    alt: 'Find The Key',
+    alt: 'Gothicvania',
     link: 'https://github.com/ant1po1e/Gothicvania',
     stack: ['unity', 'c#'],
     icon: 'code',

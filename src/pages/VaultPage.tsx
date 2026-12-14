@@ -1,5 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
 import {
     checkSession,
     deleteImage,
@@ -8,6 +7,7 @@ import {
     type VaultImage,
     type VaultUploadResult,
 } from "../lib/vaultApi";
+import { OrbitPageShell } from "../components/orbit/OrbitPageShell";
 import { LoginForm } from "../components/vault/LoginForm";
 import { UploadZone } from "../components/vault/UploadZone";
 import { FileListModal } from "../components/vault/FileListModal";
@@ -15,10 +15,17 @@ import { FileLightbox } from "../components/vault/FileLightbox";
 import { MessagesSection } from "../components/vault/MessagesSection";
 import { LinkShortener } from "../components/vault/LinkShortener";
 import { BeatmapsManager } from "../components/vault/BeatmapsManager";
-import { ArrowLeft, RefreshCw, LogOut, Images, Shield } from "lucide-react";
+import { RefreshCw, LogOut, Images, Shield } from "lucide-react";
 
 type AuthState = "checking" | "out" | "in";
 type VaultTab = "files" | "messages" | "links" | "beatmaps";
+
+const VAULT_TABS: { key: VaultTab; label: string }[] = [
+    { key: "files", label: "FILES" },
+    { key: "messages", label: "MESSAGES" },
+    { key: "links", label: "LINKS" },
+    { key: "beatmaps", label: "BEATMAPS" },
+];
 
 export const VaultPage: React.FC = () => {
     const [authState, setAuthState] = useState<AuthState>("checking");
@@ -92,151 +99,102 @@ export const VaultPage: React.FC = () => {
         }
     };
 
-    return (
-        <main
-            id="vault-page-view"
-            className="relative h-dvh w-full bg-transparent text-ink overflow-hidden pt-16 sm:pt-20 pb-3 sm:pb-4 px-3 sm:px-6 md:px-8 flex flex-col items-center selection:bg-ink selection:text-paper">
-            {/* Background Ambient Glow */}
-            <div className="fixed inset-0 pointer-events-none z-0">
-                <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-radial from-rose/10 via-rose/15 to-transparent blur-3xl" />
-                <div className="absolute inset-0 noise-overlay opacity-30" />
+    const toolbar =
+        authState === "in" ? (
+            <div className="flex items-center gap-1.5">
+                {VAULT_TABS.map((tab) => (
+                    <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => setActiveTab(tab.key)}
+                        className={`px-3 py-1 text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
+                            activeTab === tab.key
+                                ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
+                                : "bg-orbit-card hover:border-orbit-teal text-orbit-muted hover:text-orbit-ink border-orbit-border"
+                        }`}>
+                        {tab.label}
+                    </button>
+                ))}
+                <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 border border-orbit-border bg-orbit-card hover:border-red-400 hover:text-red-500 text-xs font-mono uppercase tracking-wider text-orbit-muted transition-colors cursor-pointer shrink-0">
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span className="hidden sm:inline">LOG OUT</span>
+                </button>
             </div>
+        ) : (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-orbit-teal/45 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep tracking-widest uppercase">
+                <Shield className="w-3.5 h-3.5 text-orbit-teal" />
+                PRIVATE
+            </span>
+        );
 
-            {/* Main Framed Container */}
-            <div className="relative z-10 w-full max-w-xl flex-1 min-h-0 glass-panel rounded-lg flex flex-col overflow-hidden">
-                {/* Header */}
-                <header className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-3 border-b border-ink/10 bg-wash/60">
-                    <Link
-                        to="/"
-                        className="group flex items-center gap-1.5 text-xs font-mono tracking-[0.2em] text-ink/60 hover:text-ink transition-colors">
-                        <ArrowLeft className="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5" />
-                        <span>HOME</span>
-                    </Link>
+    const footerLeft =
+        authState === "in"
+            ? activeTab === "files"
+                ? `VAULT UNLOCKED // ${images.length} ${images.length === 1 ? "FILE" : "FILES"} STORED`
+                : `VAULT UNLOCKED // MODULE: ${activeTab.toUpperCase()}`
+            : "PRIVATE VAULT // AUTHENTICATION REQUIRED";
 
-                    <div className="flex items-center gap-1.5 text-[12px] font-mono tracking-widest text-ink/58 uppercase">
-                        <Shield className="w-3 h-3" />
-                        <span>PRIVATE</span>
-                    </div>
-                </header>
-
-                {/* Body */}
-                <div
-                    ref={bodyRef}
-                    className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-5 sm:p-6 md:p-8">
-                    <div className="flex items-center justify-center gap-3 mb-2">
-                        <h1 className="font-display uppercase tracking-[0.25em] text-ink text-2xl sm:text-3xl">
-                            Vault
-                        </h1>
-                        {authState === "in" && activeTab === "files" && (
-                            <span className="font-mono text-ink/65 text-xs">
-                                {images.length}{" "}
-                                {images.length === 1 ? "file" : "files"}
+    return (
+        <OrbitPageShell
+            sectorCode="07"
+            title="VAULT"
+            toolbar={toolbar}
+            footerLeft={footerLeft}
+            nextLink={{ label: "HOME", to: "/" }}>
+            <div ref={bodyRef} className="max-w-3xl mx-auto">
+                <div className="border border-orbit-border bg-orbit-card p-4 sm:p-7">
+                    {authState === "checking" && (
+                        <div className="flex flex-col items-center justify-center py-16 gap-3">
+                            <RefreshCw className="w-6 h-6 text-orbit-teal animate-spin" />
+                            <span className="font-mono text-xs uppercase tracking-[0.2em] text-orbit-muted">
+                                VERIFYING SESSION...
                             </span>
-                        )}
-                    </div>
+                        </div>
+                    )}
 
-                    <div className="mt-5 pt-5 border-t border-ink/10">
-                        {authState === "checking" && (
-                            <div className="flex justify-center py-16">
-                                <RefreshCw className="w-6 h-6 text-ink/58 animate-spin" />
-                            </div>
-                        )}
+                    {authState === "out" && (
+                        <LoginForm
+                            onSuccess={() => {
+                                setAuthState("in");
+                                loadImages();
+                            }}
+                        />
+                    )}
 
-                        {authState === "out" && (
-                            <LoginForm
-                                onSuccess={() => {
-                                    setAuthState("in");
-                                    loadImages();
-                                }}
-                            />
-                        )}
+                    {authState === "in" && (
+                        <>
+                            {activeTab === "files" ? (
+                                <div className="space-y-4">
+                                    <UploadZone onUploaded={handleUploaded} />
 
-                        {authState === "in" && (
-                            <>
-                                <div className="flex items-center justify-between mb-4 gap-3">
-                                    <div className="flex items-center gap-1 border border-ink/10 rounded p-1">
-                                        <button
-                                            onClick={() =>
-                                                setActiveTab("files")
-                                            }
-                                            className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
-                                                activeTab === "files"
-                                                    ? "bg-teal text-paper font-semibold"
-                                                    : "text-ink/60 hover:text-ink"
-                                            }`}>
-                                            Files
-                                        </button>
-                                        <button
-                                            onClick={() =>
-                                                setActiveTab("messages")
-                                            }
-                                            className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
-                                                activeTab === "messages"
-                                                    ? "bg-teal text-paper font-semibold"
-                                                    : "text-ink/60 hover:text-ink"
-                                            }`}>
-                                            Messages
-                                        </button>
-                                        <button
-                                            onClick={() =>
-                                                setActiveTab("links")
-                                            }
-                                            className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
-                                                activeTab === "links"
-                                                    ? "bg-teal text-paper font-semibold"
-                                                    : "text-ink/60 hover:text-ink"
-                                            }`}>
-                                            Links
-                                        </button>
-                                        <button
-                                            onClick={() =>
-                                                setActiveTab("beatmaps")
-                                            }
-                                            className={`font-mono text-[12px] uppercase tracking-wide px-3 py-1.5 rounded transition-colors duration-300 ${
-                                                activeTab === "beatmaps"
-                                                    ? "bg-teal text-paper font-semibold"
-                                                    : "text-ink/60 hover:text-ink"
-                                            }`}>
-                                            Beatmaps
-                                        </button>
-                                    </div>
+                                    {error && (
+                                        <p className="font-mono text-xs text-red-600 dark:text-red-300 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-500/40 px-3 py-2">
+                                            {error}
+                                        </p>
+                                    )}
 
                                     <button
-                                        onClick={handleLogout}
-                                        className="font-mono text-[12px] uppercase tracking-wide text-ink/65 hover:text-red-400 transition-colors duration-300 flex items-center gap-1 shrink-0">
-                                        <LogOut className="w-3 h-3" /> Log out
+                                        type="button"
+                                        onClick={() => setListOpen(true)}
+                                        className="w-full flex items-center justify-center gap-2 bg-orbit-surface hover:bg-orbit-active-bg hover:text-orbit-active-fg hover:border-orbit-active-bg border border-orbit-border py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orbit-ink transition-colors cursor-pointer">
+                                        <Images className="w-4 h-4" />
+                                        <span>
+                                            View files ({images.length})
+                                        </span>
                                     </button>
                                 </div>
-
-                                {activeTab === "files" ? (
-                                    <>
-                                        <UploadZone
-                                            onUploaded={handleUploaded}
-                                        />
-
-                                        {error && (
-                                            <p className="font-mono text-xs text-red-400 mb-4">
-                                                {error}
-                                            </p>
-                                        )}
-
-                                        <button
-                                            onClick={() => setListOpen(true)}
-                                            className="w-full flex items-center justify-center gap-2 bg-ink/[0.02] hover:border-rose/40 hover:text-rose-deep border border-ink/10 rounded py-3 font-mono text-[12px] uppercase tracking-wide text-ink transition-colors duration-300">
-                                            <Images className="w-3.5 h-3.5" />
-                                            View files ({images.length})
-                                        </button>
-                                    </>
-                                ) : activeTab === "messages" ? (
-                                    <MessagesSection />
-                                ) : activeTab === "links" ? (
-                                    <LinkShortener />
-                                ) : (
-                                    <BeatmapsManager />
-                                )}
-                            </>
-                        )}
-                    </div>
+                            ) : activeTab === "messages" ? (
+                                <MessagesSection />
+                            ) : activeTab === "links" ? (
+                                <LinkShortener />
+                            ) : (
+                                <BeatmapsManager />
+                            )}
+                        </>
+                    )}
                 </div>
             </div>
 
@@ -246,7 +204,7 @@ export const VaultPage: React.FC = () => {
                     onClose={() => setListOpen(false)}
                     onSelect={setSelected}
                     onDelete={handleDelete}
-                    maxHeight={bodyHeight}
+                    maxHeight={bodyHeight ? Math.max(bodyHeight, 480) : null}
                 />
             )}
 
@@ -254,8 +212,8 @@ export const VaultPage: React.FC = () => {
                 image={selected}
                 onClose={() => setSelected(null)}
                 onDelete={handleDelete}
-                maxHeight={bodyHeight}
+                maxHeight={bodyHeight ? Math.max(bodyHeight, 480) : null}
             />
-        </main>
+        </OrbitPageShell>
     );
 };

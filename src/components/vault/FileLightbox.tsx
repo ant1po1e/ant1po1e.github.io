@@ -31,18 +31,18 @@ const CopyRow: React.FC<{ label: string; value: string }> = ({
 
     return (
         <div className="flex items-center gap-2">
-            <span className="w-16 shrink-0 font-mono text-[9px] tracking-widest text-ink/65 uppercase">
+            <span className="w-20 shrink-0 font-mono text-xs tracking-wider text-orbit-muted uppercase">
                 {label}
             </span>
-            <code className="flex-1 truncate bg-paper/60 border border-ink/10 rounded px-2 py-1.5 text-[12px] text-ink/75 font-mono">
+            <code className="flex-1 truncate bg-orbit-card border border-orbit-border px-2.5 py-1.5 text-xs text-orbit-ink font-mono">
                 {value}
             </code>
             <button
                 onClick={handleCopy}
-                className={`shrink-0 font-mono text-[9px] font-semibold uppercase tracking-widest px-2.5 py-1.5 rounded border transition-colors duration-300 ${
+                className={`shrink-0 font-mono text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border transition-colors cursor-pointer ${
                     copied
-                        ? "border-rose text-rose-deep"
-                        : "border-ink/10 text-ink/65 hover:text-ink hover:border-ink/30"
+                        ? "border-orbit-teal bg-orbit-teal-tint text-orbit-teal-deep"
+                        : "border-orbit-border bg-orbit-card text-orbit-muted hover:text-orbit-teal hover:border-orbit-teal"
                 }`}>
                 {copied ? "Copied" : "Copy"}
             </button>
@@ -79,10 +79,10 @@ export const FileLightbox: React.FC<FileLightboxProps> = ({
 
     return (
         <div
-            className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm flex items-center justify-center p-6"
+            className="fixed inset-0 z-50 bg-[#090e17]/65 flex items-center justify-center p-6"
             onClick={onClose}>
             <div
-                className="max-w-3xl w-full bg-paper border border-ink/10 rounded-lg shadow-2xl flex flex-col items-center py-6 px-6 overflow-y-auto custom-scrollbar"
+                className="max-w-3xl w-full bg-orbit-surface border border-orbit-border shadow-2xl flex flex-col items-center py-6 px-6 overflow-y-auto orbit-scrollbar"
                 style={{ maxHeight: maxHeight ? `${maxHeight}px` : "80vh" }}
                 onClick={(e) => e.stopPropagation()}>
                 {kind === "image" && (
@@ -90,55 +90,55 @@ export const FileLightbox: React.FC<FileLightboxProps> = ({
                         src={image.url}
                         alt={image.name}
                         referrerPolicy="no-referrer"
-                        className="max-h-[50vh] w-auto object-contain rounded border border-ink/10"
+                        className="max-h-[50vh] w-auto object-contain rounded border border-orbit-border-soft"
                     />
                 )}
                 {kind === "video" && (
                     <video
                         src={image.url}
                         controls
-                        className="max-h-[50vh] w-auto rounded border border-ink/10"
+                        className="max-h-[50vh] w-auto rounded border border-orbit-border-soft"
                     />
                 )}
                 {kind === "audio" && (
                     <div className="w-full flex flex-col items-center gap-3 py-6">
-                        <FileAudio className="w-12 h-12 text-ink/58" />
+                        <FileAudio className="w-12 h-12 text-orbit-muted" />
                         <audio src={image.url} controls className="w-full" />
                     </div>
                 )}
                 {kind === "other" && (
                     <div className="w-full flex flex-col items-center gap-2 py-10">
-                        <Icon className="w-12 h-12 text-ink/58" />
-                        <p className="font-mono text-xs text-ink/65">
+                        <Icon className="w-12 h-12 text-orbit-muted" />
+                        <p className="font-mono text-xs text-orbit-muted">
                             No preview available for this file type
                         </p>
                     </div>
                 )}
 
-                <div className="w-full flex items-center justify-between mt-4 text-xs font-mono text-ink/65">
-                    <span className="truncate">{image.name}</span>
+                <div className="w-full flex items-center justify-between mt-4 text-xs font-mono text-orbit-muted">
+                    <span className="truncate text-orbit-ink">{image.name}</span>
                     <div className="flex items-center gap-4 shrink-0 ml-4">
                         <a
                             href={image.url}
                             download={image.name}
-                            className="hover:text-rose-deep transition-colors duration-300 flex items-center gap-1">
+                            className="hover:text-orbit-teal transition-colors flex items-center gap-1">
                             <Download className="w-3.5 h-3.5" /> Download
                         </a>
                         <button
                             onClick={() => onDelete(image)}
-                            className="hover:text-red-400 transition-colors duration-300 flex items-center gap-1">
+                            className="hover:text-red-500 transition-colors flex items-center gap-1 cursor-pointer">
                             <Trash2 className="w-3.5 h-3.5" /> Delete
                         </button>
                         <button
                             onClick={onClose}
-                            className="hover:text-ink transition-colors duration-300 flex items-center gap-1">
+                            className="hover:text-orbit-ink transition-colors flex items-center gap-1 cursor-pointer">
                             <X className="w-3.5 h-3.5" /> Close
                         </button>
                     </div>
                 </div>
 
-                <div className="w-full mt-5 bg-ink/[0.02] border border-ink/10 rounded p-4 space-y-2.5">
-                    <p className="font-mono text-[9px] tracking-widest text-ink/65 uppercase mb-1">
+                <div className="w-full mt-5 bg-orbit-surface-alt border border-orbit-border p-4 space-y-2.5">
+                    <p className="font-mono text-xs font-semibold tracking-widest text-orbit-muted uppercase mb-1">
                         Link &amp; embed
                     </p>
                     {Object.entries(snippets).map(([label, value]) => (

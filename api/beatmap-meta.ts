@@ -1,8 +1,10 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { verifyAuth } from './_lib/auth';
 import { cookieReader } from './_lib/cookies';
+import { setNoStore } from './_lib/security';
 
 const TOKEN_URL = 'https://osu.ppy.sh/oauth/token';
+const OSU_ALLOWED_HOSTS = new Set(['osu.ppy.sh', 'old.ppy.sh', 'lazer.ppy.sh']);
 
 interface CachedToken {
   value: string;
@@ -44,11 +46,29 @@ async function getOsuToken(): Promise<string> {
 }
 
 function extractBeatmapsetId(link: string): string | null {
-  const match = /beatmapsets\/(\d+)/.exec(link);
+  if (!link || link.length > 2048) return null;
+  let parsed: URL;
+  try {
+    parsed = new URL(link.trim());
+  } catch {
+    return null;
+  }
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return null;
+  }
+  if (!OSU_ALLOWED_HOSTS.has(parsed.hostname.toLowerCase())) {
+    return null;
+  }
+  const match = /^\/beatmapsets\/(\d{1,12})(?:\/|$)/.exec(parsed.pathname);
   return match ? match[1] : null;
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  setNoStore(res);
+  if (req.method !== 'GET') {
+    res.setHeader('Allow', 'GET');
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
   if (!verifyAuth(cookieReader(req))) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
@@ -56,7 +76,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const link = typeof req.query.link === 'string' ? req.query.link : '';
   const beatmapsetId = extractBeatmapsetId(link);
   if (!beatmapsetId) {
-    return res.status(400).json({ error: 'Could not find a beatmapset ID in that link.' });
+    return res.status(400).json({ error: 'Please provide a valid osu.ppy.sh beatmapset link.' });
   }
 
   try {
@@ -76,6 +96,6 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     return res.status(200).json({ title: data.title || '', artist: data.artist || '' });
   } catch (err) {
     console.error('beatmap-meta handler error:', err);
-    return res.status(500).json({ error: err instanceof Error ? err.message : 'Failed to fetch beatmap metadata.' });
+    return res.status(500).json({ error: 'Failed to fetch beatmap metadata.' });
   }
 }

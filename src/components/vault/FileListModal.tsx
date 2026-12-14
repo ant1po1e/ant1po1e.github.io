@@ -39,33 +39,33 @@ const TableRow: React.FC<TableRowProps> = ({ image, onSelect, onDelete }) => {
     return (
         <tr
             onClick={() => onSelect(image)}
-            className="border-b border-ink/5 last:border-b-0 hover:bg-ink/[0.04] transition-colors duration-200 cursor-pointer">
+            className="border-b border-orbit-border-soft last:border-b-0 hover:bg-orbit-surface-alt transition-colors duration-200 cursor-pointer">
             <td className="px-2 py-2 w-14">
                 {fileKind(image.name) === "image" ? (
                     <img
                         src={image.url}
                         alt={image.name}
                         referrerPolicy="no-referrer"
-                        className="w-10 h-10 object-cover rounded border border-ink/10"
+                        className="w-10 h-10 object-cover rounded border border-orbit-border-soft"
                     />
                 ) : (
-                    <div className="w-10 h-10 flex items-center justify-center rounded border border-ink/10 bg-ink/5 text-ink/65">
+                    <div className="w-10 h-10 flex items-center justify-center rounded border border-orbit-border-soft bg-orbit-surface text-orbit-muted">
                         <Icon className="w-4 h-4" />
                     </div>
                 )}
             </td>
-            <td className="px-3 py-2 text-ink/82 text-xs truncate max-w-[160px] sm:max-w-[260px]">
+            <td className="px-3 py-2 text-orbit-ink text-xs truncate max-w-[160px] sm:max-w-[260px]">
                 {image.name}
             </td>
-            <td className="px-3 py-2 text-ink/65 text-[12px] font-mono whitespace-nowrap hidden sm:table-cell">
+            <td className="px-3 py-2 text-orbit-muted text-[12px] font-mono whitespace-nowrap hidden sm:table-cell">
                 {formatDate(image.uploadedAt)}
             </td>
             <td className="px-4 py-2">
-                <div className="flex items-center justify-end gap-3 text-ink/65">
+                <div className="flex items-center justify-end gap-3 text-orbit-muted">
                     <button
                         onClick={copyLink}
                         title="Copy link"
-                        className={`transition-colors duration-300 hover:text-rose-deep ${copied ? "text-rose-deep" : ""}`}>
+                        className={`transition-colors hover:text-orbit-teal cursor-pointer ${copied ? "text-orbit-teal" : ""}`}>
                         {copied ? (
                             <Check className="w-3.5 h-3.5" />
                         ) : (
@@ -78,7 +78,7 @@ const TableRow: React.FC<TableRowProps> = ({ image, onSelect, onDelete }) => {
                             onDelete(image);
                         }}
                         title="Delete"
-                        className="hover:text-red-400 transition-colors duration-300">
+                        className="hover:text-red-500 transition-colors cursor-pointer">
                         <Trash2 className="w-3.5 h-3.5" />
                     </button>
                 </div>
@@ -104,37 +104,37 @@ export const FileListModal: React.FC<FileListModalProps> = ({
 }) => {
     return (
         <div
-            className="fixed inset-0 z-40 bg-ink/35 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-40 bg-[#090e17]/65 flex items-center justify-center p-4 sm:p-6"
             onClick={onClose}>
             <div
-                className="w-full max-w-2xl bg-paper border border-ink/10 rounded-lg shadow-2xl flex flex-col overflow-hidden"
+                className="w-full max-w-2xl bg-orbit-surface border border-orbit-border shadow-2xl flex flex-col overflow-hidden"
                 style={{ maxHeight: maxHeight ? `${maxHeight}px` : "80vh" }}
                 onClick={(e) => e.stopPropagation()}>
-                <div className="flex items-center justify-between px-5 py-4 border-b border-ink/10 shrink-0">
-                    <h2 className="font-display uppercase tracking-wider text-ink text-base">
+                <div className="flex items-center justify-between px-5 py-3.5 border-b border-orbit-border bg-orbit-surface-alt shrink-0">
+                    <h2 className="font-display font-bold uppercase tracking-wider text-orbit-ink text-base">
                         All files{" "}
-                        <span className="font-mono normal-case text-ink/65 text-xs">
+                        <span className="font-mono normal-case text-orbit-muted text-xs">
                             ({images.length})
                         </span>
                     </h2>
                     <button
                         onClick={onClose}
-                        className="text-ink/65 hover:text-ink transition-colors duration-300">
+                        className="text-orbit-muted hover:text-orbit-ink transition-colors cursor-pointer">
                         <X className="w-4 h-4" />
                     </button>
                 </div>
 
-                <div className="overflow-y-auto custom-scrollbar flex-1">
+                <div className="overflow-y-auto orbit-scrollbar flex-1 bg-orbit-card">
                     {images.length === 0 ? (
-                        <div className="text-center py-16 text-ink/58">
+                        <div className="text-center py-16 text-orbit-muted">
                             <Images className="w-7 h-7 mx-auto" />
-                            <p className="mt-2 text-xs font-mono">
+                            <p className="mt-2 text-sm font-mono">
                                 No files yet
                             </p>
                         </div>
                     ) : (
                         <table className="w-full">
-                            <thead className="sticky top-0 bg-paper border-b border-ink/10 text-ink/65 font-mono text-[9px] uppercase tracking-widest">
+                            <thead className="sticky top-0 bg-orbit-surface-alt border-b border-orbit-border text-orbit-muted font-mono text-xs uppercase tracking-widest">
                                 <tr>
                                     <th className="px-4 py-2 w-14" />
                                     <th className="text-left font-semibold px-3 py-2">

@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from "react";
 import {
     generateBBCode,
-    generatePreviewHTML,
+    generatePreviewTokens,
     type BBCodeEffect,
 } from "../../lib/bbcodeUtils";
 import type { UnicodeFontKey } from "../../lib/unicodeFonts";
 import { Copy, Check, Palette } from "lucide-react";
 
 const fieldClass =
-    "w-full bg-paper/60 border border-ink/15 text-ink text-xs font-mono px-3 py-2 rounded focus:outline-none focus:border-olive transition-colors";
+    "w-full bg-paper/60 border border-ink/15 text-ink text-sm font-mono px-3.5 py-2 rounded focus:outline-none focus:border-teal transition-colors";
 
 export const BBCodeColorizer: React.FC = () => {
     const [text, setText] = useState("Hello World!");
@@ -51,7 +51,31 @@ export const BBCodeColorizer: React.FC = () => {
         ],
     );
 
-    const previewHTML = useMemo(() => generatePreviewHTML(bbcode), [bbcode]);
+    const previewTokens = useMemo(
+        () =>
+            generatePreviewTokens({
+                text,
+                effect,
+                startColor,
+                middleColor,
+                endColor,
+                font,
+                size,
+                bold,
+                italic,
+            }),
+        [
+            text,
+            effect,
+            startColor,
+            middleColor,
+            endColor,
+            font,
+            size,
+            bold,
+            italic,
+        ],
+    );
 
     const handleCopy = async () => {
         if (!bbcode) return;
@@ -65,8 +89,8 @@ export const BBCodeColorizer: React.FC = () => {
     };
 
     return (
-        <div className="p-6 sm:p-8 rounded-lg border border-ink/15 bg-ink/[0.02] backdrop-blur-md text-left">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-olive-deep mb-6 pb-4 border-b border-ink/10">
+        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface text-left">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-widest text-orbit-teal-deep mb-5 pb-3.5 border-b border-orbit-border-soft">
                 <Palette className="w-3.5 h-3.5" />
                 <span>OSU! FORUM BBCODE TEXT COLORIZER</span>
             </div>
@@ -216,10 +240,23 @@ export const BBCodeColorizer: React.FC = () => {
                         <div className="min-h-[44px] flex items-center px-3 py-2 rounded bg-paper/60 border border-ink/15">
                             <span
                                 className="text-base break-all"
-                                dangerouslySetInnerHTML={{
-                                    __html: previewHTML || "&nbsp;",
-                                }}
-                            />
+                                style={{
+                                    fontSize: size !== "None" ? `${size}%` : undefined,
+                                    fontWeight: bold ? "bold" : undefined,
+                                    fontStyle: italic ? "italic" : undefined,
+                                }}>
+                                {previewTokens.length > 0
+                                    ? previewTokens.map((token, idx) =>
+                                          token.color ? (
+                                              <span key={idx} style={{ color: token.color }}>
+                                                  {token.char}
+                                              </span>
+                                          ) : (
+                                              token.char
+                                          ),
+                                      )
+                                    : "\u00A0"}
+                            </span>
                         </div>
                     </div>
 

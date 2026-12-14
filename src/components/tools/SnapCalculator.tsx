@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Copy, Check, Calculator } from "lucide-react";
 
 const inputClass =
-    "w-full px-3 py-2 rounded bg-paper/60 border border-ink/15 text-xs font-mono text-ink focus:outline-none focus:border-olive transition-colors";
+    "w-full px-3.5 py-2 bg-orbit-surface border border-orbit-border text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 focus:bg-orbit-card focus:outline-none focus:border-orbit-teal transition-colors";
 
 export const SnapCalculator: React.FC = () => {
     const [desiredSnap, setDesiredSnap] = useState("");
@@ -37,9 +37,9 @@ export const SnapCalculator: React.FC = () => {
     };
 
     return (
-        <div className="p-6 sm:p-8 rounded-lg border border-ink/15 bg-ink/[0.02] backdrop-blur-md text-left">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-olive-deep mb-6 pb-4 border-b border-ink/10">
-                <Calculator className="w-3.5 h-3.5" />
+        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface text-left">
+            <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-orbit-teal-deep mb-6 pb-4 border-b border-orbit-border-soft">
+                <Calculator className="w-3.5 h-3.5 text-orbit-teal" />
                 <span>SNAP-TO-BPM TIMING CONVERTER</span>
             </div>
 
@@ -47,7 +47,7 @@ export const SnapCalculator: React.FC = () => {
                 <div>
                     <label
                         htmlFor="desired-snap"
-                        className="block text-[12px] font-mono text-ink/60 uppercase mb-1">
+                        className="block text-[12px] font-mono text-orbit-muted uppercase mb-1">
                         Desired Snap (1/x)
                     </label>
                     <input
@@ -63,7 +63,7 @@ export const SnapCalculator: React.FC = () => {
                 <div>
                     <label
                         htmlFor="base-snap"
-                        className="block text-[12px] font-mono text-ink/60 uppercase mb-1">
+                        className="block text-[12px] font-mono text-orbit-muted uppercase mb-1">
                         Base Snap
                     </label>
                     <select
@@ -94,7 +94,7 @@ export const SnapCalculator: React.FC = () => {
                 <div>
                     <label
                         htmlFor="bpm"
-                        className="block text-[12px] font-mono text-ink/60 uppercase mb-1">
+                        className="block text-[12px] font-mono text-orbit-muted uppercase mb-1">
                         BPM
                     </label>
                     <input
@@ -109,26 +109,28 @@ export const SnapCalculator: React.FC = () => {
             </div>
 
             {error && (
-                <p className="font-mono text-xs text-red-400 mb-4">{error}</p>
+                <p className="font-mono text-xs text-red-600 dark:text-red-400 mb-4">
+                    {error}
+                </p>
             )}
 
             <div className="flex justify-center mb-6">
                 <button
                     onClick={calculate}
-                    className="px-6 py-2.5 rounded bg-teal hover:bg-teal-deep text-paper shadow-[0_8px_24px_-10px_rgba(111,198,214,0.7)] text-xs font-mono font-semibold uppercase tracking-wider transition-colors">
+                    className="px-6 py-2.5 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-sm font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
                     Calculate
                 </button>
             </div>
 
-            <div className="p-6 rounded bg-paper/60 border border-ink/10 text-center">
-                <div className="text-[12px] font-mono text-ink/65 uppercase mb-1">
+            <div className="p-6 bg-orbit-card border border-orbit-border-soft text-center">
+                <div className="text-[12px] font-mono text-orbit-muted uppercase mb-1">
                     Result
                 </div>
                 <div className="flex items-center justify-center gap-2">
-                    <span className="text-4xl sm:text-5xl font-display font-light text-ink">
+                    <span className="text-4xl sm:text-5xl font-display font-light text-orbit-ink">
                         {result || "—"}
                     </span>
-                    <span className="text-sm font-mono text-olive-deep mb-1">
+                    <span className="text-sm font-mono text-orbit-teal-deep mb-1">
                         BPM
                     </span>
                 </div>
@@ -142,9 +144,9 @@ export const SnapCalculator: React.FC = () => {
                             ? `Copy result ${result} BPM`
                             : "No result to copy"
                     }
-                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-ink/60 hover:text-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors">
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-mono text-orbit-muted hover:text-orbit-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer">
                     {copied ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400" />
                     ) : (
                         <Copy className="w-3.5 h-3.5" />
                     )}
