@@ -41,7 +41,7 @@ export const AboutPage: React.FC = () => {
             nextLink={{ label: "PROJECTS", to: "/projects" }}>
             <div className="space-y-5">
                 {/* Top Bento: Bio & Identity + Core Skills Matrix */}
-                <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-4">
+                <div className="grid grid-cols-1 2xl:grid-cols-[1.25fr_1fr] gap-4">
                     {/* Identity & Bio Card */}
                     <section className="border border-orbit-border/80 bg-orbit-card rounded-lg p-4 sm:p-5 flex flex-col justify-between gap-4">
                         <div className="space-y-3">
@@ -59,15 +59,11 @@ export const AboutPage: React.FC = () => {
                                         <p className="text-xs sm:text-sm font-mono text-orbit-muted leading-snug">
                                             {PROFILE_DATA.role}
                                         </p>
-                                        <p className="sm:hidden text-[11px] font-mono text-orbit-teal-deep uppercase tracking-wider mt-0.5">
+                                        <p className="text-[11px] font-mono text-orbit-teal-deep uppercase tracking-wider mt-0.5">
                                             {PROFILE_DATA.location}
                                         </p>
                                     </div>
                                 </div>
-                                <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-orbit-teal/40 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep uppercase tracking-wider shrink-0">
-                                    <span className="w-2 h-2 rounded-full bg-orbit-teal" />
-                                    {PROFILE_DATA.location}
-                                </span>
                             </div>
 
                             {PROFILE_DATA.bioParagraphs.map((para, i) => (

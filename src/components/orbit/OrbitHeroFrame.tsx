@@ -1,5 +1,10 @@
 import React from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import {
+    ArrowUpRight,
+    ChevronLeft,
+    ChevronRight,
+    LayoutGrid,
+} from "lucide-react";
 import { PageItem } from "../../types";
 
 interface OrbitHeroFrameProps {
@@ -7,6 +12,8 @@ interface OrbitHeroFrameProps {
     activeIndex: number;
     onSelectIndex: (index: number) => void;
     onOpenPage: (path: string) => void;
+    isPageOpen?: boolean;
+    onGoHome?: () => void;
 }
 
 export const OrbitHeroFrame: React.FC<OrbitHeroFrameProps> = ({
@@ -14,6 +21,8 @@ export const OrbitHeroFrame: React.FC<OrbitHeroFrameProps> = ({
     activeIndex,
     onSelectIndex,
     onOpenPage,
+    isPageOpen = false,
+    onGoHome,
 }) => {
     const activePage = pages[activeIndex] || pages[0];
     const handlePrev = () =>
@@ -78,13 +87,23 @@ export const OrbitHeroFrame: React.FC<OrbitHeroFrameProps> = ({
                                     activePage.title}
                             </p>
                         </div>
-                        <button
-                            type="button"
-                            onClick={() => onOpenPage(activePage.path)}
-                            className="shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs font-semibold transition-all duration-200 hover:-translate-y-px cursor-pointer">
-                            <span>Open</span>
-                            <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
+                        {isPageOpen ? (
+                            <button
+                                type="button"
+                                onClick={() => onGoHome?.()}
+                                className="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs font-semibold transition-all duration-200 hover:-translate-y-px cursor-pointer">
+                                <LayoutGrid className="w-3.5 h-3.5" />
+                                <span>Overview</span>
+                            </button>
+                        ) : (
+                            <button
+                                type="button"
+                                onClick={() => onOpenPage(activePage.path)}
+                                className="shrink-0 inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs font-semibold transition-all duration-200 hover:-translate-y-px cursor-pointer">
+                                <span>Open</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                            </button>
+                        )}
                     </div>
 
                     {/* Bottom Controls Row: Slide Switcher Dots + Artwork Credit */}

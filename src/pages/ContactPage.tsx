@@ -127,7 +127,7 @@ export const ContactPage: React.FC = () => {
     return (
         <OrbitPageShell
             sectorCode="06"
-            title="CONTACT & TRANSMISSION"
+            title="CONTACT"
             backSlug="contact"
             toolbar={toolbar}
             footerLeft="DIRECT CONTACT // RESPONSE ~24 HOURS"
@@ -184,7 +184,7 @@ export const ContactPage: React.FC = () => {
                         className="p-4 sm:p-6 rounded-lg border border-orbit-border/80 bg-orbit-card space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-orbit-border-soft">
                             <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-orbit-ink">
-                                MESSAGE PACKET // DIRECT FORM
+                                DIRECT FORM
                             </span>
                             <span className="text-xs font-mono text-orbit-muted uppercase">
                                 HTTPS POST
@@ -303,10 +303,10 @@ export const ContactPage: React.FC = () => {
                                     disabled={isSubmitting}
                                     className="w-full py-3 rounded-md bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs sm:text-sm font-mono tracking-[0.18em] font-semibold uppercase flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer">
                                     {isSubmitting ? (
-                                        <span>TRANSMITTING PACKETS...</span>
+                                        <span>SENDING MESSAGE...</span>
                                     ) : (
                                         <>
-                                            <span>TRANSMIT MESSAGE</span>
+                                            <span>SEND MESSAGE</span>
                                             <Send className="w-3.5 h-3.5" />
                                         </>
                                     )}

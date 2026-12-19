@@ -13,19 +13,35 @@ import { ToolsPage } from './pages/ToolsPage';
 import { ContactPage } from './pages/ContactPage';
 import { VaultPage } from './pages/VaultPage';
 import { OrbitExperimentPage } from './pages/OrbitExperimentPage';
+import { OrbitHomeDashboard } from './components/orbit/OrbitHomeDashboard';
 import { useIsMobile } from './hooks/useIsMobile';
 import { useSwap } from './hooks/useSwap';
 import { EASE, withMotion } from './lib/motionUtils';
+
+const ORBIT_PATHS = [
+  '/',
+  '/about',
+  '/projects',
+  '/beatmaps',
+  '/staffing',
+  '/tools',
+  '/contact',
+];
 
 const AnimatedRoutes: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   const location = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
 
+  const normalizedPath = location.pathname.replace(/\/$/, '') || '/';
+  const swapKey = ORBIT_PATHS.includes(normalizedPath)
+    ? 'orbit-layout'
+    : location.pathname;
+
   // Fade the current page out, swap routes, fade the new page in (the GSAP
   // version of <AnimatePresence mode="wait"> keyed on the pathname). The old
   // page stays rendered through its exit because Routes receives the
   // *displayed* location, not the live one.
-  const shownLocation = useSwap(location, location.pathname, containerRef, {
+  const shownLocation = useSwap(location, swapKey, containerRef, {
     exit: withMotion(isMobile, { opacity: 0, duration: 0.35, ease: EASE.soft }),
     enterFrom: { opacity: 0 },
     enterTo: withMotion(isMobile, { opacity: 1, duration: 0.35, ease: EASE.soft }),
@@ -34,16 +50,18 @@ const AnimatedRoutes: React.FC<{ isMobile: boolean }> = ({ isMobile }) => {
   return (
     <div ref={containerRef} className="w-full min-h-dvh">
       <Routes location={shownLocation}>
-        <Route path="/" element={<OrbitExperimentPage />} />
-        <Route path="/navigate" element={<OrbitExperimentPage />} />
+        <Route element={<OrbitExperimentPage />}>
+          <Route index element={<OrbitHomeDashboard />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="beatmaps" element={<BeatmapsPage />} />
+          <Route path="staffing" element={<StaffingPage />} />
+          <Route path="tools" element={<ToolsPage />} />
+          <Route path="contact" element={<ContactPage />} />
+        </Route>
+        <Route path="/navigate" element={<Navigate to="/" replace />} />
         <Route path="/classic" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/projects" element={<ProjectsPage />} />
-        <Route path="/beatmaps" element={<BeatmapsPage />} />
-        <Route path="/staffing" element={<StaffingPage />} />
         {/* <Route path="/how-to-map" element={<HowToMapPage />} /> */}
-        <Route path="/tools" element={<ToolsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
         <Route path="/str" element={<VaultPage />} />
         <Route path="/orbit" element={<Navigate to="/" replace />} />
         <Route path="/experiment" element={<Navigate to="/" replace />} />

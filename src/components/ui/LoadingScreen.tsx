@@ -116,8 +116,8 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
             <div className="relative flex flex-col items-center">
                 <span
                     ref={eyebrowRef}
-                    className="text-xs font-mono uppercase tracking-[0.42em] text-orbit-teal mb-3">
-                    ORBIT // SYSTEM INIT
+                    className="text-xs font-mono text-bold uppercase tracking-[0.42em] text-orbit-teal mb-3">
+                    SYSTEM INIT
                 </span>
 
                 {/* Central Brand */}

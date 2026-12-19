@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import {
     ArrowLeft,
@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { bgmPlayer, BgmSnapshot, formatAudioTime } from "../../lib/bgmPlayer";
 import { useTheme } from "../../lib/theme";
+import { OrbitEmbedContext } from "./orbitLayoutContext";
 
 const NAV_ITEMS = [
     { label: "HOME", path: "/" },
@@ -47,13 +48,64 @@ export const OrbitPageShell: React.FC<OrbitPageShellProps> = ({
     noBodyScroll = false,
     children,
 }) => {
+    const embedded = useContext(OrbitEmbedContext);
     const [audioState, setAudioState] = useState<BgmSnapshot>(() =>
         bgmPlayer.getSnapshot(),
     );
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { isDark, toggleTheme } = useTheme();
 
-    useEffect(() => bgmPlayer.subscribe(setAudioState), []);
+    useEffect(() => {
+        if (embedded) return;
+        return bgmPlayer.subscribe(setAudioState);
+    }, [embedded]);
+
+    if (embedded) {
+        return (
+            <section className="orbit-soft-panel flex flex-col min-w-0 lg:h-full lg:min-h-0 overflow-hidden">
+                {/* Module Sub-Header Strip */}
+                <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 px-4 sm:px-6 py-3 border-b border-orbit-border-soft bg-orbit-surface-alt/70">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="px-2 py-0.5 rounded-md bg-orbit-teal-tint-strong border border-orbit-teal/35 text-orbit-teal-deep text-xs font-mono font-semibold shrink-0">
+                            {sectorCode}
+                        </span>
+                        <h1 className="text-sm sm:text-base font-display font-bold uppercase tracking-[0.12em] sm:tracking-[0.16em] text-orbit-ink truncate">
+                            {title}
+                        </h1>
+                    </div>
+
+                    {toolbar && (
+                        <div className="flex flex-wrap items-center gap-1.5 max-w-full">
+                            {toolbar}
+                        </div>
+                    )}
+                </div>
+
+                {/* Inner Page Content */}
+                <div
+                    className={`${
+                        noBodyScroll
+                            ? "lg:flex-1 lg:min-h-0 lg:overflow-hidden lg:flex lg:flex-col"
+                            : "lg:flex-1 lg:min-h-0 lg:overflow-y-auto orbit-scrollbar overscroll-contain [scrollbar-gutter:stable]"
+                    } p-4 sm:p-5`}>
+                    {children}
+                </div>
+
+                {/* Bottom Status Strip */}
+                <footer className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 py-2.5 border-t border-orbit-border-soft bg-orbit-surface-alt/70 text-[11px] sm:text-xs font-mono text-orbit-muted">
+                    <span className="truncate">{footerLeft}</span>
+                    {nextLink && (
+                        <Link
+                            to={nextLink.to}
+                            className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-orbit-ink hover:bg-orbit-teal-tint hover:text-orbit-teal-deep font-sans text-xs font-semibold capitalize transition-colors">
+                            <span>{nextLink.label.toLowerCase()}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                    )}
+                </footer>
+            </section>
+        );
+    }
 
     return (
         <div
