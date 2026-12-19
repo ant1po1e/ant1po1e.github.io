@@ -9,18 +9,18 @@ export const STAFFING_RECORDS: StaffingRecord[] = [
         roles: ["Judge"],
     },
     {
-        id: "osu-mania-4k-world-cup-2026",
-        link: "https://osu.ppy.sh/wiki/en/Tournaments/MWC/2026_4K",
-        date: "2026-Present",
-        title: "osu!mania 4K World Cup 2026",
-        roles: ["Mapper"],
-    },
-    {
         id: "datenshi-pw-2026",
         link: "https://www.datenshi.pw/",
-        date: "2026",
+        date: "2026-Present",
         title: "Datenshi.pw",
         roles: ["Beatmap Nominator"],
+    },
+    {
+        id: "osu-mania-4k-world-cup-2026",
+        link: "https://osu.ppy.sh/wiki/en/Tournaments/MWC/2026_4K",
+        date: "2026",
+        title: "osu!mania 4K World Cup 2026",
+        roles: ["Mapper"],
     },
     {
         id: "fins-all-mode-event",

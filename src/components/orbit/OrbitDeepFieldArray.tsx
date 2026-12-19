@@ -80,55 +80,50 @@ export const OrbitDeepFieldArray: React.FC<OrbitDeepFieldArrayProps> = ({
     return (
         <section
             aria-label="Project Skills and Pages Matrix"
-            className="orbit-panel flex flex-col justify-between min-w-0 lg:min-h-0 p-2.5 gap-2 lg:overflow-hidden">
+            className="orbit-soft-panel flex flex-col justify-between min-w-0 lg:min-h-0 p-3.5 gap-2.5 lg:overflow-hidden">
             {/* Header Row */}
-            <div className="shrink-0 flex items-center justify-between gap-2 pb-1.5 border-b border-orbit-border">
-                <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-bold text-xs font-mono text-orbit-teal">
-                        05
-                    </span>
-                    <h2 className="text-xs font-mono font-bold tracking-[0.14em] text-orbit-ink uppercase truncate">
-                        SKILLS &amp; PAGES
-                    </h2>
-                </div>
+            <div className="shrink-0 flex items-center justify-between gap-2 pb-2 border-b border-orbit-border-soft">
+                <h2 className="text-xs font-semibold text-orbit-ink truncate">
+                    Skills &amp; Pages
+                </h2>
 
-                <span className="shrink-0 text-[11px] font-mono text-orbit-muted tracking-wider uppercase">
-                    {PROJECTS_LIST.length} PROJECTS
+                <span className="shrink-0 px-2 py-0.5 rounded-md bg-orbit-surface-alt text-[11px] font-mono text-orbit-muted">
+                    {PROJECTS_LIST.length} projects
                 </span>
             </div>
 
             {/* 2-Column Body: Project Stack Skills | 4x3 Page Matrix */}
-            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1.35fr)_minmax(168px,1fr)] gap-3 items-center lg:flex-1 lg:min-h-0">
-                {/* Left: Segmented Skill Bars derived from PROJECTS_LIST */}
-                <div className="flex flex-col gap-1.5 min-w-0 sm:pr-3 sm:border-r sm:border-orbit-border-soft">
-                    <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-orbit-muted leading-none mb-0.5">
-                        SKILLS
+            <div className="grid grid-cols-1 sm:grid-cols-[minmax(0,1.35fr)_minmax(168px,1fr)] gap-3.5 items-center lg:flex-1 lg:min-h-0">
+                {/* Left: Rounded Skill Bars derived from PROJECTS_LIST */}
+                <div className="flex flex-col gap-2 min-w-0 sm:pr-3.5 sm:border-r sm:border-orbit-border-soft">
+                    <span className="text-[11px] font-medium text-orbit-muted leading-none">
+                        Top Project Stack
                     </span>
                     {PROJECT_SKILL_BARS.map((bar) => (
                         <div
                             key={bar.label}
                             title={`${bar.label}: used in ${bar.count} of ${PROJECTS_LIST.length} projects (${bar.pct}%)`}
-                            className="flex items-center gap-2 min-w-0">
-                            <span className="w-[66px] shrink-0 text-[11px] font-mono text-orbit-ink-soft truncate">
+                            className="flex items-center gap-2.5 min-w-0">
+                            <span className="w-[66px] shrink-0 text-[11px] font-medium text-orbit-ink-soft truncate">
                                 {bar.label}
                             </span>
-                            <div className="flex-1 min-w-[48px] flex items-center gap-[2px] h-2.5">
+                            <div className="flex-1 min-w-[48px] flex items-center gap-[3px] h-2">
                                 {Array.from({ length: TOTAL_SEGMENTS }).map(
                                     (_, seg) => (
                                         <span
                                             key={seg}
-                                            className={`flex-1 h-full ${
+                                            className={`flex-1 h-full rounded-full ${
                                                 seg < bar.segments
                                                     ? seg >= 8
                                                         ? "bg-orbit-teal"
                                                         : "bg-orbit-blue"
-                                                    : "bg-orbit-border-soft dark:bg-[#223047]"
+                                                    : "bg-orbit-border-soft/80 dark:bg-[#223047]"
                                             }`}
                                         />
                                     ),
                                 )}
                             </div>
-                            <span className="w-11 shrink-0 pr-0.5 text-right text-[11px] font-mono tabular-nums text-orbit-muted">
+                            <span className="w-10 shrink-0 text-right text-[11px] font-mono tabular-nums text-orbit-muted">
                                 {bar.pct}%
                             </span>
                         </div>
@@ -136,30 +131,30 @@ export const OrbitDeepFieldArray: React.FC<OrbitDeepFieldArrayProps> = ({
                 </div>
 
                 {/* Right: Interactive 4x3 Page Matrix */}
-                <div className="flex flex-col items-center justify-center gap-1.5 min-w-0">
-                    <span className="text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-orbit-muted self-start leading-none">
-                        PAGES
+                <div className="flex flex-col items-center justify-center gap-2 min-w-0">
+                    <span className="text-[11px] font-medium text-orbit-muted self-start leading-none">
+                        Quick Jump
                     </span>
-                    <div className="grid grid-cols-4 gap-1.5 sm:gap-1 w-full sm:max-w-[204px]">
+                    <div className="grid grid-cols-4 gap-1.5 w-full sm:max-w-[208px]">
                         {matrixNodes.map((node) => {
                             const isInteractive = Boolean(node.page);
                             const bgClass =
                                 node.tone === "active"
-                                    ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg ring-1 ring-orbit-teal ring-offset-1 ring-offset-orbit-surface"
+                                    ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg ring-2 ring-orbit-teal/40 shadow-xs"
                                     : node.tone === "teal"
-                                      ? "bg-[#1d8f9e] hover:bg-[#156f7b] text-white border-[#156f7b] dark:bg-[#1a5966] dark:hover:bg-[#38c2d2] dark:text-[#e6f9fc] dark:hover:text-[#0b131e] dark:border-[#38c2d2]/60"
+                                      ? "bg-[#1d8f9e] hover:bg-[#156f7b] text-white border-[#156f7b]/40 dark:bg-[#1a5966] dark:hover:bg-[#38c2d2] dark:text-[#e6f9fc] dark:hover:text-[#0b131e] dark:border-[#38c2d2]/45"
                                       : node.tone === "aqua"
-                                        ? "bg-[#55bcc7] hover:bg-[#1d8f9e] text-[#102a30] hover:text-white border-[#3fa3ae] dark:bg-[#24436e] dark:hover:bg-[#6aa0e6] dark:text-[#e6f0ff] dark:hover:text-[#0b131e] dark:border-[#6aa0e6]/55"
+                                        ? "bg-[#55bcc7] hover:bg-[#1d8f9e] text-[#102a30] hover:text-white border-[#3fa3ae]/40 dark:bg-[#24436e] dark:hover:bg-[#6aa0e6] dark:text-[#e6f0ff] dark:hover:text-[#0b131e] dark:border-[#6aa0e6]/45"
                                         : node.tone === "slate"
-                                          ? "bg-[#9eb7d9]/70 text-[#263a57] border-[#8aa5ca] dark:bg-[#25354f] dark:text-[#b2c5df] dark:border-[#374c6e]"
-                                          : "bg-[#dce4f0] text-[#5a6a82] border-[#c5d0df] dark:bg-[#162033] dark:text-[#7c92b3] dark:border-[#24334b]";
+                                          ? "bg-[#9eb7d9]/45 text-[#385073] border-transparent dark:bg-[#25354f]/70 dark:text-[#8fa7c8]"
+                                          : "bg-orbit-surface-alt text-orbit-muted/65 border-transparent dark:bg-[#162033]/70 dark:text-[#5c7191]";
 
                             if (!isInteractive) {
                                 return (
                                     <div
                                         key={node.index}
                                         aria-hidden="true"
-                                        className={`h-9 sm:h-7 xl:h-8 border flex items-center justify-center text-[10px] font-mono select-none ${bgClass}`}>
+                                        className={`h-9 sm:h-7 xl:h-8 rounded-md border flex items-center justify-center text-[10px] font-mono select-none ${bgClass}`}>
                                         {node.code}
                                     </div>
                                 );
@@ -174,7 +169,7 @@ export const OrbitDeepFieldArray: React.FC<OrbitDeepFieldArrayProps> = ({
                                         node.page && onOpenPage(node.page.path)
                                     }
                                     title={`Select ${node.page!.title} (double-click to open)`}
-                                    className={`h-9 sm:h-7 xl:h-8 border flex items-center justify-center text-[11px] font-mono font-bold tracking-tight transition-colors cursor-pointer ${bgClass}`}>
+                                    className={`h-9 sm:h-7 xl:h-8 rounded-md border flex items-center justify-center text-[11px] font-mono font-semibold tracking-tight transition-all duration-200 hover:-translate-y-px cursor-pointer ${bgClass}`}>
                                     {node.code}
                                 </button>
                             );
@@ -183,20 +178,23 @@ export const OrbitDeepFieldArray: React.FC<OrbitDeepFieldArrayProps> = ({
                 </div>
             </div>
 
-            {/* Bottom Status Bar */}
-            <div className="shrink-0 flex items-center justify-between gap-2 px-3 py-1.5 bg-orbit-surface-alt border border-orbit-border text-[11px] font-mono tracking-[0.14em] text-orbit-ink uppercase">
-                <span className="truncate">
-                    SECTOR 0{activeIndex + 1} · {activePage?.title}
+            {/* Bottom Status Pill Bar */}
+            <div className="shrink-0 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-orbit-surface-alt border border-orbit-border-soft text-xs text-orbit-ink">
+                <span className="truncate font-medium capitalize">
+                    <span className="font-mono text-[11px] text-orbit-teal mr-1.5">
+                        0{activeIndex + 1}
+                    </span>
+                    {activePage?.title.toLowerCase()}
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
-                    <span className="hidden sm:inline text-orbit-teal font-semibold">
+                    <span className="hidden sm:inline text-[11px] font-mono text-orbit-muted">
                         {activePage?.catalogueNumber || "AP-000"}
                     </span>
                     <button
                         type="button"
                         onClick={() => activePage && onOpenPage(activePage.path)}
-                        className="sm:hidden px-2 py-0.5 bg-orbit-active-bg text-orbit-active-fg font-semibold text-[10px] tracking-wider uppercase cursor-pointer">
-                        OPEN →
+                        className="sm:hidden px-2.5 py-0.5 rounded-md bg-orbit-active-bg text-orbit-active-fg font-semibold text-[11px] cursor-pointer">
+                        Open →
                     </button>
                 </div>
             </div>

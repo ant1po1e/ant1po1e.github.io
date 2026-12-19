@@ -34,7 +34,7 @@ export const ToolsPage: React.FC = () => {
                         key={tab.key}
                         type="button"
                         onClick={() => setActiveTool(tab.key)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
                             activeTool === tab.key
                                 ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
                                 : "bg-orbit-card hover:border-orbit-teal text-orbit-muted hover:text-orbit-ink border-orbit-border"
@@ -57,7 +57,7 @@ export const ToolsPage: React.FC = () => {
             nextLink={{ label: "CONTACT", to: "/contact" }}>
             <div className="max-w-4xl mx-auto space-y-5">
                 {/* Active Tool Panel */}
-                <div className="border border-orbit-border bg-orbit-card p-4 sm:p-6">
+                <div className="rounded-lg border border-orbit-border/80 bg-orbit-card p-4 sm:p-6">
                     {activeTool === "snap" && <SnapCalculator />}
                     {activeTool === "bbcode" && <BBCodeColorizer />}
                     {activeTool === "skillcard" && <SkillRadarCard />}
@@ -68,7 +68,7 @@ export const ToolsPage: React.FC = () => {
                     href="https://barline-scope.vercel.app/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center justify-between p-4 border border-orbit-border bg-orbit-card hover:border-orbit-teal transition-colors">
+                    className="group flex items-center justify-between p-4 rounded-lg border border-orbit-border/80 bg-orbit-card hover:border-orbit-teal transition-colors">
                     <div>
                         <span className="text-xs font-mono uppercase tracking-[0.16em] text-orbit-teal-deep block mb-0.5">
                             EXTERNAL TOOL // WEB APP

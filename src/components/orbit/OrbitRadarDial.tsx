@@ -20,22 +20,19 @@ export const OrbitRadarDial: React.FC<OrbitRadarDialProps> = ({
     return (
         <section
             aria-label="Orbital Sector Dial"
-            className="orbit-panel flex flex-col justify-between min-w-0 min-h-[175px] p-2.5 overflow-clip bg-orbit-surface-alt">
+            className="orbit-soft-panel flex flex-col justify-between min-w-0 min-h-[175px] p-3.5 overflow-hidden bg-orbit-surface">
             {/* Mobile compact header strip */}
-            <div className="flex md:hidden items-center justify-between pb-1.5 mb-2 border-b border-orbit-border text-xs font-mono uppercase tracking-[0.14em]">
-                <span className="font-bold text-orbit-ink">
-                    <span className="text-orbit-teal mr-1.5">06</span>
-                    RADAR
-                </span>
+            <div className="flex md:hidden items-center justify-between pb-2 mb-2 border-b border-orbit-border-soft text-xs">
+                <span className="font-semibold text-orbit-ink">Orbit Dial</span>
                 <span className="text-[11px] text-orbit-muted">
-                    TAP DIAL TO OPEN
+                    Tap dial to open
                 </span>
             </div>
 
             <div className="flex flex-row md:flex-col items-center md:items-stretch justify-between gap-3 flex-1 min-h-0">
                 {/* Top-left mini sector legend */}
                 <div className="flex items-start justify-between gap-2 z-10">
-                    <div className="flex flex-col gap-1 md:gap-0.5 text-xs md:text-[11px] font-mono leading-tight">
+                    <div className="flex flex-col gap-1 md:gap-0.5 text-xs md:text-[11px] leading-tight">
                         {pages.map((p, idx) => {
                             const isActive = idx === activeIndex;
                             return (
@@ -43,38 +40,36 @@ export const OrbitRadarDial: React.FC<OrbitRadarDialProps> = ({
                                     key={p.id}
                                     type="button"
                                     onClick={() => onSelectIndex(idx)}
-                                    className={`flex items-center gap-1.5 py-0.5 md:py-0 text-left transition-colors cursor-pointer ${
+                                    className={`inline-flex items-center gap-1.5 px-1.5 py-0.5 rounded-md text-left transition-colors cursor-pointer capitalize ${
                                         isActive
-                                            ? "text-orbit-ink font-bold"
-                                            : "text-orbit-muted hover:text-orbit-teal"
+                                            ? "bg-orbit-teal-tint text-orbit-teal-deep font-semibold"
+                                            : "text-orbit-muted hover:text-orbit-ink"
                                     }`}>
                                     <span
-                                        className={`inline-block w-1.5 h-1.5 ${
+                                        className={`inline-block w-1.5 h-1.5 rounded-full ${
                                             isActive
                                                 ? "bg-orbit-teal"
-                                                : "bg-orbit-border-strong"
+                                                : "bg-orbit-border-strong/60"
                                         }`}
                                     />
-                                    <span>
-                                        0{idx + 1}-{p.title.slice(0, 4)}
-                                    </span>
+                                    <span>{p.title.toLowerCase()}</span>
                                 </button>
                             );
                         })}
                     </div>
 
-                    <span className="hidden md:inline text-[11px] font-mono font-semibold uppercase tracking-[0.14em] text-orbit-muted">
-                        06 RADAR
+                    <span className="hidden md:inline text-[11px] font-medium text-orbit-muted">
+                        Orbit
                     </span>
                 </div>
 
                 {/* Circular Quadrant Radar SVG */}
-                <div className="relative flex-1 flex items-center justify-center min-h-[136px] md:min-h-[126px] md:-mt-4">
+                <div className="relative flex-1 flex items-center justify-center min-h-[136px] md:min-h-[126px] md:-mt-6">
                     <button
                         type="button"
                         onClick={() => onOpenPage(activePage.path)}
                         title={`Open ${activePage.title}`}
-                        className="relative w-[132px] h-[132px] sm:w-[144px] sm:h-[144px] flex items-center justify-center group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orbit-teal rounded-full">
+                        className="relative w-[132px] h-[132px] sm:w-[144px] sm:h-[144px] flex items-center justify-center group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-orbit-teal rounded-full transition-transform duration-300 hover:scale-[1.04]">
                     <svg
                         viewBox="0 0 160 160"
                         className="w-full h-full overflow-visible block"

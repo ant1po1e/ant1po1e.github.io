@@ -67,14 +67,14 @@ export const ProjectsPage: React.FC = () => {
                 type="button"
                 onClick={handlePrev}
                 aria-label="Previous project"
-                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
+                className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
                 <ChevronLeft className="w-4 h-4" />
             </button>
             <button
                 type="button"
                 onClick={handleNext}
                 aria-label="Next project"
-                className="w-8 h-8 sm:w-7 sm:h-7 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
+                className="w-8 h-8 sm:w-7 sm:h-7 rounded-md flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal hover:text-orbit-teal text-orbit-ink transition-colors cursor-pointer">
                 <ChevronRight className="w-4 h-4" />
             </button>
         </div>
@@ -91,7 +91,7 @@ export const ProjectsPage: React.FC = () => {
             noBodyScroll>
             <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-3.5 sm:gap-4">
                 {/* Left: Main Visual Showcase Stage */}
-                <section className="border border-orbit-border bg-orbit-card flex flex-col min-w-0 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[250px] lg:min-h-0 overflow-hidden">
+                <section className="border border-orbit-border/80 rounded-lg bg-orbit-card flex flex-col min-w-0 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[250px] lg:min-h-0 overflow-hidden">
                     <div className="relative flex-1 min-h-0 bg-orbit-bg overflow-clip">
                         <img
                             key={currentProject.id}
@@ -127,7 +127,7 @@ export const ProjectsPage: React.FC = () => {
                                     {currentProject.stack.map((s) => (
                                         <span
                                             key={s}
-                                            className="px-2 sm:px-2.5 py-0.5 bg-orbit-surface/95 text-orbit-ink border border-orbit-border/60 text-[11px] sm:text-xs font-mono uppercase font-semibold">
+                                            className="px-2 sm:px-2.5 py-0.5 rounded-md bg-orbit-surface/95 text-orbit-ink border border-orbit-border/60 text-[11px] sm:text-xs font-mono uppercase font-semibold">
                                             {s}
                                         </span>
                                     ))}
@@ -139,13 +139,13 @@ export const ProjectsPage: React.FC = () => {
                                     href={currentProject.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-widest transition-colors">
+                                    className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-md bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-widest transition-colors">
                                     <CurrentIcon className="w-3.5 h-3.5" />
                                     <span>{currentProject.linkText}</span>
                                     <ArrowUpRight className="w-3.5 h-3.5" />
                                 </a>
                             ) : (
-                                <span className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#131c2c]/90 text-white/85 border border-white/25 text-xs font-mono uppercase tracking-widest">
+                                <span className="w-fit shrink-0 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-md bg-[#131c2c]/90 text-white/85 border border-white/25 text-xs font-mono uppercase tracking-widest">
                                     <CurrentIcon className="w-3.5 h-3.5" />
                                     <span>{currentProject.linkText}</span>
                                 </span>
@@ -155,7 +155,7 @@ export const ProjectsPage: React.FC = () => {
                 </section>
 
                 {/* Right: Scrollable Project Directory Index */}
-                <aside className="border border-orbit-border bg-orbit-card flex flex-col min-w-0 max-h-[380px] lg:max-h-none lg:min-h-0 overflow-hidden">
+                <aside className="border border-orbit-border/80 rounded-lg bg-orbit-card flex flex-col min-w-0 max-h-[380px] lg:max-h-none lg:min-h-0 overflow-hidden">
                     <div className="shrink-0 flex items-center justify-between px-4 py-2.5 border-b border-orbit-border bg-orbit-surface-alt text-xs font-mono uppercase tracking-[0.14em] text-orbit-muted">
                         <span className="font-bold text-orbit-ink">
                             PROJECT INDEX
@@ -200,7 +200,7 @@ export const ProjectsPage: React.FC = () => {
                                         </div>
                                     </div>
                                     <span
-                                        className={`text-[11px] font-mono uppercase px-2 py-0.5 border shrink-0 ${
+                                        className={`text-[11px] font-mono uppercase px-2 py-0.5 rounded-md border shrink-0 ${
                                             isActive
                                                 ? "border-[#4eb9c5]/60 text-[#4eb9c5] dark:border-[#0b131e]/40 dark:text-[#0b131e] font-semibold"
                                                 : "border-orbit-border text-orbit-muted"

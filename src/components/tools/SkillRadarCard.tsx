@@ -252,7 +252,7 @@ export const SkillRadarCard: React.FC = () => {
     );
 
     return (
-        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface">
+        <div className="p-3.5 sm:p-7 rounded-lg border border-orbit-border-soft bg-orbit-surface">
             <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-orbit-teal-deep mb-5 pb-3.5 border-b border-orbit-border-soft">
                 <UserSquare2 className="w-3.5 h-3.5" />
                 <span>OSU!MANIA SKILL CARD GENERATOR</span>
@@ -265,7 +265,7 @@ export const SkillRadarCard: React.FC = () => {
                         aria-label="Card color theme"
                         value={theme}
                         onChange={(e) => handleThemeChange(e.target.value)}
-                        className="w-full bg-orbit-card border border-orbit-border text-orbit-ink text-xs font-mono px-3 py-2 focus:outline-none focus:border-orbit-teal transition-colors">
+                        className="w-full rounded-md bg-orbit-card border border-orbit-border text-orbit-ink text-xs font-mono px-3 py-2 focus:outline-none focus:border-orbit-teal transition-colors">
                         {Object.entries(THEMES).map(([key, value]) => (
                             <option key={key} value={key}>
                                 {value.name}
@@ -279,7 +279,7 @@ export const SkillRadarCard: React.FC = () => {
                     <button
                         onClick={downloadCard}
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-6 py-2.5 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
+                        className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-md bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-xs font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
                         <Download className="w-3.5 h-3.5" />
                         <span>Download PNG</span>
                     </button>
@@ -288,7 +288,7 @@ export const SkillRadarCard: React.FC = () => {
                 {/* The card itself — intentionally its own dark gradient regardless of site theme */}
                 <div
                     ref={exportRef}
-                    className="relative rounded-[28px] sm:rounded-[32px] overflow-hidden px-4 sm:px-6 py-6 sm:py-8 border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
+                    className="relative rounded-xl overflow-hidden px-4 sm:px-6 py-6 sm:py-8 border border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800">
                     {CardContent}
                 </div>
             </div>

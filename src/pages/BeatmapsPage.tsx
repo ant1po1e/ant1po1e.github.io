@@ -91,7 +91,7 @@ export const BeatmapsPage: React.FC = () => {
                         key={b}
                         type="button"
                         onClick={() => setSelectedBadge(b)}
-                        className={`px-3 py-1 text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
                             selectedBadge === b
                                 ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
                                 : "bg-orbit-card hover:border-orbit-teal text-orbit-muted hover:text-orbit-ink border-orbit-border"
@@ -115,7 +115,7 @@ export const BeatmapsPage: React.FC = () => {
             }
             nextLink={{ label: "STAFFING", to: "/staffing" }}>
             {!configured ? (
-                <div className="max-w-md mx-auto p-6 border border-orbit-border bg-orbit-card text-center space-y-2">
+                <div className="max-w-md mx-auto p-6 rounded-lg border border-orbit-border/80 bg-orbit-card text-center space-y-2">
                     <Settings2 className="w-5 h-5 text-orbit-muted mx-auto" />
                     <p className="font-mono text-sm font-semibold text-orbit-ink">
                         Beatmap feed isn't configured yet.
@@ -127,14 +127,14 @@ export const BeatmapsPage: React.FC = () => {
                     </p>
                 </div>
             ) : error ? (
-                <div className="max-w-md mx-auto p-6 border border-orbit-border bg-orbit-card text-center space-y-3">
+                <div className="max-w-md mx-auto p-6 rounded-lg border border-orbit-border/80 bg-orbit-card text-center space-y-3">
                     <p className="font-mono text-sm text-red-600 dark:text-red-400">
                         {error}
                     </p>
                     <button
                         type="button"
                         onClick={refetch}
-                        className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider px-3.5 py-2 bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] transition-colors cursor-pointer">
+                        className="inline-flex items-center gap-1.5 rounded-md font-mono text-xs font-semibold uppercase tracking-wider px-3.5 py-2 bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] transition-colors cursor-pointer">
                         <RefreshCw className="w-3 h-3" />
                         <span>Retry</span>
                     </button>
@@ -146,7 +146,7 @@ export const BeatmapsPage: React.FC = () => {
                             [...Array(6)].map((_, i) => (
                                 <div
                                     key={i}
-                                    className="relative w-full h-40 overflow-hidden border border-orbit-border bg-orbit-surface-alt">
+                                    className="relative w-full h-40 rounded-lg overflow-hidden border border-orbit-border/80 bg-orbit-surface-alt">
                                     <div className="absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/70 dark:via-white/10 to-transparent" />
                                 </div>
                             ))
@@ -163,7 +163,7 @@ export const BeatmapsPage: React.FC = () => {
                                         href={set.link}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="group relative h-40 border border-orbit-border hover:border-orbit-teal overflow-hidden transition-colors bg-[#131c2c]"
+                                        className="group relative h-40 rounded-lg border border-orbit-border/80 hover:border-orbit-teal overflow-hidden transition-colors bg-[#131c2c]"
                                         style={{
                                             backgroundImage: `url(https://assets.ppy.sh/beatmaps/${beatmapId}/covers/card.jpg)`,
                                             backgroundSize: "cover",
@@ -185,7 +185,7 @@ export const BeatmapsPage: React.FC = () => {
                                                             (badge, i) => (
                                                                 <span
                                                                     key={i}
-                                                                    className={`px-2 py-0.5 font-mono text-[11px] uppercase font-semibold ${
+                                                                    className={`px-2 py-0.5 rounded-md font-mono text-[11px] uppercase font-semibold ${
                                                                         BADGE_STYLE[
                                                                             badge.toLowerCase()
                                                                         ] ||
@@ -214,7 +214,7 @@ export const BeatmapsPage: React.FC = () => {
                                         Math.max(1, prev - 1),
                                     )
                                 }
-                                className="px-3.5 py-1.5 text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+                                className="px-3.5 py-1.5 rounded-md text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
                                 Prev
                             </button>
 
@@ -230,7 +230,7 @@ export const BeatmapsPage: React.FC = () => {
                                         Math.min(totalPages, prev + 1),
                                     )
                                 }
-                                className="px-3.5 py-1.5 text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
+                                className="px-3.5 py-1.5 rounded-md text-xs uppercase tracking-wider bg-orbit-card hover:border-orbit-teal text-orbit-ink border border-orbit-border disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer">
                                 Next
                             </button>
                         </div>

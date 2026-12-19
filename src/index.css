@@ -7,6 +7,7 @@
  * and zero heavy backdrop-blur for smooth 60fps rendering.
  */
 @theme inline {
+    --font-sans: "Quicksand", "Zen Kaku Gothic New", sans-serif;
     --color-paper: var(--orbit-surface);
     --color-wash: var(--orbit-bg);
     --color-ink: var(--orbit-ink);
@@ -142,7 +143,7 @@
         margin: 0;
         padding: 0;
         color: var(--orbit-ink);
-        font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+        font-family: "Quicksand", "Zen Kaku Gothic New", sans-serif;
         user-select: none;
         -webkit-user-select: none;
         -webkit-font-smoothing: antialiased;
@@ -169,11 +170,11 @@
 }
 
 .font-display {
-    font-family: "Syne", sans-serif;
+    font-family: "Quicksand", "Zen Kaku Gothic New", sans-serif;
 }
 
 .font-editorial {
-    font-family: "Cinzel", serif;
+    font-family: "Quicksand", serif;
 }
 
 .font-japanese {
@@ -249,7 +250,7 @@
 .orbit-theme {
     background-color: var(--orbit-bg);
     color: var(--orbit-ink);
-    font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+    font-family: "Quicksand", "Zen Kaku Gothic New", sans-serif;
 }
 
 .orbit-panel {
@@ -294,4 +295,58 @@
 .orbit-paused,
 .orbit-paused * {
     animation-play-state: paused !important;
+}
+
+/* ============================================================================
+ * Soft ORBIT Homepage Primitives (scoped so inner pages stay untouched)
+ * ============================================================================ */
+.orbit-home-canvas {
+    background-color: var(--orbit-bg);
+    background-image:
+        radial-gradient(
+            900px circle at 10% 8%,
+            color-mix(in srgb, var(--orbit-teal) 12%, transparent),
+            transparent 58%
+        ),
+        radial-gradient(
+            820px circle at 92% 90%,
+            color-mix(in srgb, var(--orbit-blue) 14%, transparent),
+            transparent 60%
+        );
+}
+
+.orbit-soft-panel {
+    background-color: var(--orbit-surface);
+    border: 1px solid color-mix(in srgb, var(--orbit-border) 78%, transparent);
+    border-radius: 0.75rem;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        0 10px 28px -18px rgba(15, 23, 42, 0.16);
+    position: relative;
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+[data-theme="dark"] .orbit-soft-panel {
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.25),
+        0 14px 32px -20px rgba(0, 0, 0, 0.55);
+}
+
+.orbit-soft-panel:hover {
+    border-color: color-mix(
+        in srgb,
+        var(--orbit-teal) 36%,
+        var(--orbit-border)
+    );
+}
+
+.orbit-soft-header {
+    background-color: color-mix(in srgb, var(--orbit-surface) 92%, transparent);
+    border: 1px solid color-mix(in srgb, var(--orbit-border) 78%, transparent);
+    border-radius: 0.75rem;
+    box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.03),
+        0 8px 24px -18px rgba(15, 23, 42, 0.14);
 }

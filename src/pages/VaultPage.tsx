@@ -107,7 +107,7 @@ export const VaultPage: React.FC = () => {
                         key={tab.key}
                         type="button"
                         onClick={() => setActiveTab(tab.key)}
-                        className={`px-3 py-1 text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
+                        className={`px-3 py-1 rounded-md text-xs font-mono uppercase tracking-wider border whitespace-nowrap transition-colors cursor-pointer ${
                             activeTab === tab.key
                                 ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
                                 : "bg-orbit-card hover:border-orbit-teal text-orbit-muted hover:text-orbit-ink border-orbit-border"
@@ -118,13 +118,13 @@ export const VaultPage: React.FC = () => {
                 <button
                     type="button"
                     onClick={handleLogout}
-                    className="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 border border-orbit-border bg-orbit-card hover:border-red-400 hover:text-red-500 text-xs font-mono uppercase tracking-wider text-orbit-muted transition-colors cursor-pointer shrink-0">
+                    className="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-orbit-border bg-orbit-card hover:border-red-400 hover:text-red-500 text-xs font-mono uppercase tracking-wider text-orbit-muted transition-colors cursor-pointer shrink-0">
                     <LogOut className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">LOG OUT</span>
                 </button>
             </div>
         ) : (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-orbit-teal/45 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep tracking-widest uppercase">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-orbit-teal/45 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep tracking-widest uppercase">
                 <Shield className="w-3.5 h-3.5 text-orbit-teal" />
                 PRIVATE
             </span>
@@ -145,7 +145,7 @@ export const VaultPage: React.FC = () => {
             footerLeft={footerLeft}
             nextLink={{ label: "HOME", to: "/" }}>
             <div ref={bodyRef} className="max-w-3xl mx-auto">
-                <div className="border border-orbit-border bg-orbit-card p-4 sm:p-7">
+                <div className="rounded-lg border border-orbit-border/80 bg-orbit-card p-4 sm:p-7">
                     {authState === "checking" && (
                         <div className="flex flex-col items-center justify-center py-16 gap-3">
                             <RefreshCw className="w-6 h-6 text-orbit-teal animate-spin" />
@@ -179,7 +179,7 @@ export const VaultPage: React.FC = () => {
                                     <button
                                         type="button"
                                         onClick={() => setListOpen(true)}
-                                        className="w-full flex items-center justify-center gap-2 bg-orbit-surface hover:bg-orbit-active-bg hover:text-orbit-active-fg hover:border-orbit-active-bg border border-orbit-border py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orbit-ink transition-colors cursor-pointer">
+                                        className="w-full flex items-center justify-center gap-2 rounded-md bg-orbit-surface hover:bg-orbit-active-bg hover:text-orbit-active-fg hover:border-orbit-active-bg border border-orbit-border py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-orbit-ink transition-colors cursor-pointer">
                                         <Images className="w-4 h-4" />
                                         <span>
                                             View files ({images.length})

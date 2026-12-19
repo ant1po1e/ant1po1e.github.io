@@ -71,163 +71,170 @@ export const OrbitExperimentPage: React.FC = () => {
 
     return (
         <div
-            className={`orbit-theme relative w-full h-dvh flex flex-col overflow-y-auto lg:overflow-hidden overscroll-contain orbit-scrollbar ${
+            className={`orbit-theme orbit-home-canvas relative w-full h-dvh flex flex-col overflow-y-auto lg:overflow-hidden overscroll-contain orbit-scrollbar ${
                 !audioState.isPlaying ? "orbit-paused" : ""
             }`}>
-            {/* Top HUD Header Bar */}
-            <header className="sticky top-0 lg:static z-40 shrink-0 flex items-center justify-between gap-2 sm:gap-3 px-3 sm:px-5 py-2 border-b border-orbit-border bg-orbit-surface">
-                <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                    <span className="font-display font-bold text-base sm:text-lg tracking-[0.22em] sm:tracking-[0.26em] text-orbit-ink uppercase truncate">
-                        ANTIPOLE
-                    </span>
-                </div>
-
-                {/* Horizontal Sector Nav (click to open page directly, hover/focus previews or click selects) */}
-                <nav
-                    aria-label="Main Portfolio Navigation"
-                    className="hidden xl:flex items-center gap-1.5">
-                    {NAV_PAGES.map((page, idx) => {
-                        const isActive = idx === activeIndex;
-                        return (
-                            <button
-                                key={page.id}
-                                type="button"
-                                onClick={() => navigate(page.path)}
-                                onMouseEnter={() => setActiveIndex(idx)}
-                                className={`px-2.5 py-1 text-xs font-mono uppercase tracking-[0.14em] border transition-colors cursor-pointer ${
-                                    isActive
-                                        ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
-                                        : "bg-transparent text-orbit-muted border-transparent hover:border-orbit-border hover:text-orbit-ink"
-                                }`}>
-                                {page.title}
-                            </button>
-                        );
-                    })}
-                </nav>
-
-                {/* Right Controls: Live BGM Play/Pause + Mute + Theme Toggle + Time Readout + Mobile Menu */}
-                <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-                    <button
-                        type="button"
-                        onClick={() => void bgmPlayer.toggle()}
-                        aria-label={
-                            audioState.isPlaying ? "Pause BGM" : "Play BGM"
-                        }
-                        className={`h-8 inline-flex items-center gap-1.5 px-2.5 sm:px-3 border text-xs font-mono uppercase tracking-[0.12em] transition-colors cursor-pointer ${
-                            audioState.isPlaying
-                                ? "border-orbit-teal bg-orbit-teal-tint text-orbit-teal-deep"
-                                : "border-orbit-border bg-orbit-card hover:border-orbit-teal text-orbit-ink"
-                        }`}>
-                        {audioState.isPlaying ? (
-                            <>
-                                <Pause className="w-3.5 h-3.5 text-orbit-teal" />
-                                <span className="sm:hidden">PAUSE</span>
-                                <span className="hidden sm:inline">
-                                    PAUSE BGM
-                                </span>
-                            </>
-                        ) : (
-                            <>
-                                <Play className="w-3.5 h-3.5 text-orbit-teal" />
-                                <span className="sm:hidden">BGM</span>
-                                <span className="hidden sm:inline">
-                                    PLAY BGM
-                                </span>
-                            </>
-                        )}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => bgmPlayer.toggleMute()}
-                        aria-label={
-                            audioState.isMuted ? "Unmute audio" : "Mute audio"
-                        }
-                        title={audioState.isMuted ? "Unmute" : "Mute"}
-                        className="w-8 h-8 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal text-orbit-ink transition-colors cursor-pointer">
-                        {audioState.isMuted ? (
-                            <VolumeX className="w-4 h-4 text-orbit-muted" />
-                        ) : (
-                            <Volume2 className="w-4 h-4 text-orbit-teal" />
-                        )}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => toggleTheme()}
-                        aria-label={
-                            isDark
-                                ? "Switch to light mode"
-                                : "Switch to dark mode"
-                        }
-                        title={
-                            isDark
-                                ? "Switch to light mode"
-                                : "Switch to dark mode"
-                        }
-                        className="w-8 h-8 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal text-orbit-ink transition-colors cursor-pointer">
-                        {isDark ? (
-                            <Sun className="w-4 h-4 text-orbit-teal" />
-                        ) : (
-                            <Moon className="w-4 h-4 text-orbit-ink" />
-                        )}
-                    </button>
-
-                    <div className="hidden md:flex flex-col items-end leading-tight text-[11px] font-mono text-orbit-muted min-w-[92px]">
-                        <span className="text-orbit-ink font-semibold tracking-wider">
-                            アンチポール
-                        </span>
-                        <span className="tabular-nums">
-                            {formatAudioTime(audioState.currentTime)} /{" "}
-                            {formatAudioTime(audioState.duration)}
+            {/* Floating Soft Header Bar */}
+            <div className="sticky top-0 lg:static z-40 shrink-0 px-2.5 sm:px-4 pt-2.5 sm:pt-3 pb-1">
+                <header className="orbit-soft-header flex items-center justify-between gap-2 sm:gap-3 px-3.5 sm:px-4 py-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="inline-block w-2.5 h-2.5 rounded-full bg-orbit-teal shrink-0 orbit-pulse" />
+                        <span className="font-display font-bold text-base sm:text-lg tracking-[0.16em] text-orbit-ink uppercase truncate">
+                            antipole
                         </span>
                     </div>
 
-                    <button
-                        type="button"
-                        onClick={() => setMobileMenuOpen((v) => !v)}
-                        aria-label="Toggle navigation menu"
-                        aria-expanded={mobileMenuOpen}
-                        className="xl:hidden w-8 h-8 flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal text-orbit-ink transition-colors cursor-pointer">
-                        {mobileMenuOpen ? (
-                            <X className="w-4 h-4" />
-                        ) : (
-                            <Menu className="w-4 h-4" />
-                        )}
-                    </button>
-                </div>
-            </header>
+                    {/* Horizontal Sector Nav */}
+                    <nav
+                        aria-label="Main Portfolio Navigation"
+                        className="hidden xl:flex items-center gap-1 p-1 rounded-lg bg-orbit-surface-alt border border-orbit-border-soft">
+                        {NAV_PAGES.map((page, idx) => {
+                            const isActive = idx === activeIndex;
+                            return (
+                                <button
+                                    key={page.id}
+                                    type="button"
+                                    onClick={() => navigate(page.path)}
+                                    onMouseEnter={() => setActiveIndex(idx)}
+                                    className={`px-3 py-1 rounded-md text-xs font-medium capitalize transition-all duration-200 cursor-pointer ${
+                                        isActive
+                                            ? "bg-orbit-active-bg text-orbit-active-fg shadow-xs"
+                                            : "bg-transparent text-orbit-muted hover:text-orbit-ink hover:bg-orbit-card/70"
+                                    }`}>
+                                    {page.title.toLowerCase()}
+                                </button>
+                            );
+                        })}
+                    </nav>
+
+                    {/* Right Controls: BGM + Mute + Theme + Time + Mobile Menu */}
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button
+                            type="button"
+                            onClick={() => void bgmPlayer.toggle()}
+                            aria-label={
+                                audioState.isPlaying ? "Pause BGM" : "Play BGM"
+                            }
+                            className={`h-8 inline-flex items-center gap-1.5 px-3 sm:px-3.5 rounded-md border text-xs font-medium transition-all duration-200 cursor-pointer ${
+                                audioState.isPlaying
+                                    ? "border-orbit-teal/50 bg-orbit-teal-tint text-orbit-teal-deep"
+                                    : "border-orbit-border bg-orbit-card hover:border-orbit-teal/60 text-orbit-ink"
+                            }`}>
+                            {audioState.isPlaying ? (
+                                <>
+                                    <Pause className="w-3.5 h-3.5 text-orbit-teal" />
+                                    <span className="sm:hidden">Pause</span>
+                                    <span className="hidden sm:inline">
+                                        Pause BGM
+                                    </span>
+                                </>
+                            ) : (
+                                <>
+                                    <Play className="w-3.5 h-3.5 text-orbit-teal" />
+                                    <span className="sm:hidden">BGM</span>
+                                    <span className="hidden sm:inline">
+                                        Play BGM
+                                    </span>
+                                </>
+                            )}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => bgmPlayer.toggleMute()}
+                            aria-label={
+                                audioState.isMuted
+                                    ? "Unmute audio"
+                                    : "Mute audio"
+                            }
+                            title={audioState.isMuted ? "Unmute" : "Mute"}
+                            className="w-8 h-8 rounded-md flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal/60 text-orbit-ink transition-all duration-200 cursor-pointer">
+                            {audioState.isMuted ? (
+                                <VolumeX className="w-4 h-4 text-orbit-muted" />
+                            ) : (
+                                <Volume2 className="w-4 h-4 text-orbit-teal" />
+                            )}
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => toggleTheme()}
+                            aria-label={
+                                isDark
+                                    ? "Switch to light mode"
+                                    : "Switch to dark mode"
+                            }
+                            title={
+                                isDark
+                                    ? "Switch to light mode"
+                                    : "Switch to dark mode"
+                            }
+                            className="w-8 h-8 rounded-md flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal/60 text-orbit-ink transition-all duration-200 cursor-pointer">
+                            {isDark ? (
+                                <Sun className="w-4 h-4 text-orbit-teal" />
+                            ) : (
+                                <Moon className="w-4 h-4 text-orbit-ink" />
+                            )}
+                        </button>
+
+                        <div className="hidden md:flex flex-col items-end leading-tight text-[11px] font-mono text-orbit-muted min-w-[84px] pl-1">
+                            <span className="text-orbit-ink font-medium tracking-wider font-japanese">
+                                アンチポール
+                            </span>
+                            <span className="tabular-nums opacity-85">
+                                {formatAudioTime(audioState.currentTime)} /{" "}
+                                {formatAudioTime(audioState.duration)}
+                            </span>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => setMobileMenuOpen((v) => !v)}
+                            aria-label="Toggle navigation menu"
+                            aria-expanded={mobileMenuOpen}
+                            className="xl:hidden w-8 h-8 rounded-md flex items-center justify-center border border-orbit-border bg-orbit-card hover:border-orbit-teal/60 text-orbit-ink transition-all duration-200 cursor-pointer">
+                            {mobileMenuOpen ? (
+                                <X className="w-4 h-4" />
+                            ) : (
+                                <Menu className="w-4 h-4" />
+                            )}
+                        </button>
+                    </div>
+                </header>
+            </div>
 
             {/* Mobile / Tablet Quick Navigation Drawer */}
             {mobileMenuOpen && (
-                <nav
-                    aria-label="Mobile Navigation"
-                    className="xl:hidden shrink-0 z-20 grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 px-3 py-2.5 border-b border-orbit-border bg-orbit-surface-alt">
-                    {NAV_PAGES.map((page, idx) => {
-                        const isActive = idx === activeIndex;
-                        return (
-                            <button
-                                key={page.id}
-                                type="button"
-                                onClick={() => {
-                                    setActiveIndex(idx);
-                                    setMobileMenuOpen(false);
-                                    navigate(page.path);
-                                }}
-                                className={`px-3 py-2 sm:py-1.5 text-xs font-mono uppercase tracking-[0.14em] border text-left sm:text-center transition-colors cursor-pointer ${
-                                    isActive
-                                        ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg font-semibold"
-                                        : "bg-orbit-surface text-orbit-muted border-orbit-border hover:text-orbit-ink"
-                                }`}>
-                                {page.title}
-                            </button>
-                        );
-                    })}
-                </nav>
+                <div className="xl:hidden shrink-0 z-20 px-2.5 sm:px-4 pt-1">
+                    <nav
+                        aria-label="Mobile Navigation"
+                        className="orbit-soft-header grid grid-cols-2 sm:flex sm:flex-wrap gap-1.5 p-2.5">
+                        {NAV_PAGES.map((page, idx) => {
+                            const isActive = idx === activeIndex;
+                            return (
+                                <button
+                                    key={page.id}
+                                    type="button"
+                                    onClick={() => {
+                                        setActiveIndex(idx);
+                                        setMobileMenuOpen(false);
+                                        navigate(page.path);
+                                    }}
+                                    className={`px-3.5 py-2 sm:py-1.5 rounded-md text-xs font-medium capitalize border text-left sm:text-center transition-all duration-200 cursor-pointer ${
+                                        isActive
+                                            ? "bg-orbit-active-bg text-orbit-active-fg border-orbit-active-bg"
+                                            : "bg-orbit-surface-alt text-orbit-muted border-transparent hover:text-orbit-ink"
+                                    }`}>
+                                    {page.title.toLowerCase()}
+                                </button>
+                            );
+                        })}
+                    </nav>
+                </div>
             )}
 
-            {/* Horizontal Bento Dashboard Main Area */}
-            <main className="shrink-0 lg:shrink lg:flex-1 lg:min-h-0 w-full p-2.5 sm:p-3.5 grid grid-cols-1 lg:grid-cols-[minmax(300px,0.92fr)_minmax(0,2fr)] gap-2.5 sm:gap-3">
+            {/* Relaxed Bento Dashboard Main Area */}
+            <main className="shrink-0 lg:shrink lg:flex-1 lg:min-h-0 w-full p-2.5 sm:p-4 pt-2 sm:pt-2.5 grid grid-cols-1 lg:grid-cols-[minmax(300px,0.92fr)_minmax(0,2fr)] gap-3 sm:gap-3.5">
                 {/* Left Column: 01 Tall Anime Visual Hero Frame */}
                 <OrbitHeroFrame
                     pages={NAV_PAGES}
@@ -238,10 +245,9 @@ export const OrbitExperimentPage: React.FC = () => {
 
                 {/* Right Horizontal Stack: 3 Clean Rows */}
                 <div className="flex flex-col lg:grid lg:grid-rows-[minmax(0,0.85fr)_minmax(0,1.02fr)_minmax(0,1.33fr)] gap-2.5 sm:gap-3 min-w-0 lg:min-h-0">
-                    {/* Row 1: 02 Visual Waveform (live audio) + 03 Spectrogram Profile */}
+                    {/* Row 1: Audio Spectrum + Profile Card */}
                     <OrbitWaveformPanel
                         isPlaying={audioState.isPlaying}
-                        activeTitle={activePage.title}
                     />
 
                     {/* Row 2: 04 Full-width Horizontal Staffing Timeline */}

@@ -89,7 +89,7 @@ export const BBCodeColorizer: React.FC = () => {
     };
 
     return (
-        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface text-left">
+        <div className="p-3.5 sm:p-7 rounded-lg border border-orbit-border-soft bg-orbit-surface text-left">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-widest text-orbit-teal-deep mb-5 pb-3.5 border-b border-orbit-border-soft">
                 <Palette className="w-3.5 h-3.5" />
                 <span>OSU! FORUM BBCODE TEXT COLORIZER</span>

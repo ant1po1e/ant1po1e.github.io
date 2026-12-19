@@ -109,9 +109,9 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         <div
             ref={rootRef}
             id="loading-screen"
-            className="fixed inset-0 z-10000 bg-orbit-bg orbit-grid-bg flex flex-col items-center justify-center cursor-wait">
-            {/* Subtle technical crosshair accent */}
-            <div className="absolute inset-4 border border-orbit-border/70 pointer-events-none" />
+            className="fixed inset-0 z-10000 bg-orbit-bg orbit-home-canvas flex flex-col items-center justify-center cursor-wait">
+            {/* Subtle rounded frame accent */}
+            <div className="absolute inset-4 rounded-xl border border-orbit-border/60 pointer-events-none" />
 
             <div className="relative flex flex-col items-center">
                 <span

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Copy, Check, Calculator } from "lucide-react";
 
 const inputClass =
-    "w-full px-3.5 py-2 bg-orbit-surface border border-orbit-border text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 focus:bg-orbit-card focus:outline-none focus:border-orbit-teal transition-colors";
+    "w-full px-3.5 py-2 rounded-md bg-orbit-surface border border-orbit-border text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 focus:bg-orbit-card focus:outline-none focus:border-orbit-teal transition-colors";
 
 export const SnapCalculator: React.FC = () => {
     const [desiredSnap, setDesiredSnap] = useState("");
@@ -37,7 +37,7 @@ export const SnapCalculator: React.FC = () => {
     };
 
     return (
-        <div className="p-3.5 sm:p-7 border border-orbit-border-soft bg-orbit-surface text-left">
+        <div className="p-3.5 sm:p-7 rounded-lg border border-orbit-border-soft bg-orbit-surface text-left">
             <div className="flex items-center gap-2 text-sm font-mono uppercase tracking-widest text-orbit-teal-deep mb-6 pb-4 border-b border-orbit-border-soft">
                 <Calculator className="w-3.5 h-3.5 text-orbit-teal" />
                 <span>SNAP-TO-BPM TIMING CONVERTER</span>
@@ -117,12 +117,12 @@ export const SnapCalculator: React.FC = () => {
             <div className="flex justify-center mb-6">
                 <button
                     onClick={calculate}
-                    className="px-6 py-2.5 bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-sm font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
+                    className="px-6 py-2.5 rounded-md bg-orbit-teal hover:bg-orbit-teal-deep text-white dark:text-[#0b131e] text-sm font-mono font-semibold uppercase tracking-wider transition-colors cursor-pointer">
                     Calculate
                 </button>
             </div>
 
-            <div className="p-6 bg-orbit-card border border-orbit-border-soft text-center">
+            <div className="p-6 rounded-lg bg-orbit-card border border-orbit-border-soft text-center">
                 <div className="text-[12px] font-mono text-orbit-muted uppercase mb-1">
                     Result
                 </div>

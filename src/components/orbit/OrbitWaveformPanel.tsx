@@ -162,9 +162,15 @@ export const OrbitWaveformPanel: React.FC<OrbitWaveformPanelProps> = ({
                 const x = i * (barW + gap);
                 ctx.fillStyle = withAlpha(
                     i % 2 === 0 ? palette.blue : palette.teal,
-                    palette.isDark ? 0.28 : 0.24,
+                    palette.isDark ? 0.3 : 0.24,
                 );
-                ctx.fillRect(x, baseY - restH, barW, restH);
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                    ctx.roundRect(x, baseY - restH - 1, barW, restH, 2);
+                } else {
+                    ctx.rect(x, baseY - restH - 1, barW, restH);
+                }
+                ctx.fill();
             }
         };
 
@@ -265,24 +271,37 @@ export const OrbitWaveformPanel: React.FC<OrbitWaveformPanelProps> = ({
                     }
                 }
 
-                const barH = Math.max(2, smoothedBars[i] * maxBarH);
+                const barH = Math.max(3, smoothedBars[i] * maxBarH);
                 const x = i * (barW + gap);
                 const y = baseY - barH;
+                const radius = Math.min(barW / 2, 4);
 
                 ctx.fillStyle = barGrad;
-                ctx.fillRect(x, y, barW, barH);
+                ctx.beginPath();
+                if (ctx.roundRect) {
+                    ctx.roundRect(x, y, barW, barH, [radius, radius, 1, 1]);
+                } else {
+                    ctx.rect(x, y, barW, barH);
+                }
+                ctx.fill();
 
-                // Crisp peak-hold cap
+                // Soft pill peak-hold cap
                 if (peakBars[i] > 0.025) {
                     const peakY = Math.max(
                         topPad,
-                        baseY - peakBars[i] * maxBarH - 2,
+                        baseY - peakBars[i] * maxBarH - 3,
                     );
                     ctx.fillStyle = withAlpha(
                         palette.teal,
-                        palette.isDark ? 0.95 : 0.85,
+                        palette.isDark ? 0.92 : 0.82,
                     );
-                    ctx.fillRect(x, peakY, barW, 2);
+                    ctx.beginPath();
+                    if (ctx.roundRect) {
+                        ctx.roundRect(x, peakY, barW, 2.5, 2);
+                    } else {
+                        ctx.rect(x, peakY, barW, 2.5);
+                    }
+                    ctx.fill();
                 }
             }
 
@@ -366,24 +385,22 @@ export const OrbitWaveformPanel: React.FC<OrbitWaveformPanelProps> = ({
     ];
 
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 min-w-0 lg:min-h-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5 min-w-0 lg:min-h-0">
             {/* 02 VISUAL: Live Audio Frequency Spectrum */}
             <section
                 aria-label="Audio Frequency Spectrum"
-                className="orbit-panel flex flex-col min-w-0 min-h-[140px]">
-                <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-[var(--orbit-border,#c5d0df)] text-xs font-mono uppercase tracking-[0.12em]">
-                    <span className="text-[var(--orbit-ink,#1b2433)] font-semibold">
-                        <span className="text-[var(--orbit-teal,#1d8f9e)] mr-1.5">
-                            02
-                        </span>
-                        Audio
+                className="orbit-soft-panel flex flex-col min-w-0 min-h-[140px] overflow-hidden">
+                <div className="shrink-0 flex items-center justify-between px-4 py-2.5 border-b border-[var(--orbit-border-soft,#d5dfec)] text-xs">
+                    <span className="inline-flex items-center gap-2 text-[var(--orbit-ink,#1b2433)] font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[var(--orbit-teal,#1d8f9e)]" />
+                        <span>Audio</span>
                     </span>
-                    <span className="text-[var(--orbit-muted,#5a6a82)] truncate ml-2">
+                    <span className="text-[11px] font-mono text-[var(--orbit-muted,#5a6a82)] truncate ml-2">
                         blooming with you.flac
                     </span>
                 </div>
 
-                <div className="relative h-[112px] sm:h-auto sm:flex-1 sm:min-h-[96px] px-2.5 py-2 bg-[var(--orbit-surface-alt,#edf2f8)]">
+                <div className="relative h-[112px] sm:h-auto sm:flex-1 sm:min-h-[96px] px-3.5 py-2.5 bg-[var(--orbit-surface-alt,#edf2f8)]/60">
                     <canvas
                         ref={canvasRef}
                         className="block w-full h-full min-h-[96px]"
@@ -392,46 +409,36 @@ export const OrbitWaveformPanel: React.FC<OrbitWaveformPanelProps> = ({
                 </div>
             </section>
 
-            {/* 03 SPECTROGRAPH / IDENTITY CARD */}
+            {/* 03 PROFILE CARD */}
             <section
                 aria-label="Spectrogram Profile"
-                className="orbit-panel flex flex-col justify-between min-w-0 min-h-[140px] overflow-clip"
+                className="orbit-soft-panel flex flex-col justify-between min-w-0 min-h-[140px] overflow-hidden"
                 style={{
                     background:
-                        "linear-gradient(160deg, color-mix(in srgb, var(--orbit-blue, #4a76b0) 18%, var(--orbit-surface, #f4f7fb)) 0%, color-mix(in srgb, var(--orbit-blue, #4a76b0) 26%, var(--orbit-surface-alt, #edf2f8)) 42%, var(--orbit-surface, #f4f7fb) 100%)",
+                        "linear-gradient(145deg, color-mix(in srgb, var(--orbit-teal, #1d8f9e) 11%, var(--orbit-surface, #f4f7fb)) 0%, color-mix(in srgb, var(--orbit-blue, #4a76b0) 14%, var(--orbit-surface-alt, #edf2f8)) 55%, var(--orbit-surface, #f4f7fb) 100%)",
                 }}>
-                {/* Subtle vertical spectrogram streaks */}
-                <div
-                    aria-hidden="true"
-                    className="absolute inset-0 pointer-events-none opacity-45"
-                    style={{
-                        backgroundImage:
-                            "repeating-linear-gradient(90deg, color-mix(in srgb, var(--orbit-blue, #4a76b0) 14%, transparent) 0px, color-mix(in srgb, var(--orbit-blue, #4a76b0) 14%, transparent) 2px, transparent 2px, transparent 11px)",
-                    }}
-                />
-
-                <div className="relative z-10 flex items-center justify-between px-3 py-2 border-b border-[var(--orbit-border-strong,#94a6be)]/55 text-xs font-mono uppercase tracking-[0.12em] text-[var(--orbit-ink,#1b2433)]">
-                    <span className="font-semibold">03 SPECTROGRAPH</span>
-                    <span className="inline-flex items-center gap-1 text-[var(--orbit-teal-deep,#125d67)] font-semibold">
+                <div className="relative z-10 flex items-center justify-between px-4 py-2.5 border-b border-[var(--orbit-border-soft,#d5dfec)]/80 text-xs text-[var(--orbit-ink,#1b2433)]">
+                    <span className="font-semibold">Profile</span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-[var(--orbit-teal-tint,#e6f5f7)] text-[var(--orbit-teal-deep,#125d67)] text-[11px] font-medium">
                         <Radio className="w-3 h-3" />
-                        ONLINE
+                        Online
                     </span>
                 </div>
 
-                <div className="relative z-10 flex-1 flex flex-col justify-between p-3 gap-2">
+                <div className="relative z-10 flex-1 flex flex-col justify-between px-4 py-3 gap-2.5">
                     <div>
                         <p className="text-sm font-semibold text-[var(--orbit-ink,#1b2433)] leading-snug">
                             Game &amp; Web Dev · osu!mania 4K Mapper
                         </p>
-                        <p className="text-xs font-mono text-[var(--orbit-muted,#5a6a82)] mt-1 leading-relaxed line-clamp-2">
+                        <p className="text-xs text-[var(--orbit-muted,#5a6a82)] mt-1 leading-relaxed line-clamp-2">
                             {activeRoles.length > 0
-                                ? `Active: ${activeRoles.map((r) => r.title).join(" / ")}`
+                                ? `Currently: ${activeRoles.map((r) => r.title).join(", ")}`
                                 : PROFILE_DATA.location}
                         </p>
                     </div>
 
                     {/* Quick Social Chips */}
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--orbit-border-strong,#94a6be)]/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[var(--orbit-border-soft,#d5dfec)]/80">
                         <div className="flex flex-wrap items-center gap-1.5">
                             {socials.map((s) => (
                                 <a
@@ -441,14 +448,14 @@ export const OrbitWaveformPanel: React.FC<OrbitWaveformPanelProps> = ({
                                     rel="noopener noreferrer"
                                     aria-label={s.name}
                                     title={s.name}
-                                    className="inline-flex items-center gap-1 px-2 py-1 bg-[var(--orbit-card,#ffffff)]/90 hover:bg-[var(--orbit-active-bg,#1b2433)] hover:text-[var(--orbit-active-fg,#ffffff)] text-[var(--orbit-ink,#1b2433)] border border-[var(--orbit-border-strong,#94a6be)]/65 text-[11px] font-mono font-medium transition-colors">
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--orbit-card,#ffffff)]/90 hover:bg-[var(--orbit-active-bg,#1b2433)] hover:text-[var(--orbit-active-fg,#ffffff)] text-[var(--orbit-ink,#1b2433)] border border-[var(--orbit-border,#c5d0df)]/80 text-[11px] font-medium transition-all duration-200 hover:-translate-y-px">
                                     {s.icon}
-                                    <span>{s.label}</span>
+                                    <span>{s.name}</span>
                                 </a>
                             ))}
                         </div>
-                        <span className="text-[11px] font-mono text-[var(--orbit-muted,#5a6a82)] tracking-wider">
-                            ID // UTC+7
+                        <span className="hidden sm:inline text-[11px] font-mono text-[var(--orbit-muted,#5a6a82)]">
+                            UTC+7
                         </span>
                     </div>
                 </div>

@@ -86,7 +86,7 @@ export const ContactPage: React.FC = () => {
     };
 
     const toolbar = (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-orbit-teal/45 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep tracking-widest uppercase">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-orbit-teal/45 bg-orbit-teal-tint text-xs font-mono font-semibold text-orbit-teal-deep tracking-widest uppercase">
             <Radio className="w-3.5 h-3.5 text-orbit-teal" />
             ONLINE
         </span>
@@ -135,7 +135,7 @@ export const ContactPage: React.FC = () => {
             <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
                 {/* Left Column: Status & Socials */}
                 <div className="md:col-span-1 space-y-4">
-                    <section className="p-4 border border-orbit-border bg-orbit-card space-y-2.5">
+                    <section className="p-4 rounded-lg border border-orbit-border/80 bg-orbit-card space-y-2.5">
                         <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-[0.14em] text-orbit-teal-deep uppercase">
                             <Radio className="w-4 h-4 text-orbit-teal" />
                             <span>AVAILABILITY</span>
@@ -148,7 +148,7 @@ export const ContactPage: React.FC = () => {
                         </div>
                     </section>
 
-                    <section className="p-4 border border-orbit-border bg-orbit-card space-y-2.5">
+                    <section className="p-4 rounded-lg border border-orbit-border/80 bg-orbit-card space-y-2.5">
                         <span className="text-xs font-mono font-bold tracking-[0.16em] text-orbit-muted uppercase block pb-1.5 border-b border-orbit-border-soft">
                             SOCIAL CHANNELS
                         </span>
@@ -159,7 +159,7 @@ export const ContactPage: React.FC = () => {
                                     href={ch.href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-between text-xs sm:text-sm font-mono text-orbit-ink hover:text-orbit-teal group p-2.5 bg-orbit-surface border border-orbit-border-soft hover:border-orbit-teal transition-colors min-w-0">
+                                    className="flex items-center justify-between text-xs sm:text-sm font-mono text-orbit-ink hover:text-orbit-teal group p-2.5 rounded-md bg-orbit-surface border border-orbit-border-soft hover:border-orbit-teal transition-colors min-w-0">
                                     <span className="flex items-center gap-2 min-w-0">
                                         <span className="shrink-0">
                                             {ch.icon}
@@ -181,7 +181,7 @@ export const ContactPage: React.FC = () => {
                 <div className="md:col-span-2">
                     <form
                         onSubmit={handleSubmit}
-                        className="p-4 sm:p-6 border border-orbit-border bg-orbit-card space-y-4">
+                        className="p-4 sm:p-6 rounded-lg border border-orbit-border/80 bg-orbit-card space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-orbit-border-soft">
                             <span className="text-xs font-mono font-bold tracking-[0.16em] uppercase text-orbit-ink">
                                 MESSAGE PACKET // DIRECT FORM
@@ -193,7 +193,7 @@ export const ContactPage: React.FC = () => {
 
                         {isSubmitted ? (
                             <div className="py-12 flex flex-col items-center justify-center text-center">
-                                <div className="w-12 h-12 border border-orbit-teal bg-orbit-teal-tint flex items-center justify-center text-orbit-teal mb-3">
+                                <div className="w-12 h-12 rounded-lg border border-orbit-teal bg-orbit-teal-tint flex items-center justify-center text-orbit-teal mb-3">
                                     <CheckCircle2 className="w-6 h-6" />
                                 </div>
                                 <h2 className="text-lg font-display font-bold text-orbit-ink uppercase tracking-wider mb-1">
@@ -221,7 +221,7 @@ export const ContactPage: React.FC = () => {
                                             })
                                         }
                                         placeholder="Your callsign or name..."
-                                        className="w-full px-3.5 py-2.5 bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 transition-colors"
+                                        className="w-full px-3.5 py-2.5 rounded-md bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 transition-colors"
                                     />
                                 </div>
 
@@ -243,7 +243,7 @@ export const ContactPage: React.FC = () => {
                                             }
                                             placeholder="contact@yourdomain.com"
                                             aria-readonly={isAnonymous}
-                                            className={`w-full px-3.5 py-2.5 bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 transition-colors ${
+                                            className={`w-full px-3.5 py-2.5 rounded-md bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 transition-colors ${
                                                 isAnonymous
                                                     ? "text-orbit-muted cursor-not-allowed pr-9"
                                                     : ""
@@ -287,7 +287,7 @@ export const ContactPage: React.FC = () => {
                                             })
                                         }
                                         placeholder="Detail your inquiry, project scope, tournament schedule, or message..."
-                                        className="w-full px-3.5 py-2.5 bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 resize-none transition-colors"
+                                        className="w-full px-3.5 py-2.5 rounded-md bg-orbit-surface border border-orbit-border focus:border-orbit-teal focus:bg-orbit-card focus:outline-none text-sm font-mono text-orbit-ink placeholder:text-orbit-muted/70 resize-none transition-colors"
                                     />
                                 </div>
 
@@ -301,7 +301,7 @@ export const ContactPage: React.FC = () => {
                                 <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    className="w-full py-3 bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs sm:text-sm font-mono tracking-[0.18em] font-semibold uppercase flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer">
+                                    className="w-full py-3 rounded-md bg-orbit-active-bg hover:bg-orbit-teal text-orbit-active-fg hover:text-white dark:hover:bg-orbit-teal-deep dark:hover:text-[#0b131e] text-xs sm:text-sm font-mono tracking-[0.18em] font-semibold uppercase flex items-center justify-center gap-2 transition-colors disabled:opacity-50 cursor-pointer">
                                     {isSubmitting ? (
                                         <span>TRANSMITTING PACKETS...</span>
                                     ) : (
