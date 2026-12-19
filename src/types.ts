@@ -25,7 +25,7 @@ export interface ProjectItem {
   alt: string;
   link: string;
   stack: string[];
-  icon: 'link' | 'lock' | 'store' | 'code';
+  icon: 'link' | 'lock' | 'store' | 'code' | 'download';
   linkText: string;
 }
 

@@ -9,6 +9,7 @@ import {
     Store,
     Code,
     ArrowUpRight,
+    Download,
 } from "lucide-react";
 
 const ICON_MAP: Record<string, React.ElementType> = {
@@ -16,6 +17,7 @@ const ICON_MAP: Record<string, React.ElementType> = {
     lock: Lock,
     store: Store,
     code: Code,
+    download: Download
 };
 
 export const ProjectsPage: React.FC = () => {
@@ -91,7 +93,7 @@ export const ProjectsPage: React.FC = () => {
             noBodyScroll>
             <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[1.55fr_1fr] gap-3.5 sm:gap-4">
                 {/* Left: Main Visual Showcase Stage */}
-                <section className="border border-orbit-border/80 rounded-lg bg-orbit-card flex flex-col min-w-0 aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto min-h-[250px] lg:min-h-0 overflow-hidden">
+                <section className="border border-orbit-border/80 rounded-lg bg-orbit-card flex flex-col min-w-0 aspect-square sm:aspect-[5/4] lg:aspect-auto min-h-[280px] lg:min-h-0 overflow-hidden">
                     <div className="relative flex-1 min-h-0 bg-orbit-bg overflow-clip">
                         <img
                             key={currentProject.id}
@@ -114,7 +116,7 @@ export const ProjectsPage: React.FC = () => {
                         </div>
 
                         {/* Bottom Metadata & Action Bar */}
-                        <div className="absolute inset-x-3 bottom-3 sm:inset-x-4 sm:bottom-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3">
+                        <div className="absolute inset-x-5 bottom-5 sm:inset-x-7 sm:bottom-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3">
                             <div className="min-w-0">
                                 <span className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.18em] text-[#9adbe6]">
                                     ENTRY #
